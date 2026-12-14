@@ -1,107 +1,2959 @@
 {
   "version": 1,
-  "lastId": "q0008",
+  "lastId": "q0219",
   "questions": [
     {
-      "id": "q0001",
-      "deck": "ml",
-      "question": "What is the cross-entropy loss for one example with true distribution $y$ and prediction $\\hat{y}$?",
+      "id": "q0009",
+      "deck": "transformers",
+      "question": "Which is the correct formula for scaled dot-product attention?",
       "options": [
-        "$-\\sum_i y_i \\log \\hat{y}_i$",
-        "$\\sum_i y_i \\log \\hat{y}_i$",
-        "$-\\sum_i \\hat{y}_i \\log y_i$",
-        "$-\\sum_i \\log \\hat{y}_i$"
+        "$\\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_v}}\\right)V$",
+        "$\\text{softmax}\\!\\left(\\frac{QK^\\top}{d_k}\\right)V$",
+        "$\\text{softmax}\\!\\left(\\frac{QK^\\top}{\\sqrt{d_k}}\\right)V$",
+        "$\\text{softmax}\\!\\left(\\frac{QK^\\top V}{\\sqrt{d_k}}\\right)$"
+      ],
+      "answer": 2,
+      "explanation": "Scores $QK^\\top$ are scaled by $1/\\sqrt{d_k}$, where $d_k$ is the query/key dimension, softmaxed row by row, and then used to average the rows of $V$. $V$ sits outside the softmax.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0010",
+      "deck": "transformers",
+      "question": "A colleague writes attention as $\\text{softmax}\\!\\left(\\frac{QK^\\top V}{\\sqrt{d_k}}\\right)$. What is wrong?",
+      "options": [
+        "$V$ must multiply the softmax output, not sit inside it",
+        "The scale should be $1/d_k$, not $1/\\sqrt{d_k}$",
+        "$K$ should not be transposed",
+        "The softmax should normalize over queries, not keys"
       ],
       "answer": 0,
-      "explanation": "Cross-entropy is $H(y, \\hat{y}) = -\\sum_i y_i \\log \\hat{y}_i$. The minus sign makes it positive, because the logs of probabilities are ≤ 0. Only the log of the *predicted* probabilities appears.",
+      "explanation": "The softmax turns the scores $QK^\\top/\\sqrt{d_k}$ into weights that sum to 1 over the keys. Those weights then average the value vectors, so it is $\\text{softmax}(\\cdot)\\,V$.",
       "created": "2026-12-14"
     },
     {
-      "id": "q0002",
-      "deck": "ml",
-      "question": "What is the softmax of a logit vector $z$, component $i$?",
+      "id": "q0011",
+      "deck": "transformers",
+      "question": "Why is the attention score divided by $\\sqrt{d_k}$?",
       "options": [
-        "$\\dfrac{e^{z_i}}{\\sum_j e^{z_j}}$",
-        "$\\dfrac{z_i}{\\sum_j z_j}$",
-        "$\\dfrac{1}{1 + e^{-z_i}}$",
-        "$\\dfrac{e^{z_i}}{\\prod_j e^{z_j}}$"
+        "It compensates for splitting the model into several heads",
+        "It makes the attention weights in each row sum to 1",
+        "It makes attention invariant to the sequence length",
+        "The dot product's variance grows with $d_k$; large scores saturate the softmax and make gradients tiny"
+      ],
+      "answer": 3,
+      "explanation": "If the components of $q$ and $k$ are independent with variance 1, $q \\cdot k$ has variance $d_k$. Dividing by $\\sqrt{d_k}$ brings it back to variance 1, so the softmax stays out of its flat, near one-hot regime.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0012",
+      "deck": "transformers",
+      "question": "$q$ and $k$ have independent entries with mean 0 and variance 1, and $d_k = 64$. Roughly what is the standard deviation of $q \\cdot k$ before scaling?",
+      "options": [
+        "64",
+        "8",
+        "1",
+        "4096"
+      ],
+      "answer": 1,
+      "explanation": "The variance of a sum of 64 independent products, each with variance 1, is 64, so the standard deviation is $\\sqrt{64} = 8$. Dividing by $\\sqrt{d_k} = 8$ brings it back to 1.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0013",
+      "deck": "transformers",
+      "question": "How is the causal mask applied in decoder self-attention?",
+      "options": [
+        "Add $-\\infty$ to the scores of past positions before the softmax",
+        "Multiply the weights of future positions by 0 after the softmax, without renormalizing",
+        "Add $-\\infty$ to the scores of future positions before the softmax",
+        "Set the value vectors of future positions to zero"
+      ],
+      "answer": 2,
+      "explanation": "$e^{-\\infty} = 0$, so future positions get exactly zero weight and the remaining weights still sum to 1. Zeroing weights after the softmax would leave rows that no longer sum to 1.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0014",
+      "deck": "transformers",
+      "question": "Multi-head attention with $d_{model} = 512$ and $h = 8$ heads uses $d_k = d_{model}/h$. What is the dimension of each head's queries and keys?",
+      "options": [
+        "8",
+        "512",
+        "4096",
+        "64"
+      ],
+      "answer": 3,
+      "explanation": "Each head works in a $512 / 8 = 64$-dimensional subspace. The 8 head outputs are concatenated back to 512 dimensions.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0015",
+      "deck": "transformers",
+      "question": "Which describes standard multi-head attention?",
+      "options": [
+        "Project into $h$ heads of size $d_{model}/h$, attend in each, then average the head outputs",
+        "Project into $h$ heads of size $d_{model}/h$, attend in each, concatenate, then apply an output projection $W^O$",
+        "Give every head the full $d_{model}$ size, attend in each, then sum the head outputs",
+        "Share one query projection across heads and give each head its own keys and values"
+      ],
+      "answer": 1,
+      "explanation": "The heads are concatenated back to $d_{model}$ dimensions and mixed by $W^O$. Without $W^O$ the heads could not exchange information inside the layer.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0016",
+      "deck": "transformers",
+      "question": "With $d_k = d_{model}/h$, which statement about multi-head attention is false?",
+      "options": [
+        "The concatenated head outputs have dimension $d_{model}$",
+        "Doubling $h$ at fixed $d_{model}$ roughly doubles the FLOPs for computing $QK^\\top$",
+        "Different heads can attend to different positions for the same query",
+        "The parameter count of the Q, K, V and output projections does not depend on $h$"
+      ],
+      "answer": 1,
+      "explanation": "The score cost is $h \\cdot n^2 \\cdot d_k = n^2 d_{model}$, which does not depend on $h$. More heads means each head is smaller.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0017",
+      "deck": "transformers",
+      "question": "What does RoPE (rotary position embedding) do?",
+      "options": [
+        "Rotates queries and keys by position-dependent angles, so their dot product depends on relative position",
+        "Adds a learned bias to each attention score based on the distance between tokens",
+        "Rotates the value vectors by position-dependent angles before attention",
+        "Adds a fixed sinusoidal vector to each token embedding at the input"
       ],
       "answer": 0,
-      "explanation": "Softmax exponentiates each logit and normalizes by the sum, so the outputs are positive and sum to 1. $\\frac{1}{1+e^{-z}}$ is the sigmoid, which is the two-class special case.",
+      "explanation": "RoPE rotates pairs of dimensions of $q$ and $k$ by angles proportional to the position. Sinusoidal vectors added at the input are the original Transformer's scheme, and a distance bias on the scores is ALiBi.",
       "created": "2026-12-14"
     },
     {
-      "id": "q0003",
-      "deck": "ml",
-      "question": "What is the derivative of the sigmoid $\\sigma(x) = \\frac{1}{1+e^{-x}}$?",
+      "id": "q0018",
+      "deck": "transformers",
+      "question": "In RoPE, why does the score $\\langle R_m q, R_n k \\rangle$ depend only on the offset $n - m$?",
       "options": [
-        "$\\sigma(x)\\,(1 - \\sigma(x))$",
-        "$\\sigma(x)^2$",
-        "$1 - \\sigma(x)^2$",
-        "$e^{-x}\\,\\sigma(x)$"
+        "The softmax is invariant to rotating its inputs",
+        "Rotations compose, so $R_m^\\top R_n = R_{n-m}$",
+        "Rotations preserve norms, so the positions cancel out",
+        "The rotation frequencies form a geometric sequence"
+      ],
+      "answer": 1,
+      "explanation": "$\\langle R_m q, R_n k \\rangle = q^\\top R_m^\\top R_n k = q^\\top R_{n-m} k$. The absolute positions drop out and only the relative offset remains.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0019",
+      "deck": "transformers",
+      "question": "Which is a pre-norm transformer sublayer (with $F$ the attention or FFN block)?",
+      "options": [
+        "$\\text{LN}(x + F(x))$",
+        "$\\text{LN}(x) + F(\\text{LN}(x))$",
+        "$x + F(\\text{LN}(x))$",
+        "$\\text{LN}(x + F(\\text{LN}(x)))$"
+      ],
+      "answer": 2,
+      "explanation": "Pre-norm normalizes only the input to $F$ and leaves the residual path untouched. $\\text{LN}(x + F(x))$ is the original post-norm layout.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0020",
+      "deck": "transformers",
+      "question": "Why does pre-norm usually train more stably than post-norm in deep transformers?",
+      "options": [
+        "The residual stream is a clean identity path, so gradients reach early layers without passing through every normalization",
+        "Pre-norm bounds the size of the final logits",
+        "Pre-norm makes residual connections unnecessary",
+        "Pre-norm has fewer parameters, so it overfits less"
       ],
       "answer": 0,
-      "explanation": "$\\sigma'(x) = \\sigma(x)(1-\\sigma(x))$, which peaks at $0.25$ when $x = 0$. $1 - \\tanh^2(x)$ is the derivative of $\\tanh$, an easy one to mix up.",
+      "explanation": "In post-norm, every layer's output goes through a LayerNorm on the main path, which distorts gradients across depth and makes warmup critical. Pre-norm adds each sublayer's output to an unnormalized stream.",
       "created": "2026-12-14"
     },
     {
-      "id": "q0004",
-      "deck": "math",
-      "question": "Which is Bayes' theorem?",
+      "id": "q0021",
+      "deck": "transformers",
+      "question": "What does RMSNorm drop compared with LayerNorm?",
       "options": [
-        "$P(A \\mid B) = \\dfrac{P(B \\mid A)\\,P(A)}{P(B)}$",
-        "$P(A \\mid B) = \\dfrac{P(A)\\,P(B)}{P(B \\mid A)}$",
-        "$P(A \\mid B) = \\dfrac{P(B \\mid A)\\,P(B)}{P(A)}$",
-        "$P(A \\mid B) = P(B \\mid A)$"
+        "The mean-centering (and usually the bias)",
+        "The division by a root-mean-square statistic",
+        "The learnable gain",
+        "The $\\epsilon$ for numerical stability"
       ],
       "answer": 0,
-      "explanation": "It follows from writing the joint probability two ways: $$P(A \\cap B) = P(A \\mid B)P(B) = P(B \\mid A)P(A).$$ Assuming $P(A \\mid B) = P(B \\mid A)$ is the classic base-rate fallacy.",
+      "explanation": "LayerNorm subtracts the mean, divides by the standard deviation, then applies a gain and a bias. RMSNorm only divides by $\\sqrt{\\frac{1}{d}\\sum_i x_i^2 + \\epsilon}$ and applies a gain.",
       "created": "2026-12-14"
     },
     {
-      "id": "q0005",
-      "deck": "ml",
-      "question": "Which statement about the KL divergence $D_{KL}(P \\parallel Q)$ is true?",
+      "id": "q0022",
+      "deck": "transformers",
+      "question": "Which is the RMSNorm formula (gain $g$)?",
       "options": [
-        "It is always ≥ 0 and is not symmetric in $P$ and $Q$",
-        "It is symmetric: $D_{KL}(P \\parallel Q) = D_{KL}(Q \\parallel P)$",
-        "It can be negative when $Q$ fits $P$ better than $P$ itself",
-        "It is a true distance metric satisfying the triangle inequality"
+        "$\\dfrac{x}{\\sqrt{\\sum_i x_i^2 + \\epsilon}} \\odot g$",
+        "$\\dfrac{x}{\\frac{1}{d}\\sum_i x_i^2 + \\epsilon} \\odot g$",
+        "$\\dfrac{x - \\mu}{\\sqrt{\\frac{1}{d}\\sum_i x_i^2 + \\epsilon}} \\odot g$",
+        "$\\dfrac{x}{\\sqrt{\\frac{1}{d}\\sum_i x_i^2 + \\epsilon}} \\odot g$"
+      ],
+      "answer": 3,
+      "explanation": "It divides by the root of the mean of the squares, with no mean subtraction. Dropping the $\\frac{1}{d}$ gives the L2 norm, which shrinks every activation as $d$ grows.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0023",
+      "deck": "transformers",
+      "question": "Which is the SwiGLU feed-forward block?",
+      "options": [
+        "$(\\text{Swish}(xW_1) + xV)\\,W_2$",
+        "$\\text{Swish}(xW_1 \\odot xV)\\,W_2$",
+        "$(\\text{Swish}(xW_1) \\odot xV)\\,W_2$",
+        "$\\text{Swish}\\big((xW_1 \\odot xV)\\,W_2\\big)$"
+      ],
+      "answer": 2,
+      "explanation": "One projection goes through Swish and gates a second, linear projection elementwise. The product is then projected back down by $W_2$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0024",
+      "deck": "transformers",
+      "question": "A ReLU FFN uses hidden size $4d_{model}$. Why do SwiGLU FFNs often use about $\\frac{8}{3}d_{model}$ instead?",
+      "options": [
+        "The gate halves the effective width, so the hidden size is scaled up to compensate",
+        "SwiGLU has three weight matrices instead of two, so $\\frac{2}{3}$ of the width keeps the parameter count the same",
+        "Swish has a larger gradient than ReLU, so a smaller layer learns as fast",
+        "$\\frac{8}{3}d_{model}$ makes the hidden size a power of two"
+      ],
+      "answer": 1,
+      "explanation": "ReLU FFN: $2 \\cdot d \\cdot 4d = 8d^2$ parameters. SwiGLU: $3 \\cdot d \\cdot h = 8d^2$ gives $h = \\frac{8}{3}d$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0025",
+      "deck": "transformers",
+      "question": "How does a SwiGLU FFN differ from a plain ReLU FFN?",
+      "options": [
+        "It applies a softmax gate over the hidden units",
+        "It replaces ReLU with Swish but keeps the same two matrices",
+        "It multiplies a Swish-activated projection elementwise by a second linear projection before the output layer",
+        "It adds a residual connection inside the FFN"
+      ],
+      "answer": 2,
+      "explanation": "A plain FFN is $\\text{ReLU}(xW_1)W_2$. SwiGLU adds a gating branch: $(\\text{Swish}(xW_1) \\odot xV)W_2$, a third matrix $V$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0026",
+      "deck": "transformers",
+      "question": "A model uses grouped-query attention with 32 query heads and 8 KV heads. How many query heads share each K/V head?",
+      "options": [
+        "2",
+        "4",
+        "32",
+        "8"
+      ],
+      "answer": 1,
+      "explanation": "$32 / 8 = 4$ query heads per group. The KV cache is 4× smaller than with full multi-head attention.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0027",
+      "deck": "transformers",
+      "question": "Which statement about MHA, GQA and MQA is false?",
+      "options": [
+        "GQA sits between MHA and MQA: groups of query heads share a K/V head",
+        "GQA reduces the FLOPs of computing the $QK^\\top$ scores by the group size",
+        "GQA shrinks the KV cache compared with MHA",
+        "MQA uses a single K/V head shared by all query heads"
+      ],
+      "answer": 1,
+      "explanation": "Every query head still computes its own scores against the keys, so score FLOPs are unchanged. GQA saves KV-cache memory and the bandwidth to read it.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0028",
+      "deck": "transformers",
+      "question": "What is weight tying in a language model?",
+      "options": [
+        "All transformer layers share the same weights",
+        "The input embedding matrix is reused as the output projection to the vocabulary",
+        "The query and key projections share the same weights",
+        "The encoder and decoder share the same FFN weights"
+      ],
+      "answer": 1,
+      "explanation": "Logits are computed as $hE^\\top$, using the same $|V| \\times d$ embedding matrix $E$. This saves $|V| \\cdot d$ parameters, a large share in small models.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0029",
+      "deck": "transformers",
+      "question": "Why do streaming LLMs (attention sinks) keep the first few tokens in the KV cache?",
+      "options": [
+        "Positional encodings stop working without position 0",
+        "The first tokens are the cheapest ones to store",
+        "The model puts a lot of attention mass on the initial tokens, and evicting them breaks generation",
+        "The first tokens usually contain the system prompt"
+      ],
+      "answer": 2,
+      "explanation": "The softmax must put its mass somewhere, and models learn to dump unneeded attention on the first tokens. A sliding window that drops them degrades sharply; keeping a few sink tokens fixes it.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0030",
+      "deck": "transformers",
+      "question": "What does an induction-head circuit do?",
+      "options": [
+        "A single head that always attends to the most recent token",
+        "An MLP that memorizes frequent bigrams from training",
+        "A head that always attends to the first token of the sequence",
+        "A previous-token head plus an induction head: on seeing $A$ again after $A\\,B$, attend to the old $B$ and copy it"
+      ],
+      "answer": 3,
+      "explanation": "The previous-token head marks each position with the token before it. The induction head then matches the current token against those marks and copies the token that followed, enabling in-context copying.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0031",
+      "deck": "transformers",
+      "question": "Why can't a one-layer attention-only transformer form an induction head?",
+      "options": [
+        "Induction heads need an MLP between the two attention steps",
+        "One layer has no positional information",
+        "The induction head needs keys built by a previous-token head in an earlier layer",
+        "One layer cannot attend to more than one position at a time"
+      ],
+      "answer": 2,
+      "explanation": "The circuit composes two heads: the first writes \"the previous token was $A$\" into each position, and the second's keys read it. That composition needs two layers.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0032",
+      "deck": "transformers",
+      "question": "How does BPE learn its merges?",
+      "options": [
+        "Start from characters or bytes and repeatedly merge the most frequent adjacent pair in the corpus",
+        "Split words into morphemes using a dictionary",
+        "Repeatedly merge the least frequent adjacent pair to cover rare words",
+        "Repeatedly merge the pair that most increases the likelihood of a unigram language model"
       ],
       "answer": 0,
-      "explanation": "KL divergence is non-negative (Gibbs' inequality) and is zero only when $P = Q$. It is not symmetric and breaks the triangle inequality, so it is not a metric.",
+      "explanation": "Each merge adds one token to the vocabulary until it reaches the target size. At tokenization time the merges are applied in the order they were learned.",
       "created": "2026-12-14"
     },
     {
-      "id": "q0006",
-      "deck": "facts",
-      "question": "What is the capital of Australia?",
-      "options": ["Canberra", "Sydney", "Melbourne", "Perth"],
-      "answer": 0,
-      "explanation": "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne, and became the seat of government in 1927.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0007",
-      "deck": "facts",
-      "question": "Roughly how fast does light travel in a vacuum?",
-      "options": ["About 300,000 km/s", "About 30,000 km/s", "About 3,000,000 km/s", "About 300,000 km/h"],
-      "answer": 0,
-      "explanation": "$c = 299{,}792{,}458$ m/s, about $3 \\times 10^8$ m/s or 300,000 km/s. In km/h that is over a billion.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0008",
-      "deck": "work",
-      "question": "Training loss plateaus very early in a run. What should you check first?",
+      "id": "q0033",
+      "deck": "transformers",
+      "question": "Why do digits and numbers tokenize poorly with BPE?",
       "options": [
-        "The learning-rate warmup and schedule",
-        "Whether the model needs more layers",
-        "Whether the dataset is too large",
-        "The evaluation metric's implementation"
+        "Digits are left out of the vocabulary and become unknown tokens",
+        "Digit strings are split into frequency-driven chunks, so the same digits get split differently and place value is not aligned",
+        "Numbers are removed during text normalization",
+        "Numbers are always split one digit per token, which makes them too long"
+      ],
+      "answer": 1,
+      "explanation": "\"1234\" might become \"12\"+\"34\" in one context and \"123\"+\"4\" in another. Arithmetic then has to work on inconsistent pieces, which is why some tokenizers split numbers into single digits.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0034",
+      "deck": "llm-numbers",
+      "question": "What is the standard estimate of training compute for a dense transformer with $N$ parameters trained on $D$ tokens?",
+      "options": [
+        "$C \\approx 6ND$ FLOPs",
+        "$C \\approx 6N^2D$ FLOPs",
+        "$C \\approx 2ND$ FLOPs",
+        "$C \\approx 12ND$ FLOPs"
       ],
       "answer": 0,
-      "explanation": "An early plateau usually means the learning rate is wrong for that phase, for example warmup that is too long or a schedule that decays too soon. Check the cheap optimizer settings before changing the architecture.",
+      "explanation": "Per token, the forward pass is about $2N$ FLOPs and the backward pass about $4N$. $2ND$ is the cost of the forward pass alone.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0035",
+      "deck": "llm-numbers",
+      "question": "Where does the 6 in $C \\approx 6ND$ come from?",
+      "options": [
+        "About $2N$ for the forward pass, $2N$ for the backward pass and $2N$ for the optimizer",
+        "About $3N$ for the forward pass and $3N$ for the backward pass",
+        "About $2N$ FLOPs per token for the forward pass and $4N$ for the backward pass",
+        "One FLOP per parameter in each of 6 matrix multiplications per layer"
+      ],
+      "answer": 2,
+      "explanation": "Each parameter does a multiply and an add per token in the forward pass. The backward pass computes gradients for both activations and weights, about twice the forward cost.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0036",
+      "deck": "llm-numbers",
+      "question": "Roughly how many FLOPs does it take to train a 7B-parameter model on 1T tokens?",
+      "options": [
+        "$4.2 \\times 10^{21}$",
+        "$1.4 \\times 10^{22}$",
+        "$4.2 \\times 10^{22}$",
+        "$4.2 \\times 10^{23}$"
+      ],
+      "answer": 2,
+      "explanation": "$6 \\times 7\\times10^9 \\times 10^{12} = 4.2\\times10^{22}$. Using $2ND$ instead gives the wrong answer $1.4\\times10^{22}$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0037",
+      "deck": "llm-numbers",
+      "question": "Ignoring attention, roughly how many FLOPs does a 13B-parameter model need to generate one token?",
+      "options": [
+        "$7.8 \\times 10^{10}$",
+        "$2.6 \\times 10^{10}$",
+        "$1.3 \\times 10^{10}$",
+        "$2.6 \\times 10^{13}$"
+      ],
+      "answer": 1,
+      "explanation": "A forward pass is about $2N$ FLOPs per token: one multiply and one add per parameter. $6N$ would be the training cost.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0038",
+      "deck": "llm-numbers",
+      "question": "About how many parameters does one standard transformer layer have (FFN with 4× expansion, biases ignored)?",
+      "options": [
+        "$16\\,d_{model}^2$",
+        "$12\\,d_{model}^2$",
+        "$4\\,d_{model}^2$",
+        "$8\\,d_{model}^2$"
+      ],
+      "answer": 1,
+      "explanation": "Attention has 4 matrices of $d \\times d$ (Q, K, V, O): $4d^2$. The FFN has two $d \\times 4d$ matrices: $8d^2$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0039",
+      "deck": "llm-numbers",
+      "question": "A transformer has $d_{model} = 4096$ and 32 layers. Using $12\\,d_{model}^2$ per layer and ignoring embeddings, roughly how many parameters does it have?",
+      "options": [
+        "About 3.2B",
+        "About 6.4B",
+        "About 13B",
+        "About 0.8B"
+      ],
+      "answer": 1,
+      "explanation": "$12 \\times 4096^2 \\approx 2.0\\times10^8$ per layer, times 32 layers $\\approx 6.4\\times10^9$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0040",
+      "deck": "llm-numbers",
+      "question": "Which gives the KV-cache size in bytes for one sequence?",
+      "options": [
+        "$n_{layers} \\times n_{kv\\,heads} \\times d_{head} \\times \\text{seq\\_len} \\times \\text{bytes per value}$",
+        "$2 \\times n_{layers} \\times n_{kv\\,heads} \\times d_{head} \\times \\text{seq\\_len} \\times \\text{bytes per value}$",
+        "$2 \\times n_{layers} \\times n_{kv\\,heads} \\times d_{head} \\times \\text{seq\\_len}^2 \\times \\text{bytes per value}$",
+        "$2 \\times n_{layers} \\times d_{model}^2 \\times \\text{seq\\_len} \\times \\text{bytes per value}$"
+      ],
+      "answer": 1,
+      "explanation": "The 2 is for keys and values. The cache grows linearly with sequence length, and you multiply by the batch size for several sequences.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0041",
+      "deck": "llm-numbers",
+      "question": "A model has 32 layers, 8 KV heads, $d_{head} = 128$, and stores the cache in fp16. What is the KV cache for one 8192-token sequence?",
+      "options": [
+        "8 GiB",
+        "4 GiB",
+        "512 MiB",
+        "1 GiB"
+      ],
+      "answer": 3,
+      "explanation": "$2 \\times 32 \\times 8 \\times 128 \\times 8192 \\times 2$ bytes $= 2^{30}$ bytes $= 1$ GiB. With 32 KV heads (plain MHA) it would be 4 GiB.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0042",
+      "deck": "llm-numbers",
+      "question": "How does the compute of the attention scores grow with sequence length $n$ (head size $d$)?",
+      "options": [
+        "$O(n^2 d)$",
+        "$O(n d)$",
+        "$O(n d^2)$",
+        "$O(n^2 d^2)$"
+      ],
+      "answer": 0,
+      "explanation": "Every query is compared with every key, $n^2$ dot products of length $d$. The linear projections and FFN are $O(n d^2)$, linear in $n$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0043",
+      "deck": "llm-numbers",
+      "question": "You double the context length. By how much does the attention-score compute grow, and the FFN compute?",
+      "options": [
+        "Both 2×",
+        "Attention scores 2×, FFN 4×",
+        "Both 4×",
+        "Attention scores 4×, FFN 2×"
+      ],
+      "answer": 3,
+      "explanation": "Score compute is quadratic in $n$, while per-token layers like the FFN are linear in $n$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0044",
+      "deck": "llm-numbers",
+      "question": "Chinchilla's compute-optimal rule of thumb is about how many training tokens per parameter?",
+      "options": [
+        "About 1",
+        "About 200",
+        "About 2",
+        "About 20"
+      ],
+      "answer": 3,
+      "explanation": "Hoffmann et al. found parameters and tokens should grow roughly equally with compute, landing near 20 tokens per parameter.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0045",
+      "deck": "llm-numbers",
+      "question": "Using the Chinchilla rule of thumb, roughly how many tokens is compute-optimal for a 10B-parameter model?",
+      "options": [
+        "About 10B",
+        "About 200B",
+        "About 2T",
+        "About 20B"
+      ],
+      "answer": 1,
+      "explanation": "$20 \\times 10\\text{B} = 200\\text{B}$ tokens.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0046",
+      "deck": "llm-numbers",
+      "question": "Which statement about Chinchilla scaling is false?",
+      "options": [
+        "Earlier scaling laws (Kaplan et al.) favored growing parameters faster than data",
+        "Training beyond about 20 tokens per parameter is never worthwhile",
+        "Compute-optimal parameters and tokens both grow roughly as $\\sqrt{C}$",
+        "It is about the best loss for a fixed training compute, not inference cost"
+      ],
+      "answer": 1,
+      "explanation": "Chinchilla optimizes training compute only. Training a smaller model on many more tokens costs extra training compute but makes inference cheaper, which is often worth it.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0047",
+      "deck": "llm-numbers",
+      "question": "Full fine-tuning with Adam in mixed precision needs about how many bytes per parameter (activations excluded)?",
+      "options": [
+        "8",
+        "4",
+        "32",
+        "16"
+      ],
+      "answer": 3,
+      "explanation": "2 (16-bit weights) + 2 (16-bit gradients) + 4 (fp32 master weights) + 4 + 4 (Adam's two fp32 moments) = 16 bytes.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0048",
+      "deck": "llm-numbers",
+      "question": "With 16-bit weights and gradients plus an fp32 master copy (the ZeRO-paper accounting), which breakdown gives the ~16 bytes per parameter for mixed-precision Adam?",
+      "options": [
+        "16-bit weights 2, 16-bit gradients 2, fp32 master weights 4, Adam $m$ 4, Adam $v$ 4",
+        "16-bit weights 2, 16-bit gradients 2, fp32 master weights 4, Adam $m$ 4, fp32 gradient copy 4",
+        "16-bit weights 2, fp32 gradients 4, fp32 master weights 4, Adam $m$ 4, 16-bit Adam $v$ 2",
+        "16-bit weights 2, 16-bit gradients 2, Adam $m$ 4, Adam $v$ 4, activations 4"
+      ],
+      "answer": 0,
+      "explanation": "Mixed precision keeps an fp32 master copy of the weights plus two fp32 Adam moments. Activations are extra and depend on batch size and sequence length.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0049",
+      "deck": "llm-numbers",
+      "question": "Roughly how much memory does full fine-tuning of a 7B model with Adam in mixed precision need, before activations?",
+      "options": [
+        "About 14 GB",
+        "About 112 GB",
+        "About 56 GB",
+        "About 28 GB"
+      ],
+      "answer": 1,
+      "explanation": "$7 \\times 10^9 \\times 16$ bytes $= 112$ GB. 14 GB is just the 16-bit weights.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0050",
+      "deck": "llm-numbers",
+      "question": "LoRA adapts a $d \\times k$ weight as $W + BA$ with $B \\in \\mathbb{R}^{d \\times r}$, $A \\in \\mathbb{R}^{r \\times k}$. How many trainable parameters does it add?",
+      "options": [
+        "$dk / r$",
+        "$r \\cdot d \\cdot k$",
+        "$r^2 (d + k)$",
+        "$r(d + k)$"
+      ],
+      "answer": 3,
+      "explanation": "$B$ has $dr$ entries and $A$ has $rk$. Full fine-tuning would train all $dk$ entries.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0051",
+      "deck": "llm-numbers",
+      "question": "LoRA with rank $r = 8$ on a $4096 \\times 4096$ matrix trains how many parameters?",
+      "options": [
+        "65,536",
+        "32,768",
+        "16,777,216",
+        "131,072"
+      ],
+      "answer": 0,
+      "explanation": "$8 \\times (4096 + 4096) = 65{,}536$, about 0.4% of the $4096^2 \\approx 16.8$M entries of the full matrix.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0052",
+      "deck": "optimization",
+      "question": "Which is the Adam update ($\\hat m_t, \\hat v_t$ are the bias-corrected moments)?",
+      "options": [
+        "$m_t = \\beta_1 m_{t-1} + (1-\\beta_1) g_t,\\ v_t = \\beta_2 v_{t-1} + (1-\\beta_2) g_t^2,\\ \\theta_t = \\theta_{t-1} - \\eta\\,\\dfrac{\\hat m_t}{\\sqrt{\\hat v_t} + \\epsilon}$",
+        "$m_t = \\beta_1 m_{t-1} + (1-\\beta_1) g_t,\\ v_t = \\beta_2 v_{t-1} + (1-\\beta_2) |g_t|,\\ \\theta_t = \\theta_{t-1} - \\eta\\,\\dfrac{\\hat m_t}{\\sqrt{\\hat v_t} + \\epsilon}$",
+        "$m_t = (1-\\beta_1) m_{t-1} + \\beta_1 g_t,\\ v_t = (1-\\beta_2) v_{t-1} + \\beta_2 g_t^2,\\ \\theta_t = \\theta_{t-1} - \\eta\\,\\dfrac{\\hat m_t}{\\sqrt{\\hat v_t} + \\epsilon}$",
+        "$m_t = \\beta_1 m_{t-1} + (1-\\beta_1) g_t,\\ v_t = \\beta_2 v_{t-1} + (1-\\beta_2) g_t^2,\\ \\theta_t = \\theta_{t-1} - \\eta\\,\\dfrac{\\hat m_t}{\\hat v_t + \\epsilon}$"
+      ],
+      "answer": 0,
+      "explanation": "$m$ is a running mean of gradients and $v$ of squared gradients, with $\\beta$ weighting the past. The step divides by $\\sqrt{\\hat v}$, the root of the second moment, not by $\\hat v$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0053",
+      "deck": "optimization",
+      "question": "Which is Adam's bias correction for the first moment?",
+      "options": [
+        "$\\hat m_t = \\dfrac{m_t}{\\beta_1^t}$",
+        "$\\hat m_t = \\dfrac{m_t}{(1 - \\beta_1)^t}$",
+        "$\\hat m_t = \\dfrac{m_t}{1 - \\beta_1^t}$",
+        "$\\hat m_t = m_t\\,(1 - \\beta_1^t)$"
+      ],
+      "answer": 2,
+      "explanation": "Starting from $m_0 = 0$, $\\mathbb{E}[m_t] \\approx (1-\\beta_1^t)\\,\\mathbb{E}[g]$, so dividing by $1-\\beta_1^t$ removes the bias. The factor goes to 1 as $t$ grows.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0054",
+      "deck": "optimization",
+      "question": "Why does Adam need bias correction?",
+      "options": [
+        "Gradients are biased by mini-batch sampling",
+        "$\\epsilon$ biases the step size upward",
+        "Weight decay biases the gradient toward zero",
+        "$m$ and $v$ start at zero, so early estimates are biased toward zero"
+      ],
+      "answer": 3,
+      "explanation": "After one step $m_1 = (1-\\beta_1)g_1$, far smaller than $g_1$. Bias correction rescales the moments to unbiased estimates while few steps have been averaged.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0055",
+      "deck": "optimization",
+      "question": "With $\\beta_2 = 0.999$, by what factor does bias correction scale $v_1$ at the first step?",
+      "options": [
+        "0.001",
+        "1000",
+        "1.001",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "$\\hat v_1 = v_1 / (1 - 0.999^1) = v_1 / 0.001 = 1000\\,v_1$. This makes $\\hat v_1 = g_1^2$ exactly.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0056",
+      "deck": "optimization",
+      "question": "With $\\beta_1 = 0.9$, $\\beta_2 = 0.999$ and no bias correction, how large is Adam's first step compared with the intended $\\eta$ (ignoring $\\epsilon$)?",
+      "options": [
+        "Exactly right, because the two biases cancel",
+        "About 3.2× too small",
+        "About 3.2× too large",
+        "About 10× too small"
+      ],
+      "answer": 2,
+      "explanation": "$m_1 = 0.1\\,g$ and $\\sqrt{v_1} = \\sqrt{0.001}\\,|g| \\approx 0.0316\\,|g|$, so $m_1/\\sqrt{v_1} \\approx 3.16$. With correction the ratio is exactly 1 in magnitude.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0057",
+      "deck": "optimization",
+      "question": "How does AdamW differ from Adam with L2 regularization?",
+      "options": [
+        "AdamW anneals the weight decay to zero during training",
+        "AdamW adds $\\lambda\\theta$ to the gradient before the moment estimates",
+        "AdamW applies weight decay only to biases and norms",
+        "AdamW subtracts $\\eta\\lambda\\theta$ from the weights directly; L2 adds $\\lambda\\theta$ to the gradient, where it gets divided by $\\sqrt{\\hat v}$"
+      ],
+      "answer": 3,
+      "explanation": "With L2 inside the gradient, weights with large gradient history are decayed less, because the decay is normalized too. Decoupling makes the decay uniform.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0058",
+      "deck": "optimization",
+      "question": "Which is the AdamW update with weight decay $\\lambda$?",
+      "options": [
+        "$\\theta_t = \\theta_{t-1} - \\eta\\left(\\dfrac{\\hat m_t}{\\sqrt{\\hat v_t} + \\epsilon} + \\lambda\\theta_{t-1}\\right)$",
+        "$\\theta_t = (1 + \\eta\\lambda)\\,\\theta_{t-1} - \\eta\\,\\dfrac{\\hat m_t}{\\sqrt{\\hat v_t} + \\epsilon}$",
+        "$\\theta_t = \\theta_{t-1} - \\eta\\,\\dfrac{\\hat m_t + \\lambda\\theta_{t-1}}{\\sqrt{\\hat v_t} + \\epsilon}$",
+        "$\\theta_t = \\theta_{t-1} - \\eta\\,\\dfrac{\\hat m_t}{\\sqrt{\\hat v_t} + \\epsilon + \\lambda\\theta_{t-1}}$"
+      ],
+      "answer": 0,
+      "explanation": "The decay term sits outside the adaptive normalization. $(1+\\eta\\lambda)$ would grow the weights instead of shrinking them.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0059",
+      "deck": "optimization",
+      "question": "Why use learning-rate warmup?",
+      "options": [
+        "Warmup raises the final learning rate above its peak value",
+        "Warmup is needed so cosine decay can start from zero",
+        "Early updates are unreliable (few samples in Adam's estimates, large gradients), so a big learning rate at the start can blow up training",
+        "Warmup reduces how much memory the optimizer state needs"
+      ],
+      "answer": 2,
+      "explanation": "Starting small lets the second-moment estimates settle and the network leave its chaotic initial phase. Post-norm transformers depend on warmup especially.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0060",
+      "deck": "optimization",
+      "question": "Which is gradient clipping by global norm (threshold $c$)?",
+      "options": [
+        "If $\\|g\\| > c$, set $g \\leftarrow g - c$",
+        "If $\\|g\\| > c$, set $g \\leftarrow g \\cdot \\|g\\| / c$",
+        "If $\\|g\\| > c$, set $g \\leftarrow g \\cdot c / \\|g\\|$",
+        "Clip each component of $g$ to $[-c, c]$"
+      ],
+      "answer": 2,
+      "explanation": "All gradients are rescaled together so their combined norm is $c$, which keeps the update's direction. Clipping components separately changes the direction.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0061",
+      "deck": "optimization",
+      "question": "Why clip gradients by their global norm?",
+      "options": [
+        "To remove the need for a learning-rate schedule",
+        "To turn the update into a sign update",
+        "To cap the step size on rare huge gradients (loss spikes) while keeping the update's direction",
+        "To make every gradient component the same size"
+      ],
+      "answer": 2,
+      "explanation": "A single bad batch can produce a gradient orders of magnitude larger than usual. Rescaling the whole vector limits the damage without distorting the direction.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0062",
+      "deck": "optimization",
+      "question": "What are the exponent and mantissa bits of bf16 and fp16?",
+      "options": [
+        "Both: 5 exponent, 10 mantissa; they differ in rounding",
+        "bf16: 8 exponent, 8 mantissa; fp16: 6 exponent, 10 mantissa",
+        "bf16: 8 exponent, 7 mantissa; fp16: 5 exponent, 10 mantissa",
+        "bf16: 5 exponent, 10 mantissa; fp16: 8 exponent, 7 mantissa"
+      ],
+      "answer": 2,
+      "explanation": "Both have one sign bit. bf16 copies fp32's 8-bit exponent and gives up precision; fp16 keeps more precision but much less range.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0063",
+      "deck": "optimization",
+      "question": "Why does fp16 training usually need loss scaling while bf16 does not?",
+      "options": [
+        "bf16 has a built-in loss scale in hardware",
+        "fp16 has fewer mantissa bits than bf16, so it rounds gradients more coarsely",
+        "fp16 cannot represent negative numbers",
+        "fp16's 5-bit exponent has a small range, so small gradients underflow to zero; bf16 has fp32's range"
+      ],
+      "answer": 3,
+      "explanation": "Multiplying the loss by a large factor shifts gradients into fp16's representable range; they are divided back before the update. bf16's 8-bit exponent covers the same range as fp32.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0064",
+      "deck": "optimization",
+      "question": "Which statement about bf16 and fp16 is false?",
+      "options": [
+        "bf16 has the same dynamic range as fp32",
+        "bf16 has more precision than fp16",
+        "fp16 overflows above about 65,504",
+        "Both formats use 16 bits"
+      ],
+      "answer": 1,
+      "explanation": "bf16 has 7 mantissa bits against fp16's 10, so it is less precise. It trades precision for range.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0065",
+      "deck": "optimization",
+      "question": "Which is SGD with (heavy-ball) momentum?",
+      "options": [
+        "$v_t = \\beta v_{t-1} - g_t^2,\\ \\theta_t = \\theta_{t-1} - \\eta v_t$",
+        "$v_t = \\beta g_t + v_{t-1},\\ \\theta_t = \\theta_{t-1} - \\eta v_t$",
+        "$v_t = \\beta v_{t-1} + g_t,\\ \\theta_t = \\theta_{t-1} - \\eta g_t$",
+        "$v_t = \\beta v_{t-1} + g_t,\\ \\theta_t = \\theta_{t-1} - \\eta v_t$"
+      ],
+      "answer": 3,
+      "explanation": "The velocity is an exponentially weighted sum of past gradients and the step follows it. Consistent directions build up speed and oscillating ones cancel.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0066",
+      "deck": "optimization",
+      "question": "For an $L$-smooth function, what is the largest range of constant step sizes for which the descent lemma guarantees that a gradient step decreases the loss (when $\\nabla f \\neq 0$)?",
+      "options": [
+        "$0 < \\eta < 4/L$",
+        "$0 < \\eta < 1/(2L)$",
+        "$0 < \\eta < 2/L$",
+        "$0 < \\eta < 1/L$"
+      ],
+      "answer": 2,
+      "explanation": "The descent lemma gives $f(x - \\eta\\nabla f) \\le f(x) - \\eta\\left(1 - \\frac{L\\eta}{2}\\right)\\|\\nabla f\\|^2$, which is a decrease whenever $\\eta < 2/L$. $\\eta = 1/L$ gives the largest guaranteed decrease.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0067",
+      "deck": "optimization",
+      "question": "Which is the definition of an $L$-smooth function?",
+      "options": [
+        "$f(y) \\ge f(x) + \\nabla f(x)^\\top (y - x) + \\frac{L}{2}\\|y - x\\|^2$ for all $x, y$",
+        "$\\|\\nabla f(x) - \\nabla f(y)\\| \\le L\\,\\|x - y\\|$ for all $x, y$",
+        "$\\|\\nabla f(x)\\| \\le L$ for all $x$",
+        "$|f(x) - f(y)| \\le L\\,\\|x - y\\|$ for all $x, y$"
+      ],
+      "answer": 1,
+      "explanation": "Smoothness means the gradient is $L$-Lipschitz. $|f(x) - f(y)| \\le L\\|x - y\\|$ is Lipschitz continuity of $f$ itself, and the quadratic lower bound is strong convexity with modulus $L$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0068",
+      "deck": "optimization",
+      "question": "Which is the definition of a convex function?",
+      "options": [
+        "$f(\\lambda x + (1-\\lambda)y) = \\lambda f(x) + (1-\\lambda) f(y)$ for all $x, y$ and $\\lambda \\in [0, 1]$",
+        "$f(\\lambda x + (1-\\lambda)y) \\le \\min(f(x), f(y))$ for all $x, y$ and $\\lambda \\in [0, 1]$",
+        "$f(\\lambda x + (1-\\lambda)y) \\ge \\lambda f(x) + (1-\\lambda) f(y)$ for all $x, y$ and $\\lambda \\in [0, 1]$",
+        "$f(\\lambda x + (1-\\lambda)y) \\le \\lambda f(x) + (1-\\lambda) f(y)$ for all $x, y$ and $\\lambda \\in [0, 1]$"
+      ],
+      "answer": 3,
+      "explanation": "The chord between any two points lies on or above the graph. The reversed inequality defines concave functions, and equality defines affine ones.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0069",
+      "deck": "optimization",
+      "question": "For a differentiable convex $f$, which inequality holds for all $x, y$?",
+      "options": [
+        "$f(y) \\le f(x) - \\nabla f(x)^\\top (y - x)$",
+        "$f(y) \\ge f(x) + \\nabla f(x)^\\top (y - x)$",
+        "$f(y) \\ge f(x) + \\|\\nabla f(x)\\|\\,\\|y - x\\|$",
+        "$f(y) \\le f(x) + \\nabla f(x)^\\top (y - x)$"
+      ],
+      "answer": 1,
+      "explanation": "Every tangent plane lies below the graph. This is why a point with $\\nabla f = 0$ is a global minimum of a convex function.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0070",
+      "deck": "optimization",
+      "question": "What did Reddi et al. show about Adam, and what does AMSGrad change?",
+      "options": [
+        "Adam diverges on non-convex problems; AMSGrad adds bias correction",
+        "Adam always converges on convex problems; AMSGrad only speeds it up",
+        "Adam can fail to converge even on simple convex problems; AMSGrad uses $\\hat v_t = \\max(\\hat v_{t-1}, v_t)$",
+        "Adam overfits; AMSGrad adds decoupled weight decay"
+      ],
+      "answer": 2,
+      "explanation": "Adam's effective step size can grow when $v$ shrinks, which their counterexample exploits. Keeping the maximum past $v$ makes the effective step size non-increasing.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0071",
+      "deck": "optimization",
+      "question": "What does μP (maximal update parametrization) make possible?",
+      "options": [
+        "Hyperparameters tuned on a narrow model transfer to much wider models",
+        "Training in 8-bit precision without loss scaling",
+        "Hyperparameters tuned on one dataset transfer to any other dataset",
+        "Training without any learning-rate schedule"
+      ],
+      "answer": 0,
+      "explanation": "μP scales initializations and per-layer learning rates with width so the optimal hyperparameters stay put as width grows. You tune a small proxy model and reuse its settings (\"μTransfer\").",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0072",
+      "deck": "optimization",
+      "question": "What does the Muon optimizer do?",
+      "options": [
+        "Computes an exact SVD of every weight matrix at each step",
+        "Applies the sign of the momentum as the update",
+        "Orthogonalizes the momentum update of 2D weight matrices with Newton–Schulz iterations",
+        "Scales each parameter's step by a running average of squared gradients"
+      ],
+      "answer": 2,
+      "explanation": "Newton–Schulz iterations push the update toward the nearest orthogonal matrix $UV^\\top$, equalizing its singular values. Scaling by squared gradients is Adam, and the sign of momentum is Lion.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0073",
+      "deck": "optimization",
+      "question": "Which statement about Muon is false?",
+      "options": [
+        "It works on 2D weight matrices",
+        "It approximates orthogonalization with Newton–Schulz iterations instead of an SVD",
+        "It is normally applied to every parameter, including embeddings, biases and norm gains",
+        "It is applied to a momentum-smoothed update, not the raw gradient"
+      ],
+      "answer": 2,
+      "explanation": "Muon is used for the hidden-layer weight matrices. Embeddings, the output head and scalar or vector parameters are usually trained with AdamW.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0074",
+      "deck": "optimization",
+      "question": "Which pairs each initialization with its variance and intended activation?",
+      "options": [
+        "He: $\\text{Var} = 2/(\\text{fan\\_in} + \\text{fan\\_out})$ for ReLU; Xavier: $\\text{Var} = 2/\\text{fan\\_in}$ for tanh",
+        "He: $\\text{Var} = 2/\\text{fan\\_in}$ for ReLU; Xavier: $\\text{Var} = 2/(\\text{fan\\_in} + \\text{fan\\_out})$ for tanh",
+        "He: $\\text{Var} = 2/\\text{fan\\_in}$ for tanh; Xavier: $\\text{Var} = 2/(\\text{fan\\_in} + \\text{fan\\_out})$ for ReLU",
+        "He: $\\text{Var} = 1/\\text{fan\\_in}$ for ReLU; Xavier: $\\text{Var} = 2/\\text{fan\\_in}$ for tanh"
+      ],
+      "answer": 1,
+      "explanation": "Both aim to keep activation variance constant across layers. Xavier averages fan-in and fan-out to balance the forward and backward passes.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0075",
+      "deck": "optimization",
+      "question": "Why does He initialization use $2/\\text{fan\\_in}$ rather than $1/\\text{fan\\_in}$?",
+      "options": [
+        "ReLU zeroes about half of its inputs, halving the second moment, so doubling the variance compensates",
+        "It compensates for the bias term",
+        "ReLU's gradient is 2 for positive inputs",
+        "It accounts for both the forward and the backward pass"
+      ],
+      "answer": 0,
+      "explanation": "With symmetric pre-activations, $\\mathbb{E}[\\text{ReLU}(z)^2] = \\frac{1}{2}\\mathbb{E}[z^2]$. The factor 2 keeps the signal's scale constant through depth.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0076",
+      "deck": "optimization",
+      "question": "The sigmoid's derivative is at most 0.25. Ignoring the weights, at most how much does a gradient shrink through 10 sigmoid layers?",
+      "options": [
+        "By a factor of about $10^{-3}$",
+        "By a factor of about $10^{-6}$",
+        "By a factor of about $10^{-10}$",
+        "By a factor of about $10^{-1}$"
+      ],
+      "answer": 1,
+      "explanation": "$0.25^{10} = 1/1{,}048{,}576 \\approx 10^{-6}$. This product of small derivatives is the classic vanishing-gradient problem.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0077",
+      "deck": "optimization",
+      "question": "Why do gradients vanish or explode in deep networks?",
+      "options": [
+        "The learning rate is shared across all layers",
+        "Floating-point rounding error accumulates once per layer",
+        "Backprop multiplies one Jacobian per layer, so factors consistently below or above 1 shrink or grow exponentially with depth",
+        "The loss function is non-convex"
+      ],
+      "answer": 2,
+      "explanation": "The chain rule makes the gradient at layer 1 a product of $L$ Jacobians. Residual connections, normalization and careful initialization keep those factors near 1.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0078",
+      "deck": "optimization",
+      "question": "What is a dead ReLU?",
+      "options": [
+        "A unit with a weight of exactly zero",
+        "A unit whose pre-activation is negative for every input, so it outputs 0 and gets zero gradient forever",
+        "A unit whose output saturates at a large positive value",
+        "A unit that outputs the same positive constant for every input"
+      ],
+      "answer": 1,
+      "explanation": "ReLU's gradient is 0 for negative inputs, so nothing pushes the unit back. Large learning rates or big negative biases cause it; leaky variants avoid it.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0079",
+      "deck": "post-training",
+      "question": "Which is the KL-regularized RLHF objective?",
+      "options": [
+        "$\\max_\\pi\\ \\mathbb{E}_{x,\\,y \\sim \\pi}[r(x,y)] + \\beta\\,\\mathrm{KL}(\\pi \\,\\|\\, \\pi_{ref})$",
+        "$\\max_\\pi\\ \\mathbb{E}_{x,\\,y \\sim \\pi}[r(x,y)] - \\beta\\,H(\\pi)$",
+        "$\\max_\\pi\\ \\mathbb{E}_{x,\\,y \\sim \\pi}[r(x,y)] - \\beta\\,\\mathrm{KL}(\\pi \\,\\|\\, \\pi_{ref})$",
+        "$\\min_\\pi\\ \\mathbb{E}_{x,\\,y \\sim \\pi}[r(x,y)] - \\beta\\,\\mathrm{KL}(\\pi \\,\\|\\, \\pi_{ref})$"
+      ],
+      "answer": 2,
+      "explanation": "Maximize reward while paying a penalty for drifting from the reference (SFT) policy. A plus sign would reward drifting away.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0080",
+      "deck": "post-training",
+      "question": "Under the Bradley–Terry model with real-valued rewards $r_a, r_b$ (as in RLHF reward models), what is the probability that response $a$ is preferred over $b$?",
+      "options": [
+        "$\\sigma(r_a - r_b)$",
+        "$\\sigma(r_b - r_a)$",
+        "$\\sigma(r_a)\\,(1 - \\sigma(r_b))$",
+        "$\\sigma(r_a + r_b)$"
+      ],
+      "answer": 0,
+      "explanation": "$\\sigma(r_a - r_b) = \\frac{e^{r_a}}{e^{r_a} + e^{r_b}}$. Only the reward difference matters, so rewards are defined up to a constant.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0081",
+      "deck": "post-training",
+      "question": "Which is the standard reward-model loss on a preference pair?",
+      "options": [
+        "$-\\log \\sigma(r_{rejected} - r_{chosen})$",
+        "$(r_{chosen} - r_{rejected})^2$",
+        "$-\\log \\sigma(r_{chosen} - r_{rejected})$",
+        "$-\\log \\sigma(r_{chosen}) - \\log \\sigma(r_{rejected})$"
+      ],
+      "answer": 2,
+      "explanation": "It is the negative log-likelihood of the observed preference under Bradley–Terry. It pushes the chosen reward above the rejected one.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0082",
+      "deck": "post-training",
+      "question": "Which is the DPO loss ($y_w$ preferred, $y_l$ rejected)?",
+      "options": [
+        "$-\\log \\sigma\\!\\left(\\beta \\log \\pi(y_w|x) - \\beta \\log \\pi(y_l|x)\\right)$",
+        "$-\\beta \\log \\sigma\\!\\left(\\frac{\\pi(y_w|x)}{\\pi_{ref}(y_w|x)} - \\frac{\\pi(y_l|x)}{\\pi_{ref}(y_l|x)}\\right)$",
+        "$-\\log \\sigma\\!\\left(\\beta \\log \\frac{\\pi(y_w|x)}{\\pi_{ref}(y_w|x)} - \\beta \\log \\frac{\\pi(y_l|x)}{\\pi_{ref}(y_l|x)}\\right)$",
+        "$-\\log \\sigma\\!\\left(\\beta \\log \\frac{\\pi(y_l|x)}{\\pi_{ref}(y_l|x)} - \\beta \\log \\frac{\\pi(y_w|x)}{\\pi_{ref}(y_w|x)}\\right)$"
+      ],
+      "answer": 2,
+      "explanation": "It is the Bradley–Terry loss with the implicit reward $\\beta \\log \\frac{\\pi}{\\pi_{ref}}$. Without $\\pi_{ref}$ nothing anchors the policy to the reference.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0083",
+      "deck": "post-training",
+      "question": "In DPO, what is the implicit reward of a response $y$?",
+      "options": [
+        "$\\beta \\log \\dfrac{\\pi(y|x)}{\\pi_{ref}(y|x)}$, up to a term that depends only on $x$",
+        "$\\dfrac{\\pi(y|x)}{\\pi_{ref}(y|x)}$",
+        "$\\beta\\,\\mathrm{KL}(\\pi \\,\\|\\, \\pi_{ref})$",
+        "$\\log \\pi(y|x)$"
+      ],
+      "answer": 0,
+      "explanation": "The optimal KL-regularized policy is $\\pi^* \\propto \\pi_{ref}\\, e^{r/\\beta}$. Solving for $r$ gives $\\beta \\log \\frac{\\pi^*}{\\pi_{ref}} + \\beta \\log Z(x)$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0084",
+      "deck": "post-training",
+      "question": "Why does the partition function $Z(x)$ drop out of the DPO loss?",
+      "options": [
+        "DPO assumes $Z(x) = 1$ for every prompt",
+        "Bradley–Terry uses only reward differences for the same prompt, so $\\beta \\log Z(x)$ cancels",
+        "$Z(x)$ is estimated by sampling and folded into $\\beta$",
+        "The reference model normalizes $Z(x)$ away"
+      ],
+      "answer": 1,
+      "explanation": "Both responses share the prompt $x$, so the $\\beta \\log Z(x)$ terms are identical and subtract out. This is what lets DPO skip a separate reward model.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0085",
+      "deck": "post-training",
+      "question": "Which is PPO's clipped surrogate objective (ratio $\\rho_t = \\pi_\\theta / \\pi_{\\theta_{old}}$)?",
+      "options": [
+        "$\\max\\!\\big(\\rho_t A_t,\\ \\text{clip}(\\rho_t, 1-\\epsilon, 1+\\epsilon)\\, A_t\\big)$",
+        "$\\min\\!\\big(\\rho_t A_t,\\ \\text{clip}(\\rho_t, 1-\\epsilon, 1+\\epsilon)\\, A_t\\big)$",
+        "$\\min\\!\\big(\\rho_t A_t,\\ \\text{clip}(\\rho_t, 1-\\epsilon, 1+\\epsilon)\\big)$",
+        "$\\text{clip}(\\rho_t A_t, 1-\\epsilon, 1+\\epsilon)$"
+      ],
+      "answer": 1,
+      "explanation": "The objective is maximized, and the min makes it a pessimistic bound. Clipping the product $\\rho_t A_t$ instead of the ratio has no sensible scale.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0086",
+      "deck": "post-training",
+      "question": "Why does PPO take the min of the clipped and unclipped terms?",
+      "options": [
+        "It removes the incentive to push the ratio past the clip range in the helpful direction, but still penalizes harmful moves",
+        "It guarantees the advantage estimates are unbiased",
+        "It makes the objective differentiable everywhere",
+        "It keeps the ratio exactly equal to 1"
+      ],
+      "answer": 0,
+      "explanation": "Once the ratio has moved past $1 \\pm \\epsilon$ in the direction the advantage favors, the gradient for that sample turns off. Moves that make the objective worse are never clipped away.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0087",
+      "deck": "post-training",
+      "question": "In PPO with $\\epsilon = 0.2$, a token has $A_t > 0$ and $\\rho_t = 1.5$. What gradient does the clipped objective give for it?",
+      "options": [
+        "The full gradient of $1.5\\,A_t$",
+        "A push to increase $\\rho_t$ further",
+        "Zero: the min picks the clipped term $1.2\\,A_t$, a constant",
+        "A push to bring $\\rho_t$ back down to 1.2"
+      ],
+      "answer": 2,
+      "explanation": "$\\min(1.5A_t, 1.2A_t) = 1.2A_t$ for $A_t > 0$, which does not depend on $\\theta$. The update gets no further push from this token.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0088",
+      "deck": "post-training",
+      "question": "In PPO, which case still gives a nonzero gradient even though $\\rho_t$ is outside $[1-\\epsilon, 1+\\epsilon]$?",
+      "options": [
+        "None: outside the range the gradient is always zero",
+        "$A_t > 0$ and $\\rho_t > 1+\\epsilon$",
+        "$A_t < 0$ and $\\rho_t > 1+\\epsilon$",
+        "$A_t < 0$ and $\\rho_t < 1-\\epsilon$"
+      ],
+      "answer": 2,
+      "explanation": "With $A_t < 0$ and $\\rho_t$ large, the unclipped term $\\rho_t A_t$ is the smaller one, so it is used and keeps penalizing the bad action. Clipping only removes gradient in the direction that already helped.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0089",
+      "deck": "post-training",
+      "question": "How does GRPO compute advantages?",
+      "options": [
+        "Sample a group of responses to one prompt and normalize each reward by the group's mean and standard deviation",
+        "Use generalized advantage estimation with $\\lambda = 1$",
+        "Use the reward of a single greedy response as the baseline",
+        "Subtract a learned value network's prediction from each reward"
+      ],
+      "answer": 0,
+      "explanation": "$A_i = \\frac{r_i - \\text{mean}(r)}{\\text{std}(r)}$ within the group. The group acts as the baseline, so there is no critic.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0090",
+      "deck": "post-training",
+      "question": "What is the main practical benefit of GRPO over PPO for LLMs?",
+      "options": [
+        "No value network is needed, which saves memory and compute",
+        "It never needs a reference model",
+        "It needs no reward signal",
+        "Its advantages are exact rather than estimated"
+      ],
+      "answer": 0,
+      "explanation": "A PPO critic is usually as large as the policy. GRPO replaces it with group statistics, at the cost of sampling several responses per prompt.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0091",
+      "deck": "post-training",
+      "question": "What is reward hacking, and how does the KL penalty help?",
+      "options": [
+        "The reward model overfits its training labels; the KL term regularizes the reward model",
+        "The policy collapses to one response; the KL term adds entropy",
+        "The reward is too sparse; the KL term adds dense intermediate rewards",
+        "The policy exploits flaws in the reward model to raise reward without real quality; the KL term keeps it near the reference, where the reward model is reliable"
+      ],
+      "answer": 3,
+      "explanation": "A learned reward is a proxy that is only accurate near the data it was trained on. Penalizing divergence from $\\pi_{ref}$ limits how far the policy can wander into regions it can exploit.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0092",
+      "deck": "post-training",
+      "question": "Which is the policy-gradient (REINFORCE) estimator?",
+      "options": [
+        "$\\nabla_\\theta J = \\mathbb{E}\\big[\\nabla_\\theta \\pi_\\theta(a|s)\\, R\\big]$",
+        "$\\nabla_\\theta J = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a|s)\\, R\\big]$",
+        "$\\nabla_\\theta J = \\mathbb{E}\\big[\\log \\pi_\\theta(a|s)\\, \\nabla_\\theta R\\big]$",
+        "$\\nabla_\\theta J = \\mathbb{E}\\big[\\nabla_\\theta \\log \\pi_\\theta(a|s)\\big]\\,\\mathbb{E}[R]$"
+      ],
+      "answer": 1,
+      "explanation": "The return is not differentiable, but the probability of sampling it is. The log-derivative trick moves the gradient onto $\\log \\pi$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0093",
+      "deck": "post-training",
+      "question": "What is the log-derivative trick?",
+      "options": [
+        "$\\nabla_\\theta p_\\theta(x) = p_\\theta(x)\\, \\nabla_\\theta \\log p_\\theta(x)$",
+        "$\\nabla_\\theta p_\\theta(x) = \\nabla_\\theta \\log p_\\theta(x) / p_\\theta(x)$",
+        "$\\nabla_\\theta p_\\theta(x) = \\log p_\\theta(x)\\, \\nabla_\\theta p_\\theta(x)$",
+        "$\\nabla_\\theta \\log p_\\theta(x) = p_\\theta(x)\\, \\nabla_\\theta p_\\theta(x)$"
+      ],
+      "answer": 0,
+      "explanation": "It follows from $\\nabla \\log p = \\nabla p / p$. It turns $\\nabla \\mathbb{E}_{p_\\theta}[f]$ into $\\mathbb{E}_{p_\\theta}[f\\, \\nabla \\log p_\\theta]$, which can be estimated from samples.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0094",
+      "deck": "post-training",
+      "question": "Why does subtracting a state-dependent baseline $b(s)$ leave the policy gradient unbiased?",
+      "options": [
+        "The baseline is subtracted from both the reward and the log-probability",
+        "$\\mathbb{E}_{a \\sim \\pi}[\\nabla_\\theta \\log \\pi_\\theta(a|s)] = 0$, so the baseline term has zero mean",
+        "Bias cancels out over many episodes",
+        "The baseline is always equal to the true value function"
+      ],
+      "answer": 1,
+      "explanation": "$\\sum_a \\pi\\, \\nabla \\log \\pi = \\sum_a \\nabla \\pi = \\nabla \\sum_a \\pi = \\nabla 1 = 0$. The baseline lowers variance without changing the expected gradient.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0095",
+      "deck": "post-training",
+      "question": "Which statement about baselines in policy gradients is false?",
+      "options": [
+        "A baseline that depends on the sampled action is still unbiased in general",
+        "A state-dependent baseline keeps the estimator unbiased",
+        "A good baseline reduces the variance of the gradient estimate",
+        "The value function $V(s)$ is a common choice of baseline"
+      ],
+      "answer": 0,
+      "explanation": "The zero-mean argument needs $b$ to be constant with respect to the action. An action-dependent baseline generally introduces bias unless corrected.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0096",
+      "deck": "post-training",
+      "question": "Which is the Bellman equation for $V^\\pi$?",
+      "options": [
+        "$V^\\pi(s) = \\max_a \\mathbb{E}_{s'}\\big[r(s,a) + \\gamma V^\\pi(s')\\big]$",
+        "$V^\\pi(s) = \\mathbb{E}_{a \\sim \\pi,\\, s'}\\big[r(s,a) + V^\\pi(s')\\big]\\gamma$",
+        "$V^\\pi(s) = \\mathbb{E}_{a \\sim \\pi}\\big[r(s,a)\\big] + \\gamma V^\\pi(s)$",
+        "$V^\\pi(s) = \\mathbb{E}_{a \\sim \\pi,\\, s'}\\big[r(s,a) + \\gamma V^\\pi(s')\\big]$"
+      ],
+      "answer": 3,
+      "explanation": "The value is the expected immediate reward plus the discounted value of the next state, with actions drawn from $\\pi$. A max over actions gives the Bellman optimality equation for $V^*$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0097",
+      "deck": "post-training",
+      "question": "Which is the Bellman equation for $Q^\\pi$?",
+      "options": [
+        "$Q^\\pi(s,a) = r(s,a) + \\gamma\\, Q^\\pi(s,a)$",
+        "$Q^\\pi(s,a) = \\mathbb{E}_{s'}\\big[r(s,a)\\big] + \\gamma\\, V^\\pi(s)$",
+        "$Q^\\pi(s,a) = \\mathbb{E}_{s'}\\big[r(s,a) + \\gamma \\max_{a'} Q^\\pi(s',a')\\big]$",
+        "$Q^\\pi(s,a) = \\mathbb{E}_{s'}\\big[r(s,a) + \\gamma\\, \\mathbb{E}_{a' \\sim \\pi} Q^\\pi(s',a')\\big]$"
+      ],
+      "answer": 3,
+      "explanation": "After taking $a$, the next action follows $\\pi$. Using $\\max_{a'}$ gives the optimality equation for $Q^*$, the basis of Q-learning.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0098",
+      "deck": "post-training",
+      "question": "What is the advantage function, and what is its mean under the policy?",
+      "options": [
+        "$A^\\pi(s,a) = Q^\\pi(s,a) - V^\\pi(s)$, and its mean is $V^\\pi(s)$",
+        "$A^\\pi(s,a) = Q^\\pi(s,a) - r(s,a)$, and its mean is 0",
+        "$A^\\pi(s,a) = Q^\\pi(s,a) - V^\\pi(s)$, and $\\mathbb{E}_{a \\sim \\pi}[A^\\pi(s,a)] = 0$",
+        "$A^\\pi(s,a) = V^\\pi(s) - Q^\\pi(s,a)$, and its mean is $V^\\pi(s)$"
+      ],
+      "answer": 2,
+      "explanation": "The advantage says how much better action $a$ is than the policy's average action in $s$. Since $V^\\pi(s) = \\mathbb{E}_{a \\sim \\pi}[Q^\\pi(s,a)]$, it averages to zero.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0099",
+      "deck": "post-training",
+      "question": "In GAE, what does $\\lambda$ trade off?",
+      "options": [
+        "$\\lambda = 0$ is Monte Carlo (high variance); $\\lambda = 1$ is one-step TD (more bias)",
+        "$\\lambda = 0$ is one-step TD (low variance, more bias); $\\lambda = 1$ is the Monte Carlo return minus $V$ (unbiased, high variance)",
+        "$\\lambda$ is the discount factor for future rewards",
+        "$\\lambda$ trades off exploration against exploitation"
+      ],
+      "answer": 1,
+      "explanation": "GAE is $\\sum_l (\\gamma\\lambda)^l \\delta_{t+l}$ with $\\delta_t = r_t + \\gamma V(s_{t+1}) - V(s_t)$. Small $\\lambda$ trusts the value function more; large $\\lambda$ trusts sampled rewards more.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0100",
+      "deck": "post-training",
+      "question": "Which is the GAE advantage estimate?",
+      "options": [
+        "$\\hat A_t = \\sum_{l \\ge 0} (\\gamma\\lambda)^l\\, \\delta_{t+l}$, with $\\delta_t = r_t + V(s_{t+1}) - \\gamma V(s_t)$",
+        "$\\hat A_t = \\sum_{l \\ge 0} \\lambda^l\\, r_{t+l} - V(s_t)$",
+        "$\\hat A_t = \\delta_t + \\lambda\\, V(s_{t+1})$",
+        "$\\hat A_t = \\sum_{l \\ge 0} (\\gamma\\lambda)^l\\, \\delta_{t+l}$, with $\\delta_t = r_t + \\gamma V(s_{t+1}) - V(s_t)$"
+      ],
+      "answer": 3,
+      "explanation": "It is an exponentially weighted sum of TD errors. The $\\gamma$ belongs on the next state's value inside $\\delta_t$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0101",
+      "deck": "post-training",
+      "question": "With samples $x \\sim q$ and $r = p(x)/q(x)$, which of Schulman's estimators of $\\mathrm{KL}(q \\,\\|\\, p)$ is unbiased and always $\\ge 0$?",
+      "options": [
+        "$k_3 = (r - 1) - \\log r$",
+        "$k_2 = \\tfrac{1}{2}(\\log r)^2$",
+        "$(r - 1)^2$",
+        "$k_1 = -\\log r$"
+      ],
+      "answer": 0,
+      "explanation": "$k_1$ is unbiased but negative whenever $p(x) > q(x)$. $k_2$ is always $\\ge 0$ and low-variance but biased. $k_3$ adds the zero-mean term $r - 1$ to $k_1$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0102",
+      "deck": "post-training",
+      "question": "Why is $k_3 = (r - 1) - \\log r$ always $\\ge 0$?",
+      "options": [
+        "Because $r \\ge 1$ for every sample",
+        "Because squaring removes the sign",
+        "Because $\\log r \\ge r - 1$ for all $r > 0$",
+        "Because $\\log r \\le r - 1$ for all $r > 0$"
+      ],
+      "answer": 3,
+      "explanation": "The tangent line of $\\log$ at 1 lies above it, so $(r-1) - \\log r \\ge 0$, with equality at $r = 1$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0103",
+      "deck": "post-training",
+      "question": "With $x \\sim q$ and $r = p(x)/q(x)$, why is $k_3 = (r - 1) - \\log r$ an unbiased estimator of $\\mathrm{KL}(q \\,\\|\\, p)$?",
+      "options": [
+        "It is the second-order Taylor expansion of the KL",
+        "$\\mathbb{E}_q[r - 1] = 0$, so it has the same mean as $k_1 = -\\log r$, which is unbiased",
+        "$\\mathbb{E}_q[\\log r] = 0$ when $p$ and $q$ are close",
+        "Its square root is an unbiased estimate of total variation"
+      ],
+      "answer": 1,
+      "explanation": "$\\mathbb{E}_q[r] = \\sum_x q\\,\\frac{p}{q} = 1$, so $r - 1$ is a zero-mean control variate. Adding it adds no bias and typically lowers variance when $p$ and $q$ are close.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0104",
+      "deck": "inference",
+      "question": "What does sampling temperature $T$ do?",
+      "options": [
+        "Keeps only tokens whose probability exceeds $T$",
+        "Adds $T$ to every logit before the softmax",
+        "Multiplies the logits by $T$: $T < 1$ flattens, $T > 1$ sharpens",
+        "Divides the logits by $T$ before the softmax: $T < 1$ sharpens, $T > 1$ flattens, $T \\to 0$ approaches greedy"
+      ],
+      "answer": 3,
+      "explanation": "$p_i \\propto e^{z_i / T}$. Adding a constant to all logits would change nothing, since softmax is shift-invariant.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0105",
+      "deck": "inference",
+      "question": "Two tokens have logits 2 and 0. At temperature $T = 2$, what is the probability of the first?",
+      "options": [
+        "About 0.98",
+        "About 0.73",
+        "About 0.88",
+        "0.5"
+      ],
+      "answer": 1,
+      "explanation": "Dividing by 2 gives logits 1 and 0, so $p = \\sigma(1) \\approx 0.73$. At $T = 1$ it would be $\\sigma(2) \\approx 0.88$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0106",
+      "deck": "inference",
+      "question": "What does top-k sampling do?",
+      "options": [
+        "Keeps the $k$ most likely tokens, renormalizes them, and samples",
+        "Keeps tokens until their cumulative probability reaches $k$",
+        "Samples $k$ tokens and keeps the most likely one",
+        "Keeps the $k$ least likely tokens to add diversity"
+      ],
+      "answer": 0,
+      "explanation": "Everything outside the top $k$ gets probability 0. The fixed $k$ ignores how peaked the distribution is, which is what top-p fixes.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0107",
+      "deck": "inference",
+      "question": "What does top-p (nucleus) sampling do?",
+      "options": [
+        "Keeps the top $p$ fraction of the vocabulary",
+        "Keeps every token whose individual probability is at least $p$",
+        "Scales the probabilities so the largest equals $p$",
+        "Keeps the smallest set of most likely tokens whose total probability is at least $p$, renormalizes, and samples"
+      ],
+      "answer": 3,
+      "explanation": "The kept set adapts to the distribution: a few tokens when it is peaked, many when it is flat.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0108",
+      "deck": "inference",
+      "question": "The sorted next-token probabilities are 0.5, 0.2, 0.15, 0.1, 0.05. With top-p, $p = 0.8$, how many tokens are kept?",
+      "options": [
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "$0.5 + 0.2 = 0.7 < 0.8$, so a third token is needed: $0.7 + 0.15 = 0.85 \\ge 0.8$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0109",
+      "deck": "inference",
+      "question": "What is perplexity?",
+      "options": [
+        "The average per-token cross-entropy",
+        "$\\exp$ of the average per-token cross-entropy (in nats)",
+        "$\\exp$ of the total cross-entropy of the sequence",
+        "$1/$ the average per-token probability"
+      ],
+      "answer": 1,
+      "explanation": "Perplexity $= \\exp\\!\\left(-\\frac{1}{N}\\sum_i \\log p(x_i)\\right)$. It can be read as the effective number of equally likely choices per token.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0110",
+      "deck": "inference",
+      "question": "A model assigns uniform probability over a 50,000-token vocabulary. What is its perplexity?",
+      "options": [
+        "50,000",
+        "25,000",
+        "$\\log 50{,}000 \\approx 10.8$",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "The cross-entropy is $\\log 50{,}000$ nats per token and $\\exp(\\log 50{,}000) = 50{,}000$. The perplexity of a uniform guess equals the number of choices.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0111",
+      "deck": "inference",
+      "question": "A model's average cross-entropy is $\\ln 4$ nats per token. What is its perplexity?",
+      "options": [
+        "$\\ln 4 \\approx 1.39$",
+        "4",
+        "2",
+        "16"
+      ],
+      "answer": 1,
+      "explanation": "Perplexity is $e^{\\ln 4} = 4$, as uncertain as a fair choice among 4 tokens. If the loss were in bits you would use $2^{H}$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0112",
+      "deck": "inference",
+      "question": "In speculative decoding with target $p$ and draft $q$, when is a drafted token $x$ accepted?",
+      "options": [
+        "With probability $p(x)$",
+        "Only if $x$ is the target model's argmax",
+        "With probability $\\min\\!\\left(1, \\frac{p(x)}{q(x)}\\right)$",
+        "With probability $\\min\\!\\left(1, \\frac{q(x)}{p(x)}\\right)$"
+      ],
+      "answer": 2,
+      "explanation": "Tokens the draft overestimates are accepted less often, and tokens it underestimates are always accepted. With the right resampling on rejection, the output matches $p$ exactly.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0113",
+      "deck": "inference",
+      "question": "In speculative decoding, what happens when a drafted token is rejected?",
+      "options": [
+        "Take the target model's argmax",
+        "Sample a replacement from $\\max(0,\\, p - q)$, renormalized",
+        "Sample a replacement from $q$ again",
+        "Sample a replacement from $p$"
+      ],
+      "answer": 1,
+      "explanation": "The residual $\\max(0, p - q)$ restores exactly the probability mass the draft under-proposed. Sampling from $p$ itself would double-count tokens that could already be accepted.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0114",
+      "deck": "inference",
+      "question": "Which statement about speculative decoding is false?",
+      "options": [
+        "The speedup depends on how often the draft's tokens are accepted",
+        "With the standard acceptance rule the output distribution is exactly the target model's",
+        "The target model checks several drafted tokens in one forward pass",
+        "It slightly changes the output distribution; that is the price of the speedup"
+      ],
+      "answer": 3,
+      "explanation": "The accept/resample scheme is a form of rejection sampling that reproduces $p$ exactly. The speed comes from verifying several tokens per target forward pass.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0115",
+      "deck": "inference",
+      "question": "Which statement about FlashAttention is false?",
+      "options": [
+        "It reduces FLOPs by approximating attention with a low-rank factorization",
+        "It avoids writing the $n \\times n$ score matrix to HBM by tiling",
+        "It computes exact attention",
+        "Its speedup comes mainly from fewer memory reads and writes"
+      ],
+      "answer": 0,
+      "explanation": "FlashAttention does the same math, even slightly more FLOPs from recomputation. It is fast because it keeps tiles in on-chip SRAM and fuses the steps.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0116",
+      "deck": "inference",
+      "question": "How does FlashAttention compute a softmax over keys it processes block by block?",
+      "options": [
+        "It keeps a running max and running sum per row, rescaling earlier partial results when the max increases",
+        "It computes the full row of scores once and caches it in HBM",
+        "It approximates the softmax with a Taylor expansion",
+        "It normalizes each block separately and averages the blocks"
+      ],
+      "answer": 0,
+      "explanation": "When a new block raises the max from $m$ to $m'$, earlier sums and outputs are multiplied by $e^{m - m'}$. This \"online softmax\" gives the exact result without holding the whole row.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0117",
+      "deck": "inference",
+      "question": "Why does a mixture-of-experts model need a load-balancing auxiliary loss?",
+      "options": [
+        "Without it the router tends to send most tokens to a few experts, wasting the others and overflowing their capacity",
+        "It makes routing differentiable",
+        "It keeps the experts' weights from diverging from each other",
+        "It reduces the number of experts each token uses"
+      ],
+      "answer": 0,
+      "explanation": "Popular experts get more training and become even more popular. The auxiliary loss pushes the router toward an even split of tokens.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0118",
+      "deck": "inference",
+      "question": "An MoE layer has 8 experts and routes each token to its top 2. What fraction of the expert parameters does one token use?",
+      "options": [
+        "12.5%",
+        "100%",
+        "50%",
+        "25%"
+      ],
+      "answer": 3,
+      "explanation": "$2 / 8 = 25\\%$. The model's total parameter count is large, but per-token compute scales with the active experts only.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0119",
+      "deck": "inference",
+      "question": "What is top-k routing in a mixture-of-experts layer?",
+      "options": [
+        "A router scores the experts per token, sends it to the $k$ best, and mixes their outputs weighted by the gate values",
+        "Every expert processes every token and the top $k$ outputs are kept",
+        "Each expert picks its $k$ favorite tokens from the whole sequence",
+        "The token is sent to $k$ random experts and their outputs are averaged"
+      ],
+      "answer": 0,
+      "explanation": "Each token is processed only by its chosen experts, which keeps compute low. Letting experts pick tokens is a different scheme (expert-choice routing).",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0120",
+      "deck": "inference",
+      "question": "Why is quantizing LLM activations harder than quantizing weights?",
+      "options": [
+        "Activations change every step of training",
+        "Activations are stored in fp32 and cannot be converted",
+        "A few activation feature dimensions have huge outliers; a scale set by them leaves too little resolution for the other values",
+        "Activations are always negative"
+      ],
+      "answer": 2,
+      "explanation": "With one scale per tensor, an outlier 100× larger than typical values forces most values into a few quantization levels. Methods like LLM.int8 and SmoothQuant work around these outliers.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0121",
+      "deck": "inference",
+      "question": "For decoding at batch size 1, why does weight-only quantization (e.g. 4-bit weights, 16-bit activations) give a real speedup?",
+      "options": [
+        "It removes the need for a KV cache",
+        "4-bit matrix multiplications have far more FLOPs per second",
+        "It reduces the number of layers",
+        "Decoding is memory-bandwidth bound, and smaller weights mean fewer bytes to read per token"
+      ],
+      "answer": 3,
+      "explanation": "At batch size 1 every weight is read once per token for very little compute. Weight-plus-activation quantization (e.g. W8A8) mainly helps compute-bound, large-batch cases.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0122",
+      "deck": "inference",
+      "question": "How do best-of-n and sequential revision differ as ways to spend test-time compute?",
+      "options": [
+        "Both sample in parallel; they differ only in the verifier",
+        "Best-of-n samples $n$ independent answers and picks one with a verifier; sequential revision has the model improve its previous attempt",
+        "Best-of-n needs no verifier or reward model, sequential revision does",
+        "Best-of-n refines one answer $n$ times; sequential revision samples in parallel"
+      ],
+      "answer": 1,
+      "explanation": "Best-of-n is parallel and relies on a good selector. Sequential revision lets each attempt condition on the last one.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0123",
+      "deck": "inference",
+      "question": "What does logit soft-capping do?",
+      "options": [
+        "Replaces logits $z$ with $c \\cdot \\tanh(z / c)$, smoothly bounding them to $(-c, c)$",
+        "Divides logits by their norm",
+        "Clips logits to $[-c, c]$ with a hard threshold",
+        "Subtracts the maximum logit before the softmax"
+      ],
+      "answer": 0,
+      "explanation": "$\\tanh$ is near-linear for small logits and saturates for large ones, so extreme logits cannot run away while gradients stay smooth.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0124",
+      "deck": "inference",
+      "question": "What does the z-loss penalize?",
+      "options": [
+        "$(\\log Z)^2$, where $Z = \\sum_i e^{z_i}$, keeping the softmax normalizer near 1",
+        "The squared L2 norm of the weights",
+        "The entropy of the output distribution",
+        "The KL divergence to a reference model"
+      ],
+      "answer": 0,
+      "explanation": "A small coefficient times $\\log^2 Z$ stops the logits from drifting to large values, which improves numerical stability in large-scale training.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0125",
+      "deck": "distillation",
+      "question": "Which is the knowledge-distillation loss with temperature $T$ (teacher logits $z_t$, student logits $z_s$)?",
+      "options": [
+        "$\\frac{1}{T^2} \\cdot \\mathrm{KL}\\big(\\text{softmax}(z_t/T) \\,\\|\\, \\text{softmax}(z_s/T)\\big)$",
+        "$T^2 \\cdot \\mathrm{KL}\\big(\\text{softmax}(z_s/T) \\,\\|\\, \\text{softmax}(z_t/T)\\big)$",
+        "$T^2 \\cdot \\mathrm{KL}\\big(\\text{softmax}(z_t/T) \\,\\|\\, \\text{softmax}(z_s/T)\\big)$",
+        "$T \\cdot \\mathrm{KL}\\big(\\text{softmax}(z_t/T) \\,\\|\\, \\text{softmax}(z_s/T)\\big)$"
+      ],
+      "answer": 2,
+      "explanation": "Both distributions are softened by the same temperature, and the teacher is the target, so it goes first in the KL. The $T^2$ factor rescales the gradients.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0126",
+      "deck": "distillation",
+      "question": "Why is the distillation loss multiplied by $T^2$?",
+      "options": [
+        "It cancels the temperature inside the softmax exactly",
+        "It converts the KL from nats to bits",
+        "It makes the student's distribution sharper than the teacher's",
+        "The soft-target gradients shrink roughly as $1/T^2$, so $T^2$ keeps their size comparable to the hard-label loss"
+      ],
+      "answer": 3,
+      "explanation": "Dividing logits by $T$ scales the gradient by $1/T$, and the softened probability differences shrink by about another $1/T$. Multiplying by $T^2$ lets you change $T$ without retuning the loss weights.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0127",
+      "deck": "distillation",
+      "question": "Why use a temperature $T > 1$ in knowledge distillation?",
+      "options": [
+        "It softens the teacher's distribution, exposing how it ranks the wrong classes",
+        "It removes the need for hard labels",
+        "It speeds up the student's forward pass",
+        "It makes the teacher more confident"
+      ],
+      "answer": 0,
+      "explanation": "At $T = 1$ a confident teacher puts nearly all mass on one class. Softening reveals that, for example, a \"2\" looks more like a \"3\" than a \"7\", which is extra signal for the student.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0128",
+      "deck": "distillation",
+      "question": "Fitting a unimodal $q$ to a bimodal $p$: what does minimizing reverse KL, $\\mathrm{KL}(q \\,\\|\\, p)$, tend to do?",
+      "options": [
+        "Match $p$ exactly",
+        "Put most of its mass between the modes",
+        "Lock onto one mode (mode-seeking)",
+        "Spread over both modes (mode-covering)"
+      ],
+      "answer": 2,
+      "explanation": "Reverse KL heavily penalizes $q$ putting mass where $p$ is small, so it avoids the gap and picks one mode. Forward KL penalizes $q$ missing mass where $p$ is large, so it stretches to cover both.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0129",
+      "deck": "distillation",
+      "question": "Which statement about forward and reverse KL is false?",
+      "options": [
+        "Forward KL, $\\mathrm{KL}(p \\,\\|\\, q)$, heavily penalizes $q$ for putting mass where $p$ is near zero",
+        "Maximum-likelihood training minimizes forward KL from the data distribution",
+        "Forward KL is mode-covering",
+        "Reverse KL, $\\mathrm{KL}(q \\,\\|\\, p)$, is mode-seeking"
+      ],
+      "answer": 0,
+      "explanation": "Forward KL weights errors by $p$, so it barely cares where $p \\approx 0$, and it blows up where $q \\approx 0$ but $p > 0$. Penalizing mass in $p$'s low regions is what reverse KL does.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0130",
+      "deck": "distillation",
+      "question": "What distinguishes on-policy from off-policy distillation?",
+      "options": [
+        "On-policy updates the teacher too; off-policy freezes it",
+        "On-policy uses reinforcement learning rewards; off-policy uses KL",
+        "On-policy distills one token at a time; off-policy distills whole sequences",
+        "On-policy computes the loss on sequences the student samples; off-policy uses fixed data or teacher-generated sequences"
+      ],
+      "answer": 3,
+      "explanation": "In on-policy distillation the teacher scores the student's own samples. The student is trained on the states it actually visits.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0131",
+      "deck": "distillation",
+      "question": "Why does on-policy distillation reduce exposure bias?",
+      "options": [
+        "The teacher is more accurate on its own samples",
+        "It uses a lower temperature",
+        "It needs fewer training tokens per step",
+        "The student is trained on its own generations, so it learns to recover from its own mistakes"
+      ],
+      "answer": 3,
+      "explanation": "Off-policy training only shows the student perfect prefixes. At inference it must continue its own imperfect prefixes, a distribution it never trained on.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0132",
+      "deck": "distillation",
+      "question": "With $K$ classes and smoothing $\\epsilon$, what target does label smoothing use?",
+      "options": [
+        "$(1 - \\epsilon)\\,\\text{one-hot}$, with $\\epsilon$ added only to the second most likely class",
+        "$(1 - \\epsilon)\\,\\text{one-hot} + \\epsilon / K$ for every class",
+        "$\\text{one-hot} - \\epsilon / K$ for every class",
+        "$(1 - \\epsilon)\\,\\text{one-hot} + \\epsilon$ for every class"
+      ],
+      "answer": 1,
+      "explanation": "It mixes the one-hot target with a uniform distribution, so the model is discouraged from driving logits to extremes.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0133",
+      "deck": "distillation",
+      "question": "With label smoothing $\\epsilon = 0.1$, $K = 10$ classes and target $(1 - \\epsilon)\\,\\text{one-hot} + \\epsilon/K$, what is the target probability for the correct class?",
+      "options": [
+        "0.81",
+        "0.91",
+        "0.99",
+        "0.9"
+      ],
+      "answer": 1,
+      "explanation": "$(1 - 0.1) \\cdot 1 + 0.1/10 = 0.9 + 0.01 = 0.91$. Each wrong class gets $0.01$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0134",
+      "deck": "info-theory",
+      "question": "Which is the entropy of a discrete distribution $P$?",
+      "options": [
+        "$H(P) = \\sum_x P(x) \\log P(x)$",
+        "$H(P) = -\\sum_x P(x) \\log P(x)$",
+        "$H(P) = -\\sum_x P(x)^2 \\log P(x)$",
+        "$H(P) = -\\sum_x \\log P(x)$"
+      ],
+      "answer": 1,
+      "explanation": "Entropy is the expected information content $\\mathbb{E}[-\\log P(x)]$. The minus sign makes it non-negative, since $\\log P \\le 0$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0135",
+      "deck": "info-theory",
+      "question": "An event has probability $1/8$. What is its information content in bits?",
+      "options": [
+        "8 bits",
+        "0.125 bits",
+        "1/3 bit",
+        "3 bits"
+      ],
+      "answer": 3,
+      "explanation": "$-\\log_2(1/8) = 3$. Rarer events carry more information.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0136",
+      "deck": "info-theory",
+      "question": "What is the entropy of a uniform distribution over 8 outcomes?",
+      "options": [
+        "3 bits",
+        "8 bits",
+        "2.08 bits",
+        "1 bit"
+      ],
+      "answer": 0,
+      "explanation": "$\\log_2 8 = 3$ bits. The uniform distribution has the maximum entropy for a fixed number of outcomes. (2.08 is $\\ln 8$, the value in nats.)",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0137",
+      "deck": "info-theory",
+      "question": "How does cross-entropy decompose?",
+      "options": [
+        "$H(P, Q) = H(P) - \\mathrm{KL}(P \\,\\|\\, Q)$",
+        "$H(P, Q) = H(P) + \\mathrm{KL}(Q \\,\\|\\, P)$",
+        "$H(P, Q) = H(Q) + \\mathrm{KL}(P \\,\\|\\, Q)$",
+        "$H(P, Q) = H(P) + \\mathrm{KL}(P \\,\\|\\, Q)$"
+      ],
+      "answer": 3,
+      "explanation": "$-\\sum P \\log Q = -\\sum P \\log P + \\sum P \\log \\frac{P}{Q}$. Cross-entropy is never below the entropy of the true distribution.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0138",
+      "deck": "info-theory",
+      "question": "Why does minimizing cross-entropy $H(P, Q_\\theta)$ over the model $Q_\\theta$ also minimize $\\mathrm{KL}(P \\,\\|\\, Q_\\theta)$?",
+      "options": [
+        "Cross-entropy and KL are the same quantity",
+        "KL is always smaller than cross-entropy",
+        "$H(P)$ does not depend on $\\theta$, so the two differ by a constant",
+        "Both are convex in $\\theta$"
+      ],
+      "answer": 2,
+      "explanation": "$H(P, Q_\\theta) = H(P) + \\mathrm{KL}(P \\,\\|\\, Q_\\theta)$, and the data entropy $H(P)$ is fixed. So they have the same minimizer.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0139",
+      "deck": "info-theory",
+      "question": "Which statement about KL divergence is false?",
+      "options": [
+        "In general $\\mathrm{KL}(P \\,\\|\\, Q) \\ne \\mathrm{KL}(Q \\,\\|\\, P)$",
+        "It is symmetric whenever both distributions are Gaussian",
+        "It can be infinite when $Q(x) = 0$ somewhere that $P(x) > 0$",
+        "$\\mathrm{KL}(P \\,\\|\\, Q) \\ge 0$, with equality only when $P = Q$"
+      ],
+      "answer": 1,
+      "explanation": "For Gaussians it is symmetric only in special cases, such as equal variances. Non-negativity is Gibbs' inequality.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0140",
+      "deck": "info-theory",
+      "question": "Which is the binary cross-entropy for a label $y \\in \\{0, 1\\}$ and predicted probability $p$?",
+      "options": [
+        "$-y \\log p$",
+        "$-\\big[p \\log y + (1 - p) \\log(1 - y)\\big]$",
+        "$-\\big[y \\log p + (1 - y) \\log(1 - p)\\big]$",
+        "$-\\big[y \\log(1 - p) + (1 - y) \\log p\\big]$"
+      ],
+      "answer": 2,
+      "explanation": "Only one term is active for each label. Without the second term, predictions for negatives would never be penalized.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0141",
+      "deck": "info-theory",
+      "question": "Binary cross-entropy is the negative log-likelihood of which model?",
+      "options": [
+        "Poisson",
+        "Gaussian with fixed variance",
+        "Bernoulli",
+        "Laplace"
+      ],
+      "answer": 2,
+      "explanation": "$P(y \\mid p) = p^y (1 - p)^{1 - y}$, so $-\\log P = -[y \\log p + (1-y)\\log(1-p)]$. Squared error corresponds to a Gaussian, absolute error to a Laplace.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0142",
+      "deck": "info-theory",
+      "question": "Which statement about mutual information is false?",
+      "options": [
+        "$I(X; Y) = \\mathrm{KL}(P_{XY} \\,\\|\\, P_X P_Y)$",
+        "$I(X; Y) = 0$ means $X$ and $Y$ are uncorrelated but possibly dependent",
+        "$I(X; Y) = H(X) - H(X \\mid Y)$",
+        "$I(X; Y) = I(Y; X)$"
+      ],
+      "answer": 1,
+      "explanation": "Zero mutual information means the joint equals the product of the marginals, which is full independence. Being uncorrelated is a weaker condition.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0143",
+      "deck": "info-theory",
+      "question": "Which is the KL divergence $\\mathrm{KL}\\big(\\mathcal{N}(\\mu_1, \\sigma_1^2) \\,\\|\\, \\mathcal{N}(\\mu_2, \\sigma_2^2)\\big)$?",
+      "options": [
+        "$\\log\\frac{\\sigma_2}{\\sigma_1} + \\frac{\\sigma_2^2 + (\\mu_1 - \\mu_2)^2}{2\\sigma_1^2} - \\frac{1}{2}$",
+        "$\\log\\frac{\\sigma_1}{\\sigma_2} + \\frac{\\sigma_1^2 + (\\mu_1 - \\mu_2)^2}{2\\sigma_2^2} - \\frac{1}{2}$",
+        "$\\log\\frac{\\sigma_2}{\\sigma_1} + \\frac{\\sigma_1^2 + (\\mu_1 - \\mu_2)^2}{2\\sigma_2^2}$",
+        "$\\log\\frac{\\sigma_2}{\\sigma_1} + \\frac{\\sigma_1^2 + (\\mu_1 - \\mu_2)^2}{2\\sigma_2^2} - \\frac{1}{2}$"
+      ],
+      "answer": 3,
+      "explanation": "Check: with equal parameters it must be 0, which rules out the version without $-\\frac{1}{2}$. The denominator uses the variance of the second distribution.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0144",
+      "deck": "info-theory",
+      "question": "What is $\\mathrm{KL}\\big(\\mathcal{N}(0, 1) \\,\\|\\, \\mathcal{N}(1, 1)\\big)$?",
+      "options": [
+        "0.5 nats",
+        "0.25 nats",
+        "1 nat",
+        "2 nats"
+      ],
+      "answer": 0,
+      "explanation": "With equal variances it reduces to $\\frac{(\\mu_1 - \\mu_2)^2}{2\\sigma^2} = \\frac{1}{2}$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0145",
+      "deck": "info-theory",
+      "question": "Which is the InfoNCE loss with one positive $y^+$ among $N$ candidates?",
+      "options": [
+        "$\\mathbb{E}\\left[\\sum_{j=1}^{N} f(x, y_j) - f(x, y^+)\\right]$",
+        "$-\\mathbb{E}\\left[\\log \\sigma\\big(f(x, y^+)\\big)\\right]$",
+        "$-\\mathbb{E}\\left[\\log \\frac{e^{f(x, y^+)}}{\\sum_{j=1}^{N} e^{f(x, y_j)}}\\right]$",
+        "$-\\mathbb{E}\\left[\\log \\frac{e^{f(x, y^+)}}{\\sum_{j=1}^{N} e^{-f(x, y_j)}}\\right]$"
+      ],
+      "answer": 2,
+      "explanation": "It is a cross-entropy for picking the positive out of $N$ candidates, with the score $f$ as the logit. The sum in the denominator includes the positive.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0146",
+      "deck": "info-theory",
+      "question": "How is InfoNCE related to mutual information?",
+      "options": [
+        "InfoNCE estimates entropy, not mutual information",
+        "$I(X; Y) \\ge \\log N - \\mathcal{L}_{\\text{InfoNCE}}$, so the bound can never exceed $\\log N$",
+        "InfoNCE equals the mutual information exactly",
+        "$I(X; Y) \\le \\mathcal{L}_{\\text{InfoNCE}}$, an upper bound"
+      ],
+      "answer": 1,
+      "explanation": "Minimizing the loss maximizes a lower bound on MI. Since the loss is $\\ge 0$, the bound caps at $\\log N$, so large MI needs many negatives.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0147",
+      "deck": "classic-ml",
+      "question": "Which is the closed-form ordinary least squares solution?",
+      "options": [
+        "$w^* = (X^\\top X)^{-1} X^\\top y$",
+        "$w^* = X^\\top (X^\\top X)^{-1} y$",
+        "$w^* = (X^\\top X)^{-1} X y$",
+        "$w^* = (X X^\\top)^{-1} X^\\top y$"
+      ],
+      "answer": 0,
+      "explanation": "Setting the gradient of $\\|Xw - y\\|^2$ to zero gives the normal equations $X^\\top X w = X^\\top y$. The other versions have mismatched dimensions for an $n \\times d$ matrix $X$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0148",
+      "deck": "classic-ml",
+      "question": "Which is the closed-form ridge regression solution?",
+      "options": [
+        "$w^* = (X^\\top X + \\lambda I)^{-1} X^\\top y + \\lambda w$",
+        "$w^* = (X^\\top X - \\lambda I)^{-1} X^\\top y$",
+        "$w^* = (X^\\top X)^{-1} X^\\top y + \\lambda I$",
+        "$w^* = (X^\\top X + \\lambda I)^{-1} X^\\top y$"
+      ],
+      "answer": 3,
+      "explanation": "The penalty $\\lambda\\|w\\|^2$ adds $\\lambda I$ to the normal equations. For $\\lambda > 0$ the matrix is always invertible.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0149",
+      "deck": "classic-ml",
+      "question": "Why does ridge regression help when features are collinear or there are more features than samples?",
+      "options": [
+        "Ridge removes the collinear features",
+        "$X^\\top X$ is then singular or ill-conditioned, and adding $\\lambda I$ makes it invertible and well-conditioned",
+        "Ridge sets small weights exactly to zero",
+        "Ridge increases the number of samples"
+      ],
+      "answer": 1,
+      "explanation": "$\\lambda I$ raises every eigenvalue of $X^\\top X$ by $\\lambda$. Setting weights exactly to zero is what lasso does.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0150",
+      "deck": "classic-ml",
+      "question": "Least-squares regression is maximum likelihood under which noise model?",
+      "options": [
+        "i.i.d. uniform noise",
+        "Poisson noise",
+        "i.i.d. Gaussian noise",
+        "i.i.d. Laplace noise"
+      ],
+      "answer": 2,
+      "explanation": "The Gaussian log-likelihood is $-\\frac{1}{2\\sigma^2}\\sum_i (y_i - w^\\top x_i)^2$ plus a constant, so maximizing it minimizes the squared error.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0151",
+      "deck": "classic-ml",
+      "question": "Minimizing the mean absolute error is maximum likelihood under which noise model?",
+      "options": [
+        "Laplace",
+        "Uniform",
+        "Cauchy",
+        "Gaussian"
+      ],
+      "answer": 0,
+      "explanation": "The Laplace density is $\\propto e^{-|y - \\hat y|/b}$, so its negative log-likelihood is proportional to the absolute error. Gaussian noise gives squared error.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0152",
+      "deck": "classic-ml",
+      "question": "Which pairs each regularizer with its MAP prior?",
+      "options": [
+        "Ridge ($L_2$): Gaussian prior; lasso ($L_1$): Laplace prior",
+        "Ridge ($L_2$): uniform prior; lasso ($L_1$): Gaussian prior",
+        "Both correspond to a Gaussian prior with different variances",
+        "Ridge ($L_2$): Laplace prior; lasso ($L_1$): Gaussian prior"
+      ],
+      "answer": 0,
+      "explanation": "A Gaussian prior adds $\\frac{\\|w\\|^2}{2\\tau^2}$ to the negative log-posterior and a Laplace prior adds $\\frac{\\|w\\|_1}{b}$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0153",
+      "deck": "classic-ml",
+      "question": "Why does lasso produce exactly-zero weights when ridge does not?",
+      "options": [
+        "Lasso is solved with a closed form that rounds small weights",
+        "The $L_1$ penalty has a kink at zero (its constraint region has corners on the axes), so optima often sit exactly at zero",
+        "The $L_1$ penalty is larger than the $L_2$ penalty for every weight",
+        "The $L_1$ penalty is differentiable everywhere, unlike $L_2$"
+      ],
+      "answer": 1,
+      "explanation": "Near zero, the $L_2$ penalty's pull ($2\\lambda w$) vanishes, while the $L_1$ pull stays at $\\lambda$. A weight stays at exactly zero unless its gradient is large enough to overcome that.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0154",
+      "deck": "classic-ml",
+      "question": "Which is the derivative of the sigmoid $\\sigma(z) = \\frac{1}{1 + e^{-z}}$?",
+      "options": [
+        "$\\sigma(z)\\,(1 - \\sigma(z))$",
+        "$e^{-z}\\,\\sigma(z)$",
+        "$1 - \\sigma(z)^2$",
+        "$\\sigma(z)^2$"
+      ],
+      "answer": 0,
+      "explanation": "It peaks at $0.25$ at $z = 0$. $1 - \\tanh^2(z)$ is the derivative of $\\tanh$, an easy one to mix up.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0155",
+      "deck": "classic-ml",
+      "question": "What is the gradient of softmax + cross-entropy with respect to the logits?",
+      "options": [
+        "$\\hat y - y$",
+        "$y - \\hat y$",
+        "$\\hat y\\,(1 - \\hat y)$",
+        "$-y / \\hat y$"
+      ],
+      "answer": 0,
+      "explanation": "The softmax Jacobian and the $-\\log$ cancel neatly. $-y/\\hat y$ is the gradient with respect to the probabilities, not the logits.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0156",
+      "deck": "classic-ml",
+      "question": "Softmax outputs $\\hat y = (0.7, 0.2, 0.1)$ and the true class is the first. What is the gradient of the cross-entropy with respect to the logits?",
+      "options": [
+        "$(-1/0.7,\\ 0,\\ 0)$",
+        "$(-0.7,\\ 0.2,\\ 0.1)$",
+        "$(0.3,\\ -0.2,\\ -0.1)$",
+        "$(-0.3,\\ 0.2,\\ 0.1)$"
+      ],
+      "answer": 3,
+      "explanation": "$\\hat y - y = (0.7 - 1,\\ 0.2,\\ 0.1)$. Gradient descent raises the correct logit and lowers the others.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0157",
+      "deck": "classic-ml",
+      "question": "Which is the gradient of the logistic-regression loss (summed cross-entropy) with respect to $w$?",
+      "options": [
+        "$X (\\hat y - y)$",
+        "$X^\\top (\\hat y - y)$",
+        "$X^\\top\\big(\\hat y\\,(1 - \\hat y)\\,(\\hat y - y)\\big)$",
+        "$X^\\top (y - \\hat y)$"
+      ],
+      "answer": 1,
+      "explanation": "It is the sigmoid + binary cross-entropy result $\\hat y - y$ (the two-class case of softmax + cross-entropy) pushed back through the linear layer. The $\\hat y(1 - \\hat y)$ factor appears with squared error, not cross-entropy.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0158",
+      "deck": "classic-ml",
+      "question": "What is the bias–variance decomposition of expected squared error?",
+      "options": [
+        "$\\text{bias} + \\text{variance} + \\text{irreducible noise}$",
+        "$\\text{bias}^2 + \\text{variance}^2 + \\text{irreducible noise}$",
+        "$\\text{bias}^2 + \\text{variance} + \\text{irreducible noise}$",
+        "$\\text{bias}^2 + \\text{variance} - \\text{irreducible noise}$"
+      ],
+      "answer": 2,
+      "explanation": "$\\mathbb{E}[(y - \\hat f)^2] = (\\mathbb{E}\\hat f - f)^2 + \\text{Var}(\\hat f) + \\sigma^2$. Variance is already a squared quantity.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0159",
+      "deck": "classic-ml",
+      "question": "Which statement about the bias–variance trade-off is false?",
+      "options": [
+        "Irreducible noise cannot be removed by any model",
+        "Strong regularization tends to raise bias and lower variance",
+        "Averaging many independently trained models can reduce variance",
+        "Increasing model capacity always lowers both bias and variance"
+      ],
+      "answer": 3,
+      "explanation": "Classically, more capacity lowers bias but can raise variance. Double descent shows the picture is more complicated for very large models, but not that both always drop.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0160",
+      "deck": "classic-ml",
+      "question": "Why do stacked linear layers without non-linearities collapse into one layer?",
+      "options": [
+        "Gradients through stacked linear layers vanish",
+        "The weights of stacked linear layers converge to the identity",
+        "Linear layers have no bias terms",
+        "A composition of affine maps is affine: $W_2(W_1 x + b_1) + b_2 = (W_2 W_1)x + (W_2 b_1 + b_2)$"
+      ],
+      "answer": 3,
+      "explanation": "However many linear layers you stack, the network can only represent a single affine function. Non-linearities are what add expressive power.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0161",
+      "deck": "classic-ml",
+      "question": "What does the universal approximation theorem promise?",
+      "options": [
+        "A network that fits the training data will generalize",
+        "Gradient descent will find a network that approximates any function",
+        "One hidden layer with enough units can approximate any continuous function on a compact set to any accuracy",
+        "A small, fixed number of units suffices for any function"
+      ],
+      "answer": 2,
+      "explanation": "It is an existence result. It says nothing about how many units are needed, whether training finds the weights, or generalization.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0162",
+      "deck": "classic-ml",
+      "question": "Which is NOT promised by the universal approximation theorem?",
+      "options": [
+        "That it holds for suitable non-linear activations such as sigmoid or ReLU",
+        "That it holds for continuous functions on compact sets",
+        "That gradient descent will find the approximating weights",
+        "That a single hidden layer can be enough in principle"
+      ],
+      "answer": 2,
+      "explanation": "The theorem only says good weights exist. Finding them is an optimization problem it does not address.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0163",
+      "deck": "classic-ml",
+      "question": "What is backpropagation?",
+      "options": [
+        "A way to propagate labels backward through the dataset",
+        "An optimizer, like SGD or Adam",
+        "A learning rule that updates each weight in proportion to its activation",
+        "An efficient way to compute gradients (reverse-mode differentiation); the learning rule is the optimizer that uses them"
+      ],
+      "answer": 3,
+      "explanation": "Backprop applies the chain rule from the output back to the inputs, reusing intermediate results. What you do with the gradients is the optimizer's job.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0164",
+      "deck": "classic-ml",
+      "question": "What is double descent?",
+      "options": [
+        "Test error falls, rises near the point where the model can just interpolate the training data, then falls again as the model grows",
+        "Training and test error both fall in two separate phases",
+        "Test error falls twice as fast with twice the data",
+        "Training loss drops twice during training"
+      ],
+      "answer": 0,
+      "explanation": "The peak sits near the interpolation threshold, roughly where parameters match the number of training points. Past it, larger models generalize better again.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0165",
+      "deck": "classic-ml",
+      "question": "What is grokking?",
+      "options": [
+        "A model fits the training set early, and only much later in training does it suddenly generalize",
+        "A model generalizes immediately and then overfits",
+        "Training loss suddenly spikes and recovers",
+        "A model learns a task from a single example"
+      ],
+      "answer": 0,
+      "explanation": "It was observed on small algorithmic tasks such as modular arithmetic, often with weight decay. Validation accuracy jumps long after training accuracy reached 100%.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0166",
+      "deck": "classic-ml",
+      "question": "What does the lottery ticket hypothesis claim?",
+      "options": [
+        "Larger networks are luckier because they have more parameters to tune",
+        "A dense, randomly initialized network contains a sparse subnetwork that, trained from its original initialization, matches the full network",
+        "Pruned networks train best from a fresh random initialization",
+        "Any random sparse subnetwork trains as well as the full network"
+      ],
+      "answer": 1,
+      "explanation": "The winning ticket is found by pruning and then resetting the surviving weights to their original initial values. Re-randomizing them destroys the effect.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0167",
+      "deck": "classic-ml",
+      "question": "What is superposition in neural networks?",
+      "options": [
+        "Two networks' weights averaged into one",
+        "Running several models in parallel on one GPU",
+        "Representing more features than there are dimensions, as nearly orthogonal directions, by exploiting feature sparsity",
+        "A neuron's output being a sum of its inputs"
+      ],
+      "answer": 2,
+      "explanation": "Because most features are rarely active at the same time, they can share dimensions with small interference. This is one reason single neurons often look polysemantic.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0168",
+      "deck": "generative",
+      "question": "Which is the VAE evidence lower bound (ELBO)?",
+      "options": [
+        "$\\mathbb{E}_{p(z)}[\\log p(x|z)] - \\mathrm{KL}\\big(q(z|x) \\,\\|\\, p(z)\\big)$",
+        "$\\mathbb{E}_{q(z|x)}[\\log p(x|z)] + \\mathrm{KL}\\big(q(z|x) \\,\\|\\, p(z)\\big)$",
+        "$\\mathbb{E}_{q(z|x)}[\\log p(x|z)] - \\mathrm{KL}\\big(p(z) \\,\\|\\, q(z|x)\\big)$",
+        "$\\mathbb{E}_{q(z|x)}[\\log p(x|z)] - \\mathrm{KL}\\big(q(z|x) \\,\\|\\, p(z)\\big)$"
+      ],
+      "answer": 3,
+      "explanation": "A reconstruction term minus a KL that keeps the encoder's posterior close to the prior. The ELBO is maximized.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0169",
+      "deck": "generative",
+      "question": "How far is the ELBO below $\\log p(x)$?",
+      "options": [
+        "By exactly $\\mathrm{KL}\\big(q(z|x) \\,\\|\\, p(z)\\big)$",
+        "By exactly $\\mathrm{KL}\\big(q(z|x) \\,\\|\\, p(z|x)\\big)$",
+        "By the reconstruction error",
+        "By $\\log p(z)$"
+      ],
+      "answer": 1,
+      "explanation": "$\\log p(x) = \\text{ELBO} + \\mathrm{KL}(q(z|x) \\,\\|\\, p(z|x))$. The bound is tight when the encoder matches the true posterior.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0170",
+      "deck": "generative",
+      "question": "What is the VAE reparameterization trick, and why is it needed?",
+      "options": [
+        "Replace sampling with $z = \\mu$ during training",
+        "Write $z = \\mu + \\sigma \\odot \\epsilon$ with $\\epsilon \\sim \\mathcal{N}(0, I)$, so gradients can flow through $\\mu$ and $\\sigma$",
+        "Write $z = \\mu + \\sigma^2 \\odot \\epsilon$, so the variance is always positive",
+        "Sample $z$ from the prior instead of the encoder, so no gradient is needed"
+      ],
+      "answer": 1,
+      "explanation": "Sampling directly from $\\mathcal{N}(\\mu, \\sigma^2)$ is not differentiable in its parameters. Moving the randomness into a fixed $\\epsilon$ makes $z$ a deterministic, differentiable function of $\\mu$ and $\\sigma$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0171",
+      "deck": "generative",
+      "question": "Which is the closed form of the diffusion forward process $q(x_t \\mid x_0)$?",
+      "options": [
+        "$\\mathcal{N}\\big(\\bar\\alpha_t\\, x_0,\\ (1 - \\bar\\alpha_t) I\\big)$",
+        "$\\mathcal{N}\\big(\\sqrt{\\bar\\alpha_t}\\, x_0,\\ \\bar\\alpha_t I\\big)$",
+        "$\\mathcal{N}\\big(\\sqrt{\\bar\\alpha_t}\\, x_0,\\ (1 - \\bar\\alpha_t) I\\big)$",
+        "$\\mathcal{N}\\big(\\sqrt{\\bar\\alpha_t}\\, x_0,\\ \\sqrt{1 - \\bar\\alpha_t}\\, I\\big)$"
+      ],
+      "answer": 2,
+      "explanation": "Signal is scaled by $\\sqrt{\\bar\\alpha_t}$ and the noise variance is $1 - \\bar\\alpha_t$, so the total variance stays 1 for unit-variance data.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0172",
+      "deck": "generative",
+      "question": "How do you sample $x_t$ directly from $x_0$ in a DDPM?",
+      "options": [
+        "$x_t = \\sqrt{\\bar\\alpha_t}\\, x_0 + (1 - \\bar\\alpha_t)\\, \\epsilon$",
+        "$x_t = \\sqrt{\\bar\\alpha_t}\\, x_0 + \\sqrt{1 - \\bar\\alpha_t}\\, \\epsilon$, with $\\epsilon \\sim \\mathcal{N}(0, I)$",
+        "$x_t = x_0 + \\sqrt{t}\\, \\epsilon$",
+        "$x_t = \\bar\\alpha_t\\, x_0 + (1 - \\bar\\alpha_t)\\, \\epsilon$"
+      ],
+      "answer": 1,
+      "explanation": "The standard deviation of the noise is $\\sqrt{1 - \\bar\\alpha_t}$, not the variance $1 - \\bar\\alpha_t$. No need to run $t$ steps one by one.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0173",
+      "deck": "generative",
+      "question": "In DDPM, how is $\\bar\\alpha_t$ defined from the noise schedule $\\beta_s$?",
+      "options": [
+        "$\\bar\\alpha_t = \\prod_{s=1}^{t} (1 - \\beta_s)$",
+        "$\\bar\\alpha_t = 1 - \\prod_{s=1}^{t} \\beta_s$",
+        "$\\bar\\alpha_t = \\prod_{s=1}^{t} \\beta_s$",
+        "$\\bar\\alpha_t = \\sum_{s=1}^{t} (1 - \\beta_s)$"
+      ],
+      "answer": 0,
+      "explanation": "Each step keeps a fraction $\\alpha_s = 1 - \\beta_s$ of the signal's variance, and these multiply. $\\bar\\alpha_t$ shrinks toward 0 as $t$ grows.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0174",
+      "deck": "generative",
+      "question": "What does a standard DDPM network learn to predict, and with what loss?",
+      "options": [
+        "The next timestep $x_{t+1}$, with $\\|x_{t+1} - f_\\theta(x_t)\\|^2$",
+        "The added noise $\\epsilon$, with $\\|\\epsilon - \\epsilon_\\theta(x_t, t)\\|^2$",
+        "The clean image $x_0$, with a cross-entropy loss",
+        "The noise schedule $\\beta_t$, with a KL loss"
+      ],
+      "answer": 1,
+      "explanation": "Predicting $\\epsilon$ is equivalent to predicting $x_0$ or the score up to known scalings, and it trains well in practice.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0175",
+      "deck": "generative",
+      "question": "What does the Gumbel-softmax provide?",
+      "options": [
+        "A way to compute the softmax without exponentials",
+        "An exact, differentiable categorical sample",
+        "A differentiable approximation to sampling from a categorical distribution, controlled by a temperature",
+        "A regularizer that makes the softmax output sparse"
+      ],
+      "answer": 2,
+      "explanation": "$y_i = \\text{softmax}\\big((\\log \\pi_i + g_i)/\\tau\\big)$ with Gumbel noise $g_i$. As $\\tau \\to 0$ it approaches a one-hot sample; larger $\\tau$ is smoother.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0176",
+      "deck": "generative",
+      "question": "What is the Gumbel-max trick?",
+      "options": [
+        "$\\arg\\max_i \\log \\pi_i$ is a sample from $\\pi$",
+        "$\\text{softmax}(\\log \\pi + g)$ is an exact one-hot sample",
+        "$\\arg\\max_i (\\pi_i + g_i)$ with Gaussian noise is an exact sample from $\\pi$",
+        "$\\arg\\max_i (\\log \\pi_i + g_i)$ with i.i.d. Gumbel(0,1) noise $g_i$ is an exact sample from the categorical $\\pi$"
+      ],
+      "answer": 3,
+      "explanation": "Adding Gumbel noise to log-probabilities and taking the argmax samples exactly. Gumbel-softmax replaces the argmax with a temperature-softmax to make it differentiable.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0177",
+      "deck": "generative",
+      "question": "Which is the importance-sampling identity?",
+      "options": [
+        "$\\mathbb{E}_{p}[f(x)] = \\mathbb{E}_{q}\\!\\left[f(x)\\, \\frac{q(x)}{p(x)}\\right]$",
+        "$\\mathbb{E}_{p}[f(x)] = \\mathbb{E}_{q}[f(x)]\\, \\frac{p(x)}{q(x)}$",
+        "$\\mathbb{E}_{p}[f(x)] = \\mathbb{E}_{q}[f(x)\\, p(x)\\, q(x)]$",
+        "$\\mathbb{E}_{p}[f(x)] = \\mathbb{E}_{q}\\!\\left[f(x)\\, \\frac{p(x)}{q(x)}\\right]$"
+      ],
+      "answer": 3,
+      "explanation": "Sampling from $q$ over-represents where $q > p$, so each sample is reweighted by $p/q$. It requires $q(x) > 0$ wherever $p(x) f(x) \\ne 0$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0178",
+      "deck": "generative",
+      "question": "When does importance sampling give a high-variance estimate?",
+      "options": [
+        "When $q$ is a poor match for $p$, so a few samples carry huge weights $p/q$",
+        "When $q$ has heavier tails than $p$",
+        "When $q$ is identical to $p$",
+        "When many samples are drawn"
+      ],
+      "answer": 0,
+      "explanation": "If $q$ rarely samples regions where $p$ is large, the rare hits get enormous weights and dominate the estimate.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0179",
+      "deck": "probability",
+      "question": "Which is the formula for the variance?",
+      "options": [
+        "$\\text{Var}(X) = \\mathbb{E}[(X - \\mathbb{E}[X])]^2$",
+        "$\\text{Var}(X) = \\mathbb{E}[X^2] - (\\mathbb{E}[X])^2$",
+        "$\\text{Var}(X) = \\mathbb{E}[X^2] - \\mathbb{E}[X]$",
+        "$\\text{Var}(X) = (\\mathbb{E}[X])^2 - \\mathbb{E}[X^2]$"
+      ],
+      "answer": 1,
+      "explanation": "Expand $\\mathbb{E}[(X - \\mu)^2]$. The reversed version would be $\\le 0$, since $\\mathbb{E}[X^2] \\ge (\\mathbb{E}[X])^2$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0180",
+      "deck": "probability",
+      "question": "$\\text{Var}(X) = 4$. What is $\\text{Var}(3X + 5)$?",
+      "options": [
+        "17",
+        "36",
+        "12",
+        "41"
+      ],
+      "answer": 1,
+      "explanation": "$\\text{Var}(aX + b) = a^2 \\text{Var}(X) = 9 \\times 4 = 36$. Adding a constant shifts the distribution without spreading it.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0181",
+      "deck": "probability",
+      "question": "Which is the variance of a sum?",
+      "options": [
+        "$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y) + 2\\,\\text{Cov}(X, Y)$",
+        "$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y) - 2\\,\\text{Cov}(X, Y)$",
+        "$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y) + \\text{Cov}(X, Y)$",
+        "$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$ always"
+      ],
+      "answer": 0,
+      "explanation": "The covariance term drops out only when $X$ and $Y$ are uncorrelated. The minus sign is for $\\text{Var}(X - Y)$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0182",
+      "deck": "probability",
+      "question": "What is $\\text{Var}(X - Y)$?",
+      "options": [
+        "$\\text{Var}(X) - \\text{Var}(Y) - 2\\,\\text{Cov}(X, Y)$",
+        "$\\text{Var}(X) + \\text{Var}(Y) - 2\\,\\text{Cov}(X, Y)$",
+        "$\\text{Var}(X) + \\text{Var}(Y) + 2\\,\\text{Cov}(X, Y)$",
+        "$\\text{Var}(X) - \\text{Var}(Y)$"
+      ],
+      "answer": 1,
+      "explanation": "$\\text{Var}(-Y) = \\text{Var}(Y)$ and $\\text{Cov}(X, -Y) = -\\text{Cov}(X, Y)$. Variances never subtract.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0183",
+      "deck": "probability",
+      "question": "Which is the formula for covariance?",
+      "options": [
+        "$\\text{Cov}(X, Y) = \\mathbb{E}[XY] - \\mathbb{E}[X]\\,\\mathbb{E}[Y]$",
+        "$\\text{Cov}(X, Y) = \\sqrt{\\text{Var}(X)\\,\\text{Var}(Y)}$",
+        "$\\text{Cov}(X, Y) = \\mathbb{E}[XY]$",
+        "$\\text{Cov}(X, Y) = \\mathbb{E}[X]\\,\\mathbb{E}[Y] - \\mathbb{E}[XY]$"
+      ],
+      "answer": 0,
+      "explanation": "It is $\\mathbb{E}[(X - \\mu_X)(Y - \\mu_Y)]$ expanded. $\\sqrt{\\text{Var}(X)\\text{Var}(Y)}$ is only its maximum absolute value.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0184",
+      "deck": "probability",
+      "question": "Which statement is false?",
+      "options": [
+        "$\\mathbb{E}[XY] = \\mathbb{E}[X]\\,\\mathbb{E}[Y]$ holds when $X$ and $Y$ are independent",
+        "$\\text{Var}(X + Y) = \\text{Var}(X) + \\text{Var}(Y)$ holds when $X$ and $Y$ are uncorrelated",
+        "$\\mathbb{E}[aX + b] = a\\,\\mathbb{E}[X] + b$",
+        "$\\mathbb{E}[X + Y] = \\mathbb{E}[X] + \\mathbb{E}[Y]$ requires $X$ and $Y$ to be independent"
+      ],
+      "answer": 3,
+      "explanation": "Linearity of expectation holds for any random variables, dependent or not. Products and variances of sums are where independence or uncorrelatedness matters.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0185",
+      "deck": "probability",
+      "question": "A random permutation of $n$ items: what is the expected number of items that stay in their original position?",
+      "options": [
+        "$n/2$",
+        "$1/n$",
+        "1, for every $n$",
+        "$\\ln n$"
+      ],
+      "answer": 2,
+      "explanation": "Each item stays put with probability $1/n$, and by linearity of expectation the total is $n \\cdot \\frac{1}{n} = 1$, even though the events are dependent.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0186",
+      "deck": "probability",
+      "question": "The standard error of a sample mean is $\\sigma/\\sqrt{n}$. How much more data do you need to halve it?",
+      "options": [
+        "4×",
+        "2×",
+        "8×",
+        "$\\sqrt{2}$×"
+      ],
+      "answer": 0,
+      "explanation": "Halving $\\sigma/\\sqrt{n}$ means doubling $\\sqrt{n}$, so $n$ must grow by 4.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0187",
+      "deck": "probability",
+      "question": "A measurement has standard deviation 10. What is the standard error of the mean of 100 independent measurements?",
+      "options": [
+        "0.1",
+        "1",
+        "0.01",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "$10 / \\sqrt{100} = 1$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0188",
+      "deck": "probability",
+      "question": "Why is the sample variance with $n$ in the denominator biased, and with $n - 1$ unbiased?",
+      "options": [
+        "The $n$ version is unbiased; $n - 1$ is only used for small samples",
+        "Dividing by $n$ overestimates the variance because of outliers",
+        "Deviations are taken from the sample mean, which is fit to the data, so they are smaller than deviations from the true mean; $\\mathbb{E}\\big[\\sum (x_i - \\bar x)^2\\big] = (n - 1)\\sigma^2$",
+        "The data lose one degree of freedom for each outlier removed"
+      ],
+      "answer": 2,
+      "explanation": "Estimating the mean from the same data uses up one degree of freedom. Dividing by $n - 1$ exactly corrects the underestimate.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0189",
+      "deck": "probability",
+      "question": "Which is the law of total variance?",
+      "options": [
+        "$\\text{Var}(Y) = \\mathbb{E}[\\text{Var}(Y \\mid X)] - \\text{Var}(\\mathbb{E}[Y \\mid X])$",
+        "$\\text{Var}(Y) = \\text{Var}(\\text{Var}(Y \\mid X)) + \\mathbb{E}[\\mathbb{E}[Y \\mid X]]$",
+        "$\\text{Var}(Y) = \\mathbb{E}[\\text{Var}(Y \\mid X)] + \\text{Var}(\\mathbb{E}[Y \\mid X])$",
+        "$\\text{Var}(Y) = \\text{Var}(Y \\mid X) + \\text{Var}(X)$"
+      ],
+      "answer": 2,
+      "explanation": "Total variance is the average spread within groups plus the spread between the group means.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0190",
+      "deck": "probability",
+      "question": "Which is the law of total expectation?",
+      "options": [
+        "$\\mathbb{E}[Y] = \\mathbb{E}\\big[\\mathbb{E}[Y \\mid X]\\big]$",
+        "$\\mathbb{E}[Y] = \\sum_x \\mathbb{E}[Y \\mid X = x]$",
+        "$\\mathbb{E}[Y] = \\mathbb{E}[X]\\,\\mathbb{E}[Y \\mid X]$",
+        "$\\mathbb{E}[Y] = \\mathbb{E}[Y \\mid X]$ for every $X$"
+      ],
+      "answer": 0,
+      "explanation": "Average the conditional means, weighted by how likely each $x$ is: $\\sum_x P(X = x)\\, \\mathbb{E}[Y \\mid X = x]$. Summing the conditional means without the weights is wrong.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0191",
+      "deck": "probability",
+      "question": "A disease affects 1% of people. A test detects it 99% of the time and gives a false positive 5% of the time. You test positive. Roughly how likely is it that you have the disease?",
+      "options": [
+        "About 99%",
+        "About 50%",
+        "About 95%",
+        "About 17%"
+      ],
+      "answer": 3,
+      "explanation": "$P(D \\mid +) = \\frac{0.99 \\times 0.01}{0.99 \\times 0.01 + 0.05 \\times 0.99} = \\frac{0.0099}{0.0594} \\approx 0.17$. The low base rate dominates.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0192",
+      "deck": "probability",
+      "question": "In words, what does Bayes' rule say about the posterior?",
+      "options": [
+        "Posterior ∝ likelihood × prior",
+        "Posterior ∝ prior ÷ likelihood",
+        "Posterior ∝ likelihood ÷ prior",
+        "Posterior = likelihood + prior"
+      ],
+      "answer": 0,
+      "explanation": "$p(\\theta \\mid D) = \\frac{p(D \\mid \\theta)\\, p(\\theta)}{p(D)}$, and $p(D)$ does not depend on $\\theta$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0193",
+      "deck": "probability",
+      "question": "How do MLE and MAP differ?",
+      "options": [
+        "They give the same answer for every dataset, whatever the prior",
+        "MLE maximizes $p(\\theta \\mid D)$; MAP maximizes $p(D \\mid \\theta)$",
+        "MLE maximizes $p(D \\mid \\theta)$; MAP maximizes $p(D \\mid \\theta)\\,p(\\theta)$, and they coincide under a uniform prior",
+        "MAP averages over the posterior; MLE picks its mode"
+      ],
+      "answer": 2,
+      "explanation": "MAP adds the log-prior to the log-likelihood, which acts as a regularizer. Averaging over the posterior is full Bayesian inference, not MAP.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0194",
+      "deck": "probability",
+      "question": "Which is the density of $\\mathcal{N}(\\mu, \\sigma^2)$?",
+      "options": [
+        "$\\dfrac{1}{\\sqrt{2\\pi}\\,\\sigma^2} \\exp\\!\\left(-\\dfrac{(x - \\mu)^2}{2\\sigma^2}\\right)$",
+        "$\\dfrac{1}{\\sqrt{2\\pi\\sigma^2}} \\exp\\!\\left(-\\dfrac{(x - \\mu)^2}{2\\sigma^2}\\right)$",
+        "$\\dfrac{1}{\\sqrt{2\\pi\\sigma^2}} \\exp\\!\\left(-\\dfrac{(x - \\mu)^2}{\\sigma^2}\\right)$",
+        "$\\dfrac{1}{2\\pi\\sigma} \\exp\\!\\left(-\\dfrac{(x - \\mu)^2}{2\\sigma^2}\\right)$"
+      ],
+      "answer": 1,
+      "explanation": "The normalizer is $\\sigma\\sqrt{2\\pi}$, and the exponent has $2\\sigma^2$ in the denominator.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0195",
+      "deck": "probability",
+      "question": "Which assumption does the classical central limit theorem need?",
+      "options": [
+        "Normally distributed variables",
+        "Bounded variables",
+        "At least 30 samples",
+        "i.i.d. variables with finite variance"
+      ],
+      "answer": 3,
+      "explanation": "The standardized mean $\\frac{\\bar X - \\mu}{\\sigma/\\sqrt{n}}$ converges in distribution to $\\mathcal{N}(0, 1)$. With infinite variance, like the Cauchy distribution, it fails. \"30 samples\" is a rule of thumb, not an assumption.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0196",
+      "deck": "probability",
+      "question": "Which statement about the central limit theorem is false?",
+      "options": [
+        "Convergence can be slow for heavily skewed distributions",
+        "It says a large sample's histogram looks like a normal distribution",
+        "It holds for skewed distributions with finite variance",
+        "It is about the distribution of the (standardized) sample mean"
+      ],
+      "answer": 1,
+      "explanation": "The data keep their own distribution however many samples you take. It is the sample mean that becomes approximately normal.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0197",
+      "deck": "probability",
+      "question": "For a convex function $f$, which way does Jensen's inequality go?",
+      "options": [
+        "$f(\\mathbb{E}[X]) \\ge \\mathbb{E}[f(X)]$",
+        "$\\mathbb{E}[f(X)] \\le f(\\mathbb{E}[X])^2$",
+        "$f(\\mathbb{E}[X]) \\le \\mathbb{E}[f(X)]$",
+        "$f(\\mathbb{E}[X]) = \\mathbb{E}[f(X)]$"
+      ],
+      "answer": 2,
+      "explanation": "With $f(x) = x^2$ this gives $(\\mathbb{E}X)^2 \\le \\mathbb{E}[X^2]$, i.e. variance is non-negative. For concave $f$ like $\\log$ it flips: $\\mathbb{E}[\\log X] \\le \\log \\mathbb{E}[X]$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0198",
+      "deck": "probability",
+      "question": "What does Markov's inequality state, and what does it assume?",
+      "options": [
+        "$P(X \\ge a) \\le e^{-a}$, assuming $X \\ge 0$",
+        "$P(X \\ge a) \\le \\mathbb{E}[X]/a$ for $a > 0$, assuming $X \\ge 0$",
+        "$P(X \\ge a) \\le \\mathbb{E}[X]/a$ for any random variable",
+        "$P(|X - \\mu| \\ge a) \\le \\sigma^2/a^2$, assuming finite variance"
+      ],
+      "answer": 1,
+      "explanation": "It needs only non-negativity and a finite mean. The second-moment version is Chebyshev's inequality.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0199",
+      "deck": "probability",
+      "question": "Chebyshev's inequality guarantees at least what fraction of any finite-variance distribution lies within 2 standard deviations of the mean?",
+      "options": [
+        "68%",
+        "75%",
+        "50%",
+        "95%"
+      ],
+      "answer": 1,
+      "explanation": "$P(|X - \\mu| \\ge k\\sigma) \\le 1/k^2 = 1/4$, so at least 75% lies within. 95% is the figure for a normal distribution specifically.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0200",
+      "deck": "probability",
+      "question": "Which is Hoeffding's inequality for the mean of $n$ independent variables in $[a, b]$?",
+      "options": [
+        "$P\\big(|\\bar X - \\mu| \\ge t\\big) \\le 2\\exp\\!\\left(-\\dfrac{2nt^2}{(b - a)^2}\\right)$",
+        "$P\\big(|\\bar X - \\mu| \\ge t\\big) \\le 2\\exp\\!\\left(-\\dfrac{2t^2}{n(b - a)^2}\\right)$",
+        "$P\\big(|\\bar X - \\mu| \\ge t\\big) \\le 2\\exp\\!\\left(-\\dfrac{nt}{b - a}\\right)$",
+        "$P\\big(|\\bar X - \\mu| \\ge t\\big) \\le \\dfrac{(b - a)^2}{n t^2}$"
+      ],
+      "answer": 0,
+      "explanation": "It assumes independence and boundedness, and gives exponentially small tails in $n t^2$. A bound decaying like $1/(nt^2)$ is what Chebyshev gives.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0201",
+      "deck": "probability",
+      "question": "Which pairs each concentration inequality with its key assumption?",
+      "options": [
+        "Markov: finite variance; Chebyshev: non-negative; Hoeffding: Gaussian",
+        "All three require independent Gaussian variables",
+        "Markov: non-negative; Chebyshev: finite variance; Hoeffding: independent and bounded",
+        "Markov: bounded; Chebyshev: independent; Hoeffding: finite variance"
+      ],
+      "answer": 2,
+      "explanation": "Each extra assumption buys a sharper bound: $1/a$, then $1/k^2$, then exponential decay.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0202",
+      "deck": "probability",
+      "question": "How does the bootstrap resample a dataset of size $n$?",
+      "options": [
+        "Draw $n$ points with replacement from the original data",
+        "Draw $n$ points without replacement, which shuffles the data",
+        "Draw $n/2$ points without replacement",
+        "Draw fresh data from a fitted normal distribution"
+      ],
+      "answer": 0,
+      "explanation": "Sampling with replacement at the same size mimics drawing a new sample from the population. Without replacement you would just get the same data shuffled.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0203",
+      "deck": "probability",
+      "question": "In a bootstrap sample of a large dataset, about what fraction of the original points appear at least once?",
+      "options": [
+        "About 50%",
+        "About 37%",
+        "100%",
+        "About 63%"
+      ],
+      "answer": 3,
+      "explanation": "A point is missed with probability $(1 - 1/n)^n \\approx e^{-1} \\approx 0.37$, so about $1 - 1/e \\approx 63\\%$ are included.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0204",
+      "deck": "linear-algebra",
+      "question": "Which describes the SVD $A = U \\Sigma V^\\top$?",
+      "options": [
+        "$U$ and $V$ have orthonormal columns; $\\Sigma$ is diagonal with non-negative singular values",
+        "$U$ and $V$ are diagonal; $\\Sigma$ is orthogonal",
+        "$U = V$ for every matrix $A$",
+        "$\\Sigma$ holds the eigenvalues of $A$, which may be negative"
+      ],
+      "answer": 0,
+      "explanation": "Every real matrix has an SVD. $U = V$ (with eigenvalues) only for symmetric positive semi-definite matrices.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0205",
+      "deck": "linear-algebra",
+      "question": "For a data matrix $X$ with samples as rows, what are the principal components?",
+      "options": [
+        "The top left-singular vectors of the uncentered $X$",
+        "The eigenvectors of $X X^\\top$ for the uncentered data",
+        "The rows of $X$ with the largest norms",
+        "The top right-singular vectors of the centered $X$"
+      ],
+      "answer": 3,
+      "explanation": "They are the eigenvectors of the covariance $\\frac{1}{n}X_c^\\top X_c$, which are the right-singular vectors of the centered $X_c$. Without centering, the first component mostly points at the mean.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0206",
+      "deck": "linear-algebra",
+      "question": "If $X$ has singular values $\\sigma_i$, what are the eigenvalues of $X^\\top X$?",
+      "options": [
+        "$\\sigma_i^2$",
+        "$1/\\sigma_i$",
+        "$\\sqrt{\\sigma_i}$",
+        "$\\sigma_i$"
+      ],
+      "answer": 0,
+      "explanation": "$X^\\top X = V \\Sigma^\\top U^\\top U \\Sigma V^\\top = V \\Sigma^2 V^\\top$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0207",
+      "deck": "linear-algebra",
+      "question": "How do the trace and determinant relate to the eigenvalues?",
+      "options": [
+        "Trace = largest eigenvalue; determinant = smallest eigenvalue",
+        "Trace = product of eigenvalues; determinant = sum of eigenvalues",
+        "Trace = sum of eigenvalues; determinant = product of eigenvalues",
+        "Trace = sum of singular values; determinant = sum of eigenvalues"
+      ],
+      "answer": 2,
+      "explanation": "Both hold for any square matrix, counting complex eigenvalues with multiplicity.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0208",
+      "deck": "linear-algebra",
+      "question": "The matrix $\\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$ has which eigenvalues?",
+      "options": [
+        "3 and −1",
+        "4 and 0",
+        "2 and 2",
+        "3 and 1"
+      ],
+      "answer": 3,
+      "explanation": "Trace $4 = 3 + 1$ and determinant $4 - 1 = 3 = 3 \\times 1$. The eigenvectors are $(1, 1)$ and $(1, -1)$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0209",
+      "deck": "linear-algebra",
+      "question": "Which is the Cauchy–Schwarz inequality?",
+      "options": [
+        "$|\\langle x, y \\rangle| \\ge \\|x\\|\\,\\|y\\|$",
+        "$|\\langle x, y \\rangle| \\le \\|x\\|\\,\\|y\\|$",
+        "$\\|x + y\\| \\le \\|x\\| + \\|y\\|$",
+        "$\\langle x, y \\rangle \\le \\|x\\|^2 + \\|y\\|^2$"
+      ],
+      "answer": 1,
+      "explanation": "Equality holds exactly when $x$ and $y$ are parallel. The triangle inequality $\\|x + y\\| \\le \\|x\\| + \\|y\\|$ is a consequence of it.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0210",
+      "deck": "linear-algebra",
+      "question": "Which is $\\nabla_x (x^\\top A x)$?",
+      "options": [
+        "$(A + A^\\top)x$",
+        "$x^\\top A$",
+        "$A^\\top x$",
+        "$2Ax$ for every square $A$"
+      ],
+      "answer": 0,
+      "explanation": "It equals $2Ax$ only when $A$ is symmetric. For example, with $A = \\begin{pmatrix} 0 & 1 \\\\ 0 & 0 \\end{pmatrix}$, $x^\\top A x = x_1 x_2$, whose gradient is $(x_2, x_1) = (A + A^\\top)x$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0211",
+      "deck": "linear-algebra",
+      "question": "What is $\\nabla_x (b^\\top x)$?",
+      "options": [
+        "$b^\\top x$",
+        "$b$",
+        "$2b$",
+        "$x$"
+      ],
+      "answer": 1,
+      "explanation": "$b^\\top x = \\sum_i b_i x_i$, so each partial derivative is $b_i$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0212",
+      "deck": "linear-algebra",
+      "question": "Which identities are correct for invertible square matrices?",
+      "options": [
+        "$(AB)^\\top = B^\\top A^\\top$ and $(AB)^{-1} = B^{-1} A^{-1}$",
+        "$(AB)^\\top = A^\\top B^\\top$ and $(AB)^{-1} = B^{-1} A^{-1}$",
+        "$(AB)^\\top = B^\\top A^\\top$ and $(AB)^{-1} = A^{-1} B^{-1}$",
+        "$(AB)^\\top = A^\\top B^\\top$ and $(AB)^{-1} = A^{-1} B^{-1}$"
+      ],
+      "answer": 0,
+      "explanation": "Both reverse the order, like taking off socks and shoes. Check: $(AB)(B^{-1}A^{-1}) = A A^{-1} = I$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0213",
+      "deck": "linear-algebra",
+      "question": "Why is a LoRA update $\\Delta W = BA$, with $B \\in \\mathbb{R}^{d \\times r}$ and $A \\in \\mathbb{R}^{r \\times k}$, at most rank $r$?",
+      "options": [
+        "LoRA explicitly projects $\\Delta W$ onto its top $r$ singular vectors",
+        "$\\text{rank}(BA) \\le \\min(\\text{rank}\\,B, \\text{rank}\\,A) \\le r$",
+        "$\\text{rank}(BA) = \\text{rank}\\,B + \\text{rank}\\,A$",
+        "$\\text{rank}(BA) = d$ because $B$ has $d$ rows"
+      ],
+      "answer": 1,
+      "explanation": "A product cannot have higher rank than either factor, and both factors have an inner dimension of $r$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0214",
+      "deck": "numerics",
+      "question": "Which is the log-sum-exp trick, with $m = \\max_i x_i$?",
+      "options": [
+        "$\\log \\sum_i e^{x_i} = m + \\log \\sum_i e^{x_i - m}$",
+        "$\\log \\sum_i e^{x_i} = \\log \\sum_i e^{x_i - m}$",
+        "$\\log \\sum_i e^{x_i} = m \\cdot \\log \\sum_i e^{x_i - m}$",
+        "$\\log \\sum_i e^{x_i} = -m + \\log \\sum_i e^{x_i - m}$"
+      ],
+      "answer": 0,
+      "explanation": "Factor $e^m$ out of the sum. Forgetting to add $m$ back is a classic bug.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0215",
+      "deck": "numerics",
+      "question": "Why subtract the maximum in log-sum-exp?",
+      "options": [
+        "It makes the gradient zero for the largest element",
+        "It makes the result exact instead of approximate",
+        "The largest exponent becomes $e^0 = 1$, so nothing overflows and the sum is at least 1",
+        "It removes the need for the logarithm"
+      ],
+      "answer": 2,
+      "explanation": "$e^{x}$ overflows fp32 for $x$ above about 88. After the shift every term is in $(0, 1]$, and the sum is $\\ge 1$, so its log is also safe.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0216",
+      "deck": "numerics",
+      "question": "What is the gradient of $\\text{logsumexp}(x) = \\log \\sum_j e^{x_j}$ with respect to $x_i$?",
+      "options": [
+        "$x_i - \\text{logsumexp}(x)$",
+        "$\\text{softmax}(x)_i$",
+        "$e^{x_i}$",
+        "$1/n$"
+      ],
+      "answer": 1,
+      "explanation": "$\\frac{\\partial}{\\partial x_i} \\log \\sum_j e^{x_j} = \\frac{e^{x_i}}{\\sum_j e^{x_j}}$. $x_i - \\text{logsumexp}(x)$ is the log-softmax itself, not its gradient.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0217",
+      "deck": "numerics",
+      "question": "Which change to the logits leaves the softmax output unchanged?",
+      "options": [
+        "Squaring every logit",
+        "Multiplying every logit by the same constant",
+        "Adding a different constant to each logit",
+        "Adding the same constant to every logit"
+      ],
+      "answer": 3,
+      "explanation": "$\\frac{e^{x_i + c}}{\\sum_j e^{x_j + c}} = \\frac{e^{x_i}}{\\sum_j e^{x_j}}$. Scaling changes it: that is what temperature does.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0218",
+      "deck": "numerics",
+      "question": "Why are classification losses computed from logits (log-softmax) rather than from probabilities?",
+      "options": [
+        "Logits are always positive",
+        "Probabilities are not differentiable",
+        "$\\log \\text{softmax}(x)_i = x_i - \\text{logsumexp}(x)$ stays finite and accurate, while a softmax probability can underflow to 0 and give $\\log 0 = -\\infty$",
+        "It makes the loss convex"
+      ],
+      "answer": 2,
+      "explanation": "Computing the softmax, then taking its log, loses precision for small probabilities. The fused log-softmax plus cross-entropy is stable.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0219",
+      "deck": "numerics",
+      "question": "In fp32, above roughly which $x$ does $e^x$ overflow to infinity?",
+      "options": [
+        "About 11.1",
+        "About 38",
+        "About 88.7",
+        "About 709.8"
+      ],
+      "answer": 2,
+      "explanation": "The largest fp32 value is about $3.4 \\times 10^{38}$, and $\\ln(3.4\\times10^{38}) \\approx 88.7$. 11.1 is the limit for fp16 and 709.8 for fp64.",
       "created": "2026-12-14"
     }
   ]
