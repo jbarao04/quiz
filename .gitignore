@@ -1,0 +1,19 @@
+# Never commit secrets. The GitHub token lives only in each device's localStorage.
+.env
+.env.*
+*.pem
+*.key
+*token*
+secrets*
+
+# Progress backups exported from the app
+quiz-progress-*.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+node_modules/
+.claude/

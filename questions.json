@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "lastId": "q0008",
+  "questions": [
+    {
+      "id": "q0001",
+      "deck": "ml",
+      "question": "What is the cross-entropy loss for one example with true distribution $y$ and prediction $\\hat{y}$?",
+      "options": [
+        "$-\\sum_i y_i \\log \\hat{y}_i$",
+        "$\\sum_i y_i \\log \\hat{y}_i$",
+        "$-\\sum_i \\hat{y}_i \\log y_i$",
+        "$-\\sum_i \\log \\hat{y}_i$"
+      ],
+      "answer": 0,
+      "explanation": "Cross-entropy is $H(y, \\hat{y}) = -\\sum_i y_i \\log \\hat{y}_i$. The minus sign makes it positive, because the logs of probabilities are ≤ 0. Only the log of the *predicted* probabilities appears.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0002",
+      "deck": "ml",
+      "question": "What is the softmax of a logit vector $z$, component $i$?",
+      "options": [
+        "$\\dfrac{e^{z_i}}{\\sum_j e^{z_j}}$",
+        "$\\dfrac{z_i}{\\sum_j z_j}$",
+        "$\\dfrac{1}{1 + e^{-z_i}}$",
+        "$\\dfrac{e^{z_i}}{\\prod_j e^{z_j}}$"
+      ],
+      "answer": 0,
+      "explanation": "Softmax exponentiates each logit and normalizes by the sum, so the outputs are positive and sum to 1. $\\frac{1}{1+e^{-z}}$ is the sigmoid, which is the two-class special case.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0003",
+      "deck": "ml",
+      "question": "What is the derivative of the sigmoid $\\sigma(x) = \\frac{1}{1+e^{-x}}$?",
+      "options": [
+        "$\\sigma(x)\\,(1 - \\sigma(x))$",
+        "$\\sigma(x)^2$",
+        "$1 - \\sigma(x)^2$",
+        "$e^{-x}\\,\\sigma(x)$"
+      ],
+      "answer": 0,
+      "explanation": "$\\sigma'(x) = \\sigma(x)(1-\\sigma(x))$, which peaks at $0.25$ when $x = 0$. $1 - \\tanh^2(x)$ is the derivative of $\\tanh$, an easy one to mix up.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0004",
+      "deck": "math",
+      "question": "Which is Bayes' theorem?",
+      "options": [
+        "$P(A \\mid B) = \\dfrac{P(B \\mid A)\\,P(A)}{P(B)}$",
+        "$P(A \\mid B) = \\dfrac{P(A)\\,P(B)}{P(B \\mid A)}$",
+        "$P(A \\mid B) = \\dfrac{P(B \\mid A)\\,P(B)}{P(A)}$",
+        "$P(A \\mid B) = P(B \\mid A)$"
+      ],
+      "answer": 0,
+      "explanation": "It follows from writing the joint probability two ways: $$P(A \\cap B) = P(A \\mid B)P(B) = P(B \\mid A)P(A).$$ Assuming $P(A \\mid B) = P(B \\mid A)$ is the classic base-rate fallacy.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0005",
+      "deck": "ml",
+      "question": "Which statement about the KL divergence $D_{KL}(P \\parallel Q)$ is true?",
+      "options": [
+        "It is always ≥ 0 and is not symmetric in $P$ and $Q$",
+        "It is symmetric: $D_{KL}(P \\parallel Q) = D_{KL}(Q \\parallel P)$",
+        "It can be negative when $Q$ fits $P$ better than $P$ itself",
+        "It is a true distance metric satisfying the triangle inequality"
+      ],
+      "answer": 0,
+      "explanation": "KL divergence is non-negative (Gibbs' inequality) and is zero only when $P = Q$. It is not symmetric and breaks the triangle inequality, so it is not a metric.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0006",
+      "deck": "facts",
+      "question": "What is the capital of Australia?",
+      "options": ["Canberra", "Sydney", "Melbourne", "Perth"],
+      "answer": 0,
+      "explanation": "Canberra was purpose-built as a compromise between rivals Sydney and Melbourne, and became the seat of government in 1927.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0007",
+      "deck": "facts",
+      "question": "Roughly how fast does light travel in a vacuum?",
+      "options": ["About 300,000 km/s", "About 30,000 km/s", "About 3,000,000 km/s", "About 300,000 km/h"],
+      "answer": 0,
+      "explanation": "$c = 299{,}792{,}458$ m/s, about $3 \\times 10^8$ m/s or 300,000 km/s. In km/h that is over a billion.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0008",
+      "deck": "work",
+      "question": "Training loss plateaus very early in a run. What should you check first?",
+      "options": [
+        "The learning-rate warmup and schedule",
+        "Whether the model needs more layers",
+        "Whether the dataset is too large",
+        "The evaluation metric's implementation"
+      ],
+      "answer": 0,
+      "explanation": "An early plateau usually means the learning rate is wrong for that phase, for example warmup that is too long or a schedule that decays too soon. Check the cheap optimizer settings before changing the architecture.",
+      "created": "2026-12-14"
+    }
+  ]
+}

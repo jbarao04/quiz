@@ -1,0 +1,162 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { applyAnswer, isDue, buildTest, shuffle, maxWrongFor } from '../scheduler.js';
+import { applyTestResult, emptyStats, currentDayStreak, masteryOf } from '../stats.js';
+import { daysBetween, addDays } from '../dates.js';
+import { CONFIG } from '../config.js';
+
+const T = '2026-12-14';
+const seeded = (seed = 1) => () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+const qs = (n, start = 1) => Array.from({ length: n }, (_, i) => ({ id: 'q' + String(start + i).padStart(4, '0') }));
+const entry = (box, lastSeen) => ({ box, lastSeen, timesSeen: 1, timesCorrect: 0, timesWrong: 0, lastResult: 'correct' });
+
+test('dates: daysBetween and addDays', () => {
+  assert.equal(daysBetween('2026-12-14', '2026-12-15'), 1);
+  assert.equal(daysBetween('2026-12-31', '2027-01-01'), 1);
+  assert.equal(daysBetween('2026-03-28', '2026-03-30'), 2); // across DST change
+  assert.equal(addDays('2026-12-31', 1), '2027-01-01');
+});
+
+test('applyAnswer: new question enters box 1 then moves', () => {
+  assert.equal(applyAnswer(undefined, true, T).box, 2);
+  assert.equal(applyAnswer(undefined, false, T).box, 1);
+  const e = applyAnswer(undefined, true, T);
+  assert.deepEqual(e, { box: 2, lastSeen: T, timesSeen: 1, timesCorrect: 1, timesWrong: 0, lastResult: 'correct' });
+});
+
+test('applyAnswer: correct moves up, capped at 5; wrong resets to 1', () => {
+  assert.equal(applyAnswer(entry(3, T), true, T).box, 4);
+  assert.equal(applyAnswer(entry(5, T), true, T).box, 5);
+  const w = applyAnswer({ ...entry(5, '2026-01-01'), timesWrong: 2 }, false, T);
+  assert.equal(w.box, 1);
+  assert.equal(w.timesWrong, 3);
+  assert.equal(w.timesSeen, 2);
+  assert.equal(w.lastResult, 'wrong');
+  assert.equal(w.lastSeen, T);
+});
+
+test('isDue follows intervals [0,1,3,7,21]', () => {
+  assert.equal(isDue(undefined, T), false);
+  assert.equal(isDue(entry(1, T), T), true);
+  assert.equal(isDue(entry(2, T), T), false);
+  assert.equal(isDue(entry(2, addDays(T, -1)), T), true);
+  assert.equal(isDue(entry(3, addDays(T, -2)), T), false);
+  assert.equal(isDue(entry(3, addDays(T, -3)), T), true);
+  assert.equal(isDue(entry(4, addDays(T, -6)), T), false);
+  assert.equal(isDue(entry(4, addDays(T, -7)), T), true);
+  assert.equal(isDue(entry(5, addDays(T, -20)), T), false);
+  assert.equal(isDue(entry(5, addDays(T, -21)), T), true);
+});
+
+test('shuffle is a permutation', () => {
+  const a = [1, 2, 3, 4, 5, 6];
+  const s = shuffle(a, seeded(7));
+  assert.deepEqual([...s].sort(), a);
+  assert.deepEqual(a, [1, 2, 3, 4, 5, 6]); // input untouched
+});
+
+test('buildTest: small pool uses every question', () => {
+  const ids = buildTest({ questions: qs(8), today: T, rng: seeded() });
+  assert.equal(ids.length, 8);
+  assert.equal(new Set(ids).size, 8);
+});
+
+test('buildTest: due first (box asc, oldest first), then up to 10 new, then fill', () => {
+  const questions = qs(60);
+  const progress = {};
+  // 25 due questions: q0001..q0025 in box 1 (interval 0)
+  for (let i = 1; i <= 25; i++) progress['q' + String(i).padStart(4, '0')] = entry(1, T);
+  // 15 not-due questions q0026..q0040 in box 3, seen today
+  for (let i = 26; i <= 40; i++) progress['q' + String(i).padStart(4, '0')] = entry(3, T);
+  // q0041..q0060 are new (20)
+  const ids = buildTest({ questions, progress, today: T, rng: seeded() });
+  assert.equal(ids.length, 30);
+  assert.equal(new Set(ids).size, 30);
+  const due = ids.filter((id) => progress[id]?.box === 1).length;
+  const fresh = ids.filter((id) => !progress[id]).length;
+  assert.equal(due, 25);
+  assert.equal(fresh, 5); // only 5 slots left after the due ones
+});
+
+test('buildTest: new questions capped at 10, rest filled by lowest box / oldest', () => {
+  const questions = qs(50);
+  const progress = {};
+  // q0001..q0030 not due: boxes 2..5 seen today, plus some older box-2 ones
+  for (let i = 1; i <= 30; i++) {
+    const box = 2 + (i % 4);
+    progress['q' + String(i).padStart(4, '0')] = entry(box, T);
+  }
+  // q0031..q0050 new (20)
+  const ids = buildTest({ questions, progress, today: T, rng: seeded() });
+  assert.equal(ids.length, 30);
+  const fresh = ids.filter((id) => !progress[id]).length;
+  assert.equal(fresh, CONFIG.newPerTest);
+  // The 20 filler slots are taken lowest box first: none in box 5 should be picked
+  // while box-2..4 questions (7+8+8 = 23 > 20) are left out.
+  const box5 = ids.filter((id) => progress[id]?.box === 5).length;
+  assert.equal(box5, 0);
+});
+
+test('buildTest: due order prefers box 1 and oldest lastSeen when truncating', () => {
+  const questions = qs(40);
+  const progress = {};
+  questions.forEach((q, i) => {
+    // 40 due questions: first 20 box 2 seen 10 days ago, last 20 box 1 seen 5 days ago
+    progress[q.id] = i < 20 ? entry(2, addDays(T, -10)) : entry(1, addDays(T, -5));
+  });
+  const ids = buildTest({ questions, progress, today: T, rng: seeded() });
+  assert.equal(ids.length, 30);
+  assert.equal(ids.filter((id) => progress[id].box === 1).length, 20);
+});
+
+test('buildTest: excludes hidden and fills remaining new beyond cap when pool is small', () => {
+  const questions = qs(20);
+  const hidden = ['q0001', 'q0002'];
+  const ids = buildTest({ questions, hidden, today: T, rng: seeded() });
+  assert.equal(ids.length, 18);
+  assert.ok(!ids.includes('q0001') && !ids.includes('q0002'));
+});
+
+test('maxWrongFor scales with test size', () => {
+  assert.equal(maxWrongFor(30), 3);
+  assert.equal(maxWrongFor(20), 2);
+  assert.equal(maxWrongFor(8), 0);
+});
+
+test('stats: streaks and records', () => {
+  let s = emptyStats();
+  let r = applyTestResult(s, { correct: 28, total: 30, passed: true, today: T });
+  s = r.stats;
+  assert.equal(s.dayStreak, 1);
+  assert.equal(s.passStreak, 1);
+  assert.deepEqual(r.records, []); // first test sets baselines silently
+
+  r = applyTestResult(s, { correct: 30, total: 30, passed: true, today: addDays(T, 1) });
+  s = r.stats;
+  assert.equal(s.dayStreak, 2);
+  assert.equal(s.passStreak, 2);
+  assert.deepEqual(r.records.map((x) => x.kind), ['dayStreak', 'passStreak', 'bestScore', 'perfect']);
+
+  r = applyTestResult(s, { correct: 20, total: 30, passed: false, today: addDays(T, 1) });
+  s = r.stats;
+  assert.equal(s.dayStreak, 2); // same day
+  assert.equal(s.passStreak, 0);
+  assert.equal(s.bestPassStreak, 2);
+  assert.equal(s.testsTaken, 3);
+  assert.equal(s.testsPassed, 2);
+
+  r = applyTestResult(s, { correct: 29, total: 30, passed: true, today: addDays(T, 5) });
+  assert.equal(r.stats.dayStreak, 1); // gap breaks the streak
+  assert.equal(r.stats.bestDayStreak, 2);
+
+  assert.equal(currentDayStreak(s, addDays(T, 2)), 2);
+  assert.equal(currentDayStreak(s, addDays(T, 3)), 0);
+});
+
+test('masteryOf counts boxes and new questions', () => {
+  const m = masteryOf(qs(4), { q0001: entry(5, T), q0002: entry(1, T), q0003: entry(5, T) });
+  assert.deepEqual(m.boxes, [1, 0, 0, 0, 2]);
+  assert.equal(m.fresh, 1);
+  assert.equal(m.mastered, 2);
+  assert.equal(m.pct, 50);
+});
