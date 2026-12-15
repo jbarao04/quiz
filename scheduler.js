@@ -48,7 +48,29 @@ const byBoxThenOldest = (progress) => (a, b) => {
   return pa.lastSeen < pb.lastSeen ? -1 : pa.lastSeen > pb.lastSeen ? 1 : 0;
 };
 
+// Random order that alternates between decks, so any prefix of the list is a
+// mix of decks instead of whatever happens to come first in questions.json.
+export function mixDecks(list, rng = Math.random) {
+  const byDeck = new Map();
+  for (const q of shuffle(list, rng)) {
+    if (!byDeck.has(q.deck)) byDeck.set(q.deck, []);
+    byDeck.get(q.deck).push(q);
+  }
+  const queues = [...byDeck.values()];
+  const out = [];
+  while (queues.some((d) => d.length)) {
+    for (const d of queues) if (d.length) out.push(d.shift());
+  }
+  return out;
+}
+
 // Picks the question ids for one test, in shuffled order.
+//   1. due questions (box 1 first, then oldest lastSeen)
+//   2. new questions, up to config.newPerTest
+//   3. not-due questions last seen before today (lowest box, oldest first)
+//   4. more new questions
+//   5. questions already answered today (only when nothing else is left)
+// Within each group, ties are broken in a deck-mixed random order.
 export function buildTest({ questions, progress = {}, hidden = [], today, rng = Math.random, config = CONFIG }) {
   const hiddenSet = new Set(hidden);
   const pool = questions.filter((q) => !hiddenSet.has(q.id));
@@ -61,22 +83,25 @@ export function buildTest({ questions, progress = {}, hidden = [], today, rng = 
     else if (isDue(p, today, config)) due.push(q);
     else notDue.push(q);
   }
-  due.sort(byBoxThenOldest(progress));
-  notDue.sort(byBoxThenOldest(progress));
+  // Sorting is stable, so mixing first breaks ties without changing the priority order.
+  const dueSorted = mixDecks(due, rng).sort(byBoxThenOldest(progress));
+  const freshMixed = mixDecks(fresh, rng);
+  const notDueSorted = mixDecks(notDue, rng).sort(byBoxThenOldest(progress));
+  const seenToday = (q) => progress[q.id].lastSeen === today;
 
   const picked = [];
-  const take = (list, max) => {
+  const take = (list, max = size) => {
     for (const q of list) {
       if (picked.length >= size || max <= 0) break;
       picked.push(q.id);
       max--;
     }
   };
-  take(due, size);
-  take(fresh, config.newPerTest);
-  take(notDue, size);
-  // Pool too small for the new-question cap to matter? Fill with remaining new ones.
-  if (picked.length < size) take(fresh.slice(config.newPerTest), size);
+  take(dueSorted);
+  take(freshMixed, config.newPerTest);
+  take(notDueSorted.filter((q) => !seenToday(q)));
+  take(freshMixed.slice(config.newPerTest));
+  take(notDueSorted.filter(seenToday));
 
   return shuffle(picked, rng);
 }

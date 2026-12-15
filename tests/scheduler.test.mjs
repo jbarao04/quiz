@@ -81,20 +81,44 @@ test('buildTest: due first (box asc, oldest first), then up to 10 new, then fill
 test('buildTest: new questions capped at 10, rest filled by lowest box / oldest', () => {
   const questions = qs(50);
   const progress = {};
-  // q0001..q0030 not due: boxes 2..5 seen today, plus some older box-2 ones
+  // q0001..q0030 not due: boxes 3..5 (10 each), seen yesterday
   for (let i = 1; i <= 30; i++) {
-    const box = 2 + (i % 4);
-    progress['q' + String(i).padStart(4, '0')] = entry(box, T);
+    progress['q' + String(i).padStart(4, '0')] = entry(3 + (i % 3), addDays(T, -1));
   }
   // q0031..q0050 new (20)
   const ids = buildTest({ questions, progress, today: T, rng: seeded() });
   assert.equal(ids.length, 30);
-  const fresh = ids.filter((id) => !progress[id]).length;
-  assert.equal(fresh, CONFIG.newPerTest);
-  // The 20 filler slots are taken lowest box first: none in box 5 should be picked
-  // while box-2..4 questions (7+8+8 = 23 > 20) are left out.
-  const box5 = ids.filter((id) => progress[id]?.box === 5).length;
-  assert.equal(box5, 0);
+  assert.equal(ids.filter((id) => !progress[id]).length, CONFIG.newPerTest);
+  // The 20 filler slots go to boxes 3 and 4 (10 each) before any box-5 question.
+  assert.equal(ids.filter((id) => progress[id]?.box === 5).length, 0);
+});
+
+test('buildTest: new questions are mixed across decks, not taken in file order', () => {
+  const decked = (n, deck, start) => qs(n, start).map((q) => ({ ...q, deck }));
+  // File order: 40 "a" questions first, then 10 "b" and 10 "c".
+  const questions = [...decked(40, 'a', 1), ...decked(10, 'b', 41), ...decked(10, 'c', 51)];
+  const ids = buildTest({ questions, today: T, rng: seeded(3) });
+  const deckOf = Object.fromEntries(questions.map((q) => [q.id, q.deck]));
+  const counts = ids.reduce((c, id) => ((c[deckOf[id]] = (c[deckOf[id]] || 0) + 1), c), {});
+  assert.equal(ids.length, 30);
+  assert.ok(counts.b >= 5 && counts.c >= 5, JSON.stringify(counts));
+});
+
+test('buildTest: prefers new questions over ones already answered today', () => {
+  const questions = qs(100);
+  const progress = {};
+  // First test of the day: q0001..q0030 answered correctly today (box 2, not due).
+  for (let i = 1; i <= 30; i++) progress['q' + String(i).padStart(4, '0')] = entry(2, T);
+  const ids = buildTest({ questions, progress, today: T, rng: seeded() });
+  assert.equal(ids.length, 30);
+  assert.equal(ids.filter((id) => progress[id]).length, 0);
+});
+
+test('buildTest: repeats today\'s questions only when nothing else is left', () => {
+  const questions = qs(30);
+  const progress = {};
+  questions.forEach((q) => (progress[q.id] = entry(2, T)));
+  assert.equal(buildTest({ questions, progress, today: T, rng: seeded() }).length, 30);
 });
 
 test('buildTest: due order prefers box 1 and oldest lastSeen when truncating', () => {

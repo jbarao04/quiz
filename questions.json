@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastId": "q0219",
+  "lastId": "q0251",
   "questions": [
     {
       "id": "q0009",
@@ -2954,6 +2954,454 @@
       ],
       "answer": 2,
       "explanation": "The largest fp32 value is about $3.4 \\times 10^{38}$, and $\\ln(3.4\\times10^{38}) \\approx 88.7$. 11.1 is the limit for fp16 and 709.8 for fp64.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0220",
+      "deck": "math",
+      "question": "Which limit defines Euler's number $e$?",
+      "options": [
+        "$\\displaystyle \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n^2}\\right)^n$",
+        "$\\displaystyle \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^n$",
+        "$\\displaystyle \\lim_{n \\to \\infty} \\left(1 + \\frac{1}{n}\\right)^{1/n}$",
+        "$\\displaystyle \\lim_{n \\to \\infty} \\left(1 + n\\right)^{1/n}$"
+      ],
+      "answer": 1,
+      "explanation": "$(1 + 1/n)^n$ increases toward $e \\approx 2.718$. With $1/n^2$ inside, the limit is 1, and $(1+n)^{1/n}$ also tends to 1.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0221",
+      "deck": "math",
+      "question": "What is $\\displaystyle \\lim_{n \\to \\infty} \\left(1 + \\frac{x}{n}\\right)^n$?",
+      "options": [
+        "$x\\,e$",
+        "$1$",
+        "$e$",
+        "$e^x$"
+      ],
+      "answer": 3,
+      "explanation": "Substitute $n = xm$: $\\left(1 + \\frac{1}{m}\\right)^{xm} \\to e^x$. This is continuous compounding at rate $x$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0222",
+      "deck": "math",
+      "question": "What is $\\displaystyle \\lim_{n \\to \\infty} \\left(1 - \\frac{1}{n}\\right)^n$?",
+      "options": [
+        "$1$",
+        "$-e$",
+        "$1/e \\approx 0.368$",
+        "$0$"
+      ],
+      "answer": 2,
+      "explanation": "It is $\\left(1 + \\frac{x}{n}\\right)^n$ with $x = -1$, so $e^{-1}$. It is why a bootstrap sample misses about 37% of the points.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0223",
+      "deck": "math",
+      "question": "Roughly what is $e$?",
+      "options": [
+        "3.142",
+        "2.818",
+        "2.718",
+        "1.618"
+      ],
+      "answer": 2,
+      "explanation": "$e = 2.71828\\ldots$ 3.142 is $\\pi$ and 1.618 is the golden ratio.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0224",
+      "deck": "math",
+      "question": "Which is the Taylor series of $e^x$?",
+      "options": [
+        "$\\displaystyle \\sum_{n=1}^{\\infty} \\frac{x^n}{n!}$",
+        "$\\displaystyle \\sum_{n=0}^{\\infty} \\frac{x^n}{n}$",
+        "$\\displaystyle \\sum_{n=0}^{\\infty} \\frac{x^n}{n!}$",
+        "$\\displaystyle \\sum_{n=0}^{\\infty} \\frac{(-1)^n x^n}{n!}$"
+      ],
+      "answer": 2,
+      "explanation": "Every derivative of $e^x$ is $e^x$, which is 1 at $x = 0$, so each coefficient is $1/n!$. Starting at $n = 1$ drops the constant term 1; alternating signs gives $e^{-x}$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0225",
+      "deck": "math",
+      "question": "Which is the Taylor series of $\\ln(1 + x)$ for $|x| < 1$?",
+      "options": [
+        "$x - \\dfrac{x^2}{2} + \\dfrac{x^3}{3} - \\dfrac{x^4}{4} + \\cdots$",
+        "$x - \\dfrac{x^2}{2!} + \\dfrac{x^3}{3!} - \\dfrac{x^4}{4!} + \\cdots$",
+        "$x + \\dfrac{x^2}{2} + \\dfrac{x^3}{3} + \\dfrac{x^4}{4} + \\cdots$",
+        "$1 + x - \\dfrac{x^2}{2} + \\dfrac{x^3}{3} - \\cdots$"
+      ],
+      "answer": 0,
+      "explanation": "Integrate $\\frac{1}{1+x} = 1 - x + x^2 - \\cdots$ term by term. The factorial version is exactly the series of $1 - e^{-x}$, and the all-plus version is $-\\ln(1 - x)$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0226",
+      "deck": "math",
+      "question": "For small $x$, which approximation of $\\ln(1 + x)$ is correct to first order?",
+      "options": [
+        "$\\ln(1 + x) \\approx x^2$",
+        "$\\ln(1 + x) \\approx x$",
+        "$\\ln(1 + x) \\approx e^x$",
+        "$\\ln(1 + x) \\approx 1 + x$"
+      ],
+      "answer": 1,
+      "explanation": "The Taylor series starts $x - \\frac{x^2}{2} + \\cdots$. So a 1% change, $x = 0.01$, is about $0.01$ in log space.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0227",
+      "deck": "math",
+      "question": "Which is the Taylor series of $f$ around $a$?",
+      "options": [
+        "$\\displaystyle \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n!}(x - a)^n$",
+        "$\\displaystyle \\sum_{n=0}^{\\infty} f^{(n)}(a)\\,(x - a)^n$",
+        "$\\displaystyle \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(a)}{n}(x - a)^n$",
+        "$\\displaystyle \\sum_{n=0}^{\\infty} \\frac{f^{(n)}(x)}{n!}(x - a)^n$"
+      ],
+      "answer": 0,
+      "explanation": "The derivatives are evaluated at the expansion point $a$, and the $n!$ makes the $n$-th derivative of the polynomial match $f^{(n)}(a)$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0228",
+      "deck": "math",
+      "question": "What is $\\dfrac{d}{dx} \\ln x$ (for $x > 0$)?",
+      "options": [
+        "$\\ln x$",
+        "$e^x$",
+        "$\\dfrac{1}{x \\ln 10}$",
+        "$\\dfrac{1}{x}$"
+      ],
+      "answer": 3,
+      "explanation": "$\\ln$ is the inverse of $e^x$, whose derivative is itself. $\\frac{1}{x \\ln 10}$ is the derivative of $\\log_{10} x$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0229",
+      "deck": "math",
+      "question": "What is $\\dfrac{d}{dx}\\, a^x$ for a constant $a > 0$?",
+      "options": [
+        "$a^x \\ln a$",
+        "$x\\, a^{x - 1}$",
+        "$a^x$",
+        "$\\dfrac{a^x}{\\ln a}$"
+      ],
+      "answer": 0,
+      "explanation": "$a^x = e^{x \\ln a}$, and the chain rule brings down $\\ln a$. $x a^{x-1}$ is the power rule, which applies to $x^a$, not $a^x$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0230",
+      "deck": "math",
+      "question": "Which is the chain rule?",
+      "options": [
+        "$\\dfrac{d}{dx} f(g(x)) = f'(g(x))\\, g'(x)$",
+        "$\\dfrac{d}{dx} f(g(x)) = f'(g'(x))$",
+        "$\\dfrac{d}{dx} f(g(x)) = f'(x)\\, g'(x)$",
+        "$\\dfrac{d}{dx} f(g(x)) = f'(g(x)) + g'(x)$"
+      ],
+      "answer": 0,
+      "explanation": "The outer derivative is evaluated at the inner function, then multiplied by the inner derivative. Backpropagation is this rule applied repeatedly.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0231",
+      "deck": "math",
+      "question": "Which is the quotient rule?",
+      "options": [
+        "$\\left(\\dfrac{f}{g}\\right)' = \\dfrac{f'}{g'}$",
+        "$\\left(\\dfrac{f}{g}\\right)' = \\dfrac{f'g - fg'}{g^2}$",
+        "$\\left(\\dfrac{f}{g}\\right)' = \\dfrac{fg' - f'g}{g^2}$",
+        "$\\left(\\dfrac{f}{g}\\right)' = \\dfrac{f'g - fg'}{g}$"
+      ],
+      "answer": 1,
+      "explanation": "The numerator starts with the derivative of the top. Swapping the order flips the sign, a classic mistake.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0232",
+      "deck": "math",
+      "question": "Which is integration by parts?",
+      "options": [
+        "$\\displaystyle \\int u\\, dv = uv + \\int v\\, du$",
+        "$\\displaystyle \\int u\\, dv = u\\,v - \\int u'\\,v'\\, dx$",
+        "$\\displaystyle \\int u\\, dv = \\int u\\, du \\int dv$",
+        "$\\displaystyle \\int u\\, dv = uv - \\int v\\, du$"
+      ],
+      "answer": 3,
+      "explanation": "It is the product rule $(uv)' = u'v + uv'$ integrated and rearranged.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0233",
+      "deck": "math",
+      "question": "What is $\\displaystyle \\int \\frac{1}{x}\\, dx$?",
+      "options": [
+        "$-\\dfrac{1}{x^2} + C$",
+        "$\\dfrac{x^0}{0} + C$",
+        "$\\ln|x| + C$",
+        "$\\ln x^2 + C$"
+      ],
+      "answer": 2,
+      "explanation": "The power rule $\\frac{x^{n+1}}{n+1}$ fails at $n = -1$, and the logarithm fills the gap. The absolute value covers $x < 0$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0234",
+      "deck": "math",
+      "question": "What is $\\displaystyle \\lim_{x \\to 0} \\frac{\\sin x}{x}$?",
+      "options": [
+        "$\\infty$",
+        "1",
+        "It does not exist",
+        "0"
+      ],
+      "answer": 1,
+      "explanation": "For small $x$ (in radians), $\\sin x \\approx x$. The limit is 1 from both sides, and it is why the derivative of $\\sin$ is $\\cos$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0235",
+      "deck": "math",
+      "question": "When can L'Hôpital's rule be used for $\\displaystyle \\lim \\frac{f(x)}{g(x)}$?",
+      "options": [
+        "When the limit is an indeterminate form $0/0$ or $\\infty/\\infty$ and $\\lim f'/g'$ exists",
+        "Only when $f$ and $g$ are polynomials",
+        "Whenever $g(x) \\to 0$",
+        "For any limit of a quotient"
+      ],
+      "answer": 0,
+      "explanation": "Then $\\lim \\frac{f}{g} = \\lim \\frac{f'}{g'}$. For a limit like $1/0$ the rule does not apply.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0236",
+      "deck": "math",
+      "question": "For $|r| < 1$, what is $\\displaystyle \\sum_{n=0}^{\\infty} r^n$?",
+      "options": [
+        "$\\dfrac{1}{1 + r}$",
+        "$\\dfrac{1 - r^n}{1 - r}$",
+        "$\\dfrac{r}{1 - r}$",
+        "$\\dfrac{1}{1 - r}$"
+      ],
+      "answer": 3,
+      "explanation": "$\\frac{r}{1 - r}$ is the sum starting at $n = 1$. $\\frac{1 - r^{n}}{1 - r}$ is a finite sum of $n$ terms, $r^0$ to $r^{n-1}$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0237",
+      "deck": "math",
+      "question": "A geometric discount $\\gamma = 0.99$ is applied to rewards. Roughly how many steps is the effective horizon $\\sum_t \\gamma^t$?",
+      "options": [
+        "10",
+        "99",
+        "1000",
+        "100"
+      ],
+      "answer": 3,
+      "explanation": "$\\sum_{t \\ge 0} \\gamma^t = \\frac{1}{1 - \\gamma} = \\frac{1}{0.01} = 100$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0238",
+      "deck": "math",
+      "question": "What is $1 + 2 + \\cdots + n$?",
+      "options": [
+        "$\\dfrac{n^2}{2}$",
+        "$\\dfrac{n(n + 1)}{2}$",
+        "$n(n + 1)$",
+        "$\\dfrac{n(n - 1)}{2}$"
+      ],
+      "answer": 1,
+      "explanation": "Pair the first and last terms: $n/2$ pairs each summing to $n + 1$. $\\frac{n(n-1)}{2}$ is the sum up to $n - 1$, which is also the number of pairs among $n$ items.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0239",
+      "deck": "math",
+      "question": "What is $1^2 + 2^2 + \\cdots + n^2$?",
+      "options": [
+        "$\\dfrac{n(n + 1)(2n + 1)}{6}$",
+        "$\\dfrac{n^2(n + 1)^2}{4}$",
+        "$\\dfrac{n(n + 1)(2n + 1)}{3}$",
+        "$\\dfrac{n(n + 1)}{2}$"
+      ],
+      "answer": 0,
+      "explanation": "Check with $n = 2$: $1 + 4 = 5 = \\frac{2 \\cdot 3 \\cdot 5}{6}$. $\\frac{n^2(n+1)^2}{4}$ is the sum of cubes.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0240",
+      "deck": "math",
+      "question": "Which statement about the harmonic series $\\sum_{n=1}^{\\infty} \\frac{1}{n}$ is true?",
+      "options": [
+        "It diverges, and its partial sums grow like $\\ln n$",
+        "It converges to 2",
+        "It converges to $\\pi^2/6$",
+        "It converges to $e$"
+      ],
+      "answer": 0,
+      "explanation": "$H_n \\approx \\ln n + 0.577$. The terms go to zero, but too slowly. $\\pi^2/6$ is the sum of $1/n^2$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0241",
+      "deck": "math",
+      "question": "What is $\\displaystyle \\sum_{n=1}^{\\infty} \\frac{1}{n^2}$ (the Basel problem)?",
+      "options": [
+        "$\\dfrac{\\pi^2}{6}$",
+        "$\\dfrac{\\pi^2}{8}$",
+        "It diverges",
+        "$2$"
+      ],
+      "answer": 0,
+      "explanation": "Euler showed it equals $\\pi^2/6 \\approx 1.645$. $\\pi^2/8$ is the sum over odd $n$ only.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0242",
+      "deck": "math",
+      "question": "What is the Gaussian integral $\\displaystyle \\int_{-\\infty}^{\\infty} e^{-x^2}\\, dx$?",
+      "options": [
+        "$\\sqrt{2\\pi}$",
+        "$1$",
+        "$\\pi$",
+        "$\\sqrt{\\pi}$"
+      ],
+      "answer": 3,
+      "explanation": "Square it and switch to polar coordinates to get $\\pi$. With $e^{-x^2/2}$ the integral is $\\sqrt{2\\pi}$, the normalizer of the standard normal.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0243",
+      "deck": "math",
+      "question": "What is Euler's identity?",
+      "options": [
+        "$e^{2\\pi} = 1$",
+        "$e^{i\\pi/2} + 1 = 0$",
+        "$e^{i\\pi} + 1 = 0$",
+        "$e^{i\\pi} - 1 = 0$"
+      ],
+      "answer": 2,
+      "explanation": "It is Euler's formula $e^{i\\theta} = \\cos\\theta + i\\sin\\theta$ at $\\theta = \\pi$. At $\\pi/2$ it gives $e^{i\\pi/2} = i$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0244",
+      "deck": "math",
+      "question": "Which is Euler's formula?",
+      "options": [
+        "$e^{i\\theta} = \\cos\\theta - i\\sin\\theta$",
+        "$e^{i\\theta} = \\sin\\theta + i\\cos\\theta$",
+        "$e^{\\theta} = \\cos\\theta + i\\sin\\theta$",
+        "$e^{i\\theta} = \\cos\\theta + i\\sin\\theta$"
+      ],
+      "answer": 3,
+      "explanation": "Compare the Taylor series of $e^{i\\theta}$, $\\cos$ and $\\sin$. $\\cos\\theta - i\\sin\\theta$ is $e^{-i\\theta}$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0245",
+      "deck": "math",
+      "question": "Which is Stirling's approximation?",
+      "options": [
+        "$n! \\approx \\sqrt{n}\\, e^n$",
+        "$n! \\approx \\sqrt{2\\pi n}\\left(\\dfrac{n}{e}\\right)^n$",
+        "$n! \\approx \\left(\\dfrac{n}{2}\\right)^n$",
+        "$n! \\approx \\sqrt{2\\pi n}\\left(\\dfrac{e}{n}\\right)^n$"
+      ],
+      "answer": 1,
+      "explanation": "Equivalently $\\ln n! \\approx n \\ln n - n$. It is why $\\log \\binom{n}{k}$ relates to entropy.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0246",
+      "deck": "math",
+      "question": "Which is the binomial theorem?",
+      "options": [
+        "$\\displaystyle (a + b)^n = a^n + b^n$",
+        "$\\displaystyle (a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^k b^{n - k}$",
+        "$\\displaystyle (a + b)^n = \\sum_{k=0}^{n} a^k b^{n - k}$",
+        "$\\displaystyle (a + b)^n = \\sum_{k=0}^{n} \\binom{n}{k} a^k b^{k}$"
+      ],
+      "answer": 1,
+      "explanation": "Each term picks $a$ from $k$ of the $n$ factors and $b$ from the rest, in $\\binom{n}{k}$ ways.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0247",
+      "deck": "math",
+      "question": "What is $\\dbinom{n}{k}$?",
+      "options": [
+        "$\\dfrac{n^k}{k!}$",
+        "$\\dfrac{n!}{k!\\,(n - k)!}$",
+        "$\\dfrac{n!}{k!}$",
+        "$\\dfrac{n!}{(n - k)!}$"
+      ],
+      "answer": 1,
+      "explanation": "$\\frac{n!}{(n-k)!}$ counts ordered selections; dividing by $k!$ removes the order.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0248",
+      "deck": "math",
+      "question": "Which identity for logarithms is correct?",
+      "options": [
+        "$\\log(x + y) = \\log x + \\log y$",
+        "$\\log(x^k) = (\\log x)^k$",
+        "$\\log_b x = \\dfrac{\\ln b}{\\ln x}$",
+        "$\\log_b x = \\dfrac{\\ln x}{\\ln b}$"
+      ],
+      "answer": 3,
+      "explanation": "This is the change-of-base formula. Logs turn products into sums, $\\log(xy) = \\log x + \\log y$, not sums into sums, and $\\log(x^k) = k \\log x$.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0249",
+      "deck": "math",
+      "question": "Roughly what is $\\ln 2$?",
+      "options": [
+        "0.693",
+        "0.301",
+        "0.5",
+        "1.443"
+      ],
+      "answer": 0,
+      "explanation": "$\\ln 2 \\approx 0.693$, which gives the \"rule of 70\" for doubling times. 0.301 is $\\log_{10} 2$, and 1.443 is $1/\\ln 2 = \\log_2 e$, the factor from nats to bits.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0250",
+      "deck": "math",
+      "question": "How many bits is one nat?",
+      "options": [
+        "$e \\approx 2.718$ bits",
+        "$\\ln 2 \\approx 0.693$ bits",
+        "Exactly 1 bit",
+        "$\\log_2 e \\approx 1.443$ bits"
+      ],
+      "answer": 3,
+      "explanation": "A quantity in nats times $\\frac{1}{\\ln 2}$ gives bits. So a loss of 1 nat per token is about 1.44 bits per token.",
+      "created": "2026-12-14"
+    },
+    {
+      "id": "q0251",
+      "deck": "math",
+      "question": "Which is the mean value theorem?",
+      "options": [
+        "If $f$ is continuous on $[a, b]$, then $\\displaystyle \\int_a^b f = f(b) - f(a)$",
+        "If $f$ is continuous on $[a, b]$ and differentiable on $(a, b)$, then $f'(c) = \\dfrac{f(b) - f(a)}{b - a}$ for some $c \\in (a, b)$",
+        "If $f$ is continuous on $[a, b]$, then $f(c) = 0$ for some $c \\in (a, b)$",
+        "If $f$ is differentiable on $(a, b)$, then $f'(c) = 0$ for some $c \\in (a, b)$"
+      ],
+      "answer": 1,
+      "explanation": "Some point's tangent is parallel to the chord. Rolle's theorem is the case $f(a) = f(b)$, which forces $f'(c) = 0$.",
       "created": "2026-12-14"
     }
   ]

@@ -54,7 +54,9 @@ revoke one without touching the other.
 ## Using it
 
 - **Start test**: 30 questions, made of due reviews first (box 1, the failed ones,
-  first), then up to 10 new questions, then the least-known of the rest.
+  first), then up to 10 new questions, then the least-known of the rest. New
+  questions are mixed across decks, and questions you already answered today
+  only come back when nothing else is left.
 - No feedback while answering. Go back and change answers freely, then **Submit**.
   A test in progress is saved after every answer.
 - **Passed** means at most 3 wrong (scaled down for smaller tests).
