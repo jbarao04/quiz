@@ -56,10 +56,17 @@ function cleanUpRemovedIds(lastId) {
 const hiddenSet = () => new Set(load(KEYS.hidden, []));
 const visibleQuestions = () => { const h = hiddenSet(); return questions.filter((q) => !h.has(q.id)); };
 
-// Current test: { startedAt, index, items: [{ id, order: [optionIdx...], chosen: optionIdx|null }] }
+// Current test: { v, startedAt, index, items: [{ id, order: [optionIdx...], chosen: optionIdx|null }] }
+// Bump TEST_FORMAT when test composition changes: saved tests from an older
+// version are discarded if nothing in them has been answered yet.
+const TEST_FORMAT = 2;
 function getTest() {
   const t = load(KEYS.currentTest, null);
   if (!t || !Array.isArray(t.items)) return null;
+  if ((t.v || 1) < TEST_FORMAT && t.items.every((it) => it.chosen == null)) {
+    remove(KEYS.currentTest);
+    return null;
+  }
   // Questions deleted since the test started are dropped.
   t.items = t.items.filter((it) => byId.has(it.id));
   if (!t.items.length) return null;
@@ -150,6 +157,7 @@ function startTest() {
   const ids = buildTest({ questions, progress: load(KEYS.progress, {}), hidden: [...hiddenSet()], today: todayKey() });
   if (!ids.length) return toast('No questions available.');
   const t = {
+    v: TEST_FORMAT,
     startedAt: new Date().toISOString(),
     index: 0,
     items: ids.map((id) => ({ id, order: shuffle(byId.get(id).options.map((_, i) => i)), chosen: null })),
@@ -543,6 +551,12 @@ async function boot() {
   showHome();
   if (gh.outbox().length) gh.flush().then((r) => { if (r.sent && screen === 'home') showHome(); });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    // When a new version takes over, reload once so its code runs now instead of
+    // on the next launch. Skipped mid-test (the test is saved either way).
+    const hadController = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (hadController && screen !== 'test' && screen !== 'add') location.reload();
+    });
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
 }

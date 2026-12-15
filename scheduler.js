@@ -65,12 +65,19 @@ export function mixDecks(list, rng = Math.random) {
 }
 
 // Picks the question ids for one test, in shuffled order.
-//   1. due questions (box 1 first, then oldest lastSeen)
+//
+// Every question gets a priority:
+//   1. due questions (box 1, the failed ones, first; then oldest lastSeen)
 //   2. new questions, up to config.newPerTest
 //   3. not-due questions last seen before today (lowest box, oldest first)
 //   4. more new questions
-//   5. questions already answered today (only when nothing else is left)
-// Within each group, ties are broken in a deck-mixed random order.
+//   5. questions already answered today
+// Ties are broken in a deck-mixed random order.
+//
+// The test then covers every deck:
+//   a. one question from each deck (that deck's highest-priority question),
+//   b. the rest by priority, with at most `maxPerDeck` questions per deck,
+//   c. only if that still leaves gaps (few decks), the cap is lifted.
 export function buildTest({ questions, progress = {}, hidden = [], today, rng = Math.random, config = CONFIG }) {
   const hiddenSet = new Set(hidden);
   const pool = questions.filter((q) => !hiddenSet.has(q.id));
@@ -89,21 +96,41 @@ export function buildTest({ questions, progress = {}, hidden = [], today, rng = 
   const notDueSorted = mixDecks(notDue, rng).sort(byBoxThenOldest(progress));
   const seenToday = (q) => progress[q.id].lastSeen === today;
 
-  const picked = [];
-  const take = (list, max = size) => {
-    for (const q of list) {
-      if (picked.length >= size || max <= 0) break;
-      picked.push(q.id);
-      max--;
-    }
-  };
-  take(dueSorted);
-  take(freshMixed, config.newPerTest);
-  take(notDueSorted.filter((q) => !seenToday(q)));
-  take(freshMixed.slice(config.newPerTest));
-  take(notDueSorted.filter(seenToday));
+  const ranked = [
+    ...dueSorted,
+    ...freshMixed.slice(0, config.newPerTest),
+    ...notDueSorted.filter((q) => !seenToday(q)),
+    ...freshMixed.slice(config.newPerTest),
+    ...notDueSorted.filter(seenToday),
+  ];
 
-  return shuffle(picked, rng);
+  const decks = [...new Set(ranked.map((q) => q.deck))];
+  const maxPerDeck = Math.ceil(size / Math.max(decks.length, 1)) + 2;
+  const picked = new Set();
+  const perDeck = new Map();
+  const add = (q) => {
+    picked.add(q.id);
+    perDeck.set(q.deck, (perDeck.get(q.deck) || 0) + 1);
+  };
+
+  // a. Coverage: each deck's best question (decks in order of how urgent that question is).
+  const seenDecks = new Set();
+  for (const q of ranked) {
+    if (picked.size >= size) break;
+    if (!seenDecks.has(q.deck)) { seenDecks.add(q.deck); add(q); }
+  }
+  // b. Fill by priority, respecting the per-deck cap.
+  for (const q of ranked) {
+    if (picked.size >= size) break;
+    if (!picked.has(q.id) && (perDeck.get(q.deck) || 0) < maxPerDeck) add(q);
+  }
+  // c. Lift the cap if the test is still short.
+  for (const q of ranked) {
+    if (picked.size >= size) break;
+    if (!picked.has(q.id)) add(q);
+  }
+
+  return shuffle([...picked], rng);
 }
 
 // Allowed wrong answers for a test of `total` questions.

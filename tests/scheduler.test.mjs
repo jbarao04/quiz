@@ -184,3 +184,24 @@ test('masteryOf counts boxes and new questions', () => {
   assert.equal(m.mastered, 2);
   assert.equal(m.pct, 50);
 });
+
+test('buildTest: every deck appears even when one deck has 30 due questions', () => {
+  // The real situation: yesterday's test was all "transformers", so all 30 are due today.
+  const decks = ['transformers', 'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l'];
+  const questions = [];
+  decks.forEach((deck, d) => {
+    for (let i = 0; i < (d === 0 ? 40 : 15); i++) questions.push({ id: `q${questions.length + 1}`, deck });
+  });
+  const progress = {};
+  questions.filter((q) => q.deck === 'transformers').slice(0, 30)
+    .forEach((q, i) => (progress[q.id] = entry(i < 8 ? 1 : 2, addDays(T, -1))));
+  const ids = buildTest({ questions, progress, today: T, rng: seeded(5) });
+  const deckOf = Object.fromEntries(questions.map((q) => [q.id, q.deck]));
+  const counts = ids.reduce((c, id) => ((c[deckOf[id]] = (c[deckOf[id]] || 0) + 1), c), {});
+  assert.equal(ids.length, 30);
+  assert.equal(Object.keys(counts).length, decks.length, JSON.stringify(counts));
+  assert.ok(counts.transformers <= 5, JSON.stringify(counts));
+  // Within the capped deck, the failed (box 1) questions win the slots.
+  const tf = ids.filter((id) => deckOf[id] === 'transformers');
+  assert.ok(tf.every((id) => progress[id]?.box === 1), 'transformers slots should go to failed questions');
+});

@@ -5,7 +5,7 @@
 //   as soon as you're online. Cached responses carry `X-Quiz-Source: cache`.
 // Bump VERSION when you add or rename shell files.
 
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `quiz-${VERSION}`;
 
 const FONTS = [
