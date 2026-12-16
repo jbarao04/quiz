@@ -78,6 +78,9 @@ export function mixDecks(list, rng = Math.random) {
 //   a. one question from each deck (that deck's highest-priority question),
 //   b. the rest by priority, with at most `maxPerDeck` questions per deck,
 //   c. only if that still leaves gaps (few decks), the cap is lifted.
+// Questions that share a `group` (e.g. several questions about one painting)
+// give each other away, so a test takes at most one per group, unless the
+// pool is too small to fill the test otherwise.
 export function buildTest({ questions, progress = {}, hidden = [], today, rng = Math.random, config = CONFIG }) {
   const hiddenSet = new Set(hidden);
   const pool = questions.filter((q) => !hiddenSet.has(q.id));
@@ -108,23 +111,30 @@ export function buildTest({ questions, progress = {}, hidden = [], today, rng = 
   const maxPerDeck = Math.ceil(size / Math.max(decks.length, 1)) + 2;
   const picked = new Set();
   const perDeck = new Map();
+  const groups = new Set();
   const add = (q) => {
     picked.add(q.id);
     perDeck.set(q.deck, (perDeck.get(q.deck) || 0) + 1);
+    if (q.group) groups.add(q.group);
   };
+  const groupFree = (q) => !q.group || !groups.has(q.group);
 
   // a. Coverage: each deck's best question (decks in order of how urgent that question is).
   const seenDecks = new Set();
   for (const q of ranked) {
     if (picked.size >= size) break;
-    if (!seenDecks.has(q.deck)) { seenDecks.add(q.deck); add(q); }
+    if (!seenDecks.has(q.deck) && groupFree(q)) { seenDecks.add(q.deck); add(q); }
   }
   // b. Fill by priority, respecting the per-deck cap.
   for (const q of ranked) {
     if (picked.size >= size) break;
-    if (!picked.has(q.id) && (perDeck.get(q.deck) || 0) < maxPerDeck) add(q);
+    if (!picked.has(q.id) && groupFree(q) && (perDeck.get(q.deck) || 0) < maxPerDeck) add(q);
   }
-  // c. Lift the cap if the test is still short.
+  // c. Lift the cap if the test is still short, then the group rule.
+  for (const q of ranked) {
+    if (picked.size >= size) break;
+    if (!picked.has(q.id) && groupFree(q)) add(q);
+  }
   for (const q of ranked) {
     if (picked.size >= size) break;
     if (!picked.has(q.id)) add(q);

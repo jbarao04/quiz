@@ -57,6 +57,10 @@ revoke one without touching the other.
   each deck, failed and due questions come first, then new ones, then the
   least-known of the rest. Questions you already answered today only come back
   when nothing else is left.
+- **More decks** holds the other collections (now: **Paintings**, 13 movements ×
+  3 painters × 3 paintings). Each collection has its own tests. Painting images
+  load from Wikimedia and are cached on the device after the first view. Tap an
+  image to see it full screen.
 - No feedback while answering. Go back and change answers freely, then **Submit**.
   A test in progress is saved after every answer.
 - **Passed** means at most 3 wrong (scaled down for smaller tests).

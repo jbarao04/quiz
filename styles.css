@@ -188,6 +188,22 @@ a { color: var(--accent); }
 }
 .question { font-size: 19px; font-weight: 500; }
 
+/* Question image (paintings). The button resets so the image can be tapped to zoom. */
+.q-image {
+  display: block; width: 100%; padding: 0; margin: 4px 0 14px;
+  border: 0; background: var(--bg); border-radius: 10px; overflow: hidden; cursor: zoom-in;
+}
+.q-image img { display: block; width: 100%; max-height: 36vh; object-fit: contain; }
+.review .q-image img { max-height: 30vh; }
+.zoom {
+  position: fixed; inset: 0; z-index: 30;
+  background: rgb(0 0 0 / 92%);
+  display: grid; place-items: center;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  cursor: zoom-out;
+}
+.zoom img { max-width: 100vw; max-height: 100dvh; object-fit: contain; }
+
 .options { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
 .option {
   display: flex; align-items: center; gap: 14px;
@@ -266,7 +282,17 @@ a { color: var(--accent); }
 .confetti span { position: absolute; top: -40px; animation: fall 2.6s ease-in forwards; }
 @keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
 
+/* ---------- more decks ---------- */
+
+.deck-list { display: flex; flex-direction: column; gap: 14px; }
+.deck-card { display: flex; flex-direction: column; gap: 12px; }
+.deck-card-head { display: flex; flex-direction: column; gap: 2px; }
+.deck-card h2 { font-size: 22px; }
+
 /* ---------- stats ---------- */
+
+.mastery { margin-bottom: 10px; }
+.mastery-title { font-size: 17px; margin-bottom: 8px; }
 
 .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .stat {

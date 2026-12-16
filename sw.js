@@ -3,10 +3,14 @@
 //   (instant start offline; the next launch picks up new code).
 // - questions.json: network-first with cache fallback, so new questions show up
 //   as soon as you're online. Cached responses carry `X-Quiz-Source: cache`.
+// - Question images (Wikimedia): cache-first in their own cache, which survives
+//   VERSION bumps, so a painting downloads once and then works offline.
 // Bump VERSION when you add or rename shell files.
 
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `quiz-${VERSION}`;
+const IMG_CACHE = 'images-v1';
+const IMG_HOSTS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];
 
 const FONTS = [
   'AMS-Regular', 'Caligraphic-Bold', 'Caligraphic-Regular', 'Fraktur-Bold', 'Fraktur-Regular',
@@ -42,6 +46,10 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const req = event.request;
   const url = new URL(req.url);
+  if (req.method === 'GET' && IMG_HOSTS.includes(url.hostname)) {
+    event.respondWith(cacheFirstImage(req));
+    return;
+  }
   if (req.method !== 'GET' || url.origin !== self.location.origin) return; // GitHub API etc. go straight to network
 
   if (url.pathname.endsWith('/questions.json')) {
@@ -63,6 +71,21 @@ async function networkFirst(req) {
     const headers = new Headers(cached.headers);
     headers.set('X-Quiz-Source', 'cache');
     return new Response(await cached.blob(), { status: 200, headers });
+  }
+}
+
+// Images are fetched with CORS (the <img> tags use crossorigin="anonymous"), so
+// responses are readable and cached at their real size, not as padded opaque ones.
+async function cacheFirstImage(req) {
+  const cache = await caches.open(IMG_CACHE);
+  const cached = await cache.match(req.url);
+  if (cached) return cached;
+  try {
+    const res = await fetch(req.url, { mode: 'cors', credentials: 'omit' });
+    if (res.ok) await cache.put(req.url, res.clone());
+    return res;
+  } catch {
+    return new Response('', { status: 504 });
   }
 }
 

@@ -1,5 +1,5 @@
 // App controller: loads questions, renders screens, handles the test flow.
-// Screens: home, test, results, stats, add, settings. All rendering is plain
+// Screens: home, more (other collections), test, results, stats, add, settings. All rendering is plain
 // template strings into <main id="app">; clicks are handled by one delegated
 // listener that dispatches on data-action attributes.
 
@@ -16,6 +16,10 @@ const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '
 
 let questions = []; // visible + hidden; filter with visibleQuestions()
 let byId = new Map();
+// Collections are separate question sets with their own tests ("Main", "Paintings", …).
+// The first one is the main collection, shown on the home screen; questions
+// without a "collection" field belong to it. The others live behind "More".
+let collections = [{ id: 'main', title: 'Main' }];
 let loadProblem = null;
 let screen = 'home';
 
@@ -28,6 +32,7 @@ async function loadQuestions() {
     const data = await res.json();
     questions = Array.isArray(data.questions) ? data.questions : [];
     byId = new Map(questions.map((q) => [q.id, q]));
+    if (Array.isArray(data.collections) && data.collections.length) collections = data.collections;
     const fromCache = res.headers.get('X-Quiz-Source') === 'cache';
     if (!fromCache && questions.length) cleanUpRemovedIds(data.lastId);
   } catch (e) {
@@ -54,9 +59,16 @@ function cleanUpRemovedIds(lastId) {
 }
 
 const hiddenSet = () => new Set(load(KEYS.hidden, []));
-const visibleQuestions = () => { const h = hiddenSet(); return questions.filter((q) => !h.has(q.id)); };
+const mainCollection = () => collections[0].id;
+const collectionOf = (q) => q.collection || mainCollection();
+const collectionTitle = (id) => collections.find((c) => c.id === id)?.title || id;
+const visibleQuestions = (collection) => {
+  const h = hiddenSet();
+  return questions.filter((q) => !h.has(q.id) && (!collection || collectionOf(q) === collection));
+};
 
-// Current test: { v, startedAt, index, items: [{ id, order: [optionIdx...], chosen: optionIdx|null }] }
+// Current test: { v, collection, startedAt, index, items: [{ id, order: [optionIdx...], chosen: optionIdx|null }] }
+// Tests saved before collections existed have no `collection`: they are main-collection tests.
 // Bump TEST_FORMAT when test composition changes: saved tests from an older
 // version are discarded if nothing in them has been answered yet.
 const TEST_FORMAT = 2;
@@ -71,6 +83,7 @@ function getTest() {
   t.items = t.items.filter((it) => byId.has(it.id));
   if (!t.items.length) return null;
   t.index = Math.min(Math.max(t.index || 0, 0), t.items.length - 1);
+  t.collection ||= mainCollection();
   return t;
 }
 const saveTest = (t) => save(KEYS.currentTest, t);
@@ -123,9 +136,13 @@ function showHome() {
   const t = getTest();
   const stats = { ...emptyStats(), ...load(KEYS.stats, {}) };
   const today = todayKey();
-  const m = masteryOf(visibleQuestions(), load(KEYS.progress, {}));
+  const main = mainCollection();
+  const pool = visibleQuestions(main);
+  const m = masteryOf(pool, load(KEYS.progress, {}));
   const answered = t ? t.items.filter((i) => i.chosen != null).length : 0;
   const last = load(KEYS.lastResult, null);
+  const others = collections.slice(1);
+  const otherTest = t && t.collection !== main;
 
   render(`
     <header class="home-head">
@@ -136,35 +153,82 @@ function showHome() {
     ${loadProblem ? `<p class="notice">${esc(loadProblem)}</p>` : ''}
     <div class="home-main">
       ${t
-        ? `<button class="btn primary huge" data-action="continue">Continue test<small>${answered} / ${t.items.length} answered</small></button>
+        ? `<button class="btn primary huge" data-action="continue">Continue test<small>${otherTest ? esc(collectionTitle(t.collection)) + ' · ' : ''}${answered} / ${t.items.length} answered</small></button>
            <button class="link-btn" data-action="abandon">Discard and start a new test</button>`
-        : `<button class="btn primary huge" data-action="start" ${visibleQuestions().length ? '' : 'disabled'}>Start test<small>${Math.min(CONFIG.testSize, visibleQuestions().length)} questions</small></button>`}
+        : `<button class="btn primary huge" data-action="start" data-collection="${esc(main)}" ${pool.length ? '' : 'disabled'}>Start test<small>${Math.min(CONFIG.testSize, pool.length)} questions</small></button>`}
       <button class="stats-strip" data-action="go" data-to="stats" aria-label="Open stats">
         <span><b>🔥 ${currentDayStreak(stats, today)}</b><i>day streak</i></span>
         <span><b>🏆 ${stats.bestScore ? `${stats.bestScore.correct}/${stats.bestScore.total}` : '–'}</b><i>best score</i></span>
         <span><b>⭐ ${m.mastered}</b><i>mastered</i></span>
       </button>
+      ${others.length ? `<button class="btn secondary" data-action="go" data-to="more">More decks<small>${others.map((c) => esc(c.title)).join(' · ')}</small></button>` : ''}
       <button class="btn secondary" data-action="go" data-to="add">+ Add question</button>
       ${last && !t ? `<button class="link-btn" data-action="go" data-to="results">Review last test (${last.correct}/${last.total})</button>` : ''}
     </div>
-    <footer class="foot">${visibleQuestions().length} questions in the pool</footer>
+    <footer class="foot">${pool.length} questions in the pool</footer>
   `, 'home');
+}
+
+// ---------------------------------------------------------------- more decks
+
+function showMore() {
+  const t = getTest();
+  const progress = load(KEYS.progress, {});
+  render(`
+    ${topbar('More decks')}
+    <div class="deck-list">
+      ${collections.slice(1).map((c) => {
+        const pool = visibleQuestions(c.id);
+        const m = masteryOf(pool, progress);
+        const running = t && t.collection === c.id;
+        return `
+          <section class="card deck-card">
+            <div class="deck-card-head">
+              <h2>${esc(c.title)}</h2>
+              <span class="muted small">${pool.length} questions · ⭐ ${m.mastered} mastered</span>
+            </div>
+            <div class="bar"><div style="width:${pool.length ? (m.mastered / pool.length) * 100 : 0}%"></div></div>
+            ${running
+              ? `<button class="btn primary" data-action="continue">Continue test<small>${t.items.filter((i) => i.chosen != null).length} / ${t.items.length} answered</small></button>`
+              : `<button class="btn primary" data-action="start" data-collection="${esc(c.id)}" ${pool.length ? '' : 'disabled'}>Start test<small>${Math.min(CONFIG.testSize, pool.length)} questions</small></button>`}
+          </section>`;
+      }).join('')}
+    </div>
+  `, 'more');
 }
 
 // ---------------------------------------------------------------- test
 
-function startTest() {
-  const ids = buildTest({ questions, progress: load(KEYS.progress, {}), hidden: [...hiddenSet()], today: todayKey() });
+function startTest(collection = mainCollection()) {
+  const running = getTest();
+  if (running && running.collection !== collection) {
+    if (!confirm(`A ${collectionTitle(running.collection)} test is in progress. Discard it and start a ${collectionTitle(collection)} test?`)) return;
+  }
+  const pool = questions.filter((q) => collectionOf(q) === collection);
+  const ids = buildTest({ questions: pool, progress: load(KEYS.progress, {}), hidden: [...hiddenSet()], today: todayKey() });
   if (!ids.length) return toast('No questions available.');
   const t = {
     v: TEST_FORMAT,
+    collection,
     startedAt: new Date().toISOString(),
     index: 0,
     items: ids.map((id) => ({ id, order: shuffle(byId.get(id).options.map((_, i) => i)), chosen: null })),
   };
   saveTest(t);
+  prefetchImages(ids.map((id) => byId.get(id).image));
   showTest();
 }
+
+// Load a test's images up front, so the service worker caches them and the
+// test still works if the connection drops halfway.
+function prefetchImages(urls) {
+  for (const url of new Set(urls.filter(Boolean))) fetch(url, { mode: 'cors' }).catch(() => {});
+}
+
+// Painting (or any) image for a question. Tap to view it full screen.
+const questionImage = (src) => src
+  ? `<button class="q-image" data-action="zoom" aria-label="Show image full screen"><img src="${esc(src)}" alt="" crossorigin="anonymous" decoding="async"></button>`
+  : '';
 
 function showTest() {
   const t = getTest();
@@ -185,7 +249,8 @@ function showTest() {
       <div class="topbar-right"></div>
     </header>
     <article class="card">
-      <div class="deck">${esc(q.deck)}</div>
+      ${collectionOf(q) === mainCollection() ? `<div class="deck">${esc(q.deck)}</div>` : '' /* in other collections the deck (e.g. a movement) can give the answer away */}
+      ${questionImage(q.image)}
       <div class="question rich">${renderRich(q.question)}</div>
     </article>
     <div class="options" role="list">
@@ -239,7 +304,7 @@ function submitTest() {
     const correct = it.chosen === q.answer;
     progress[q.id] = applyAnswer(progress[q.id], correct, today);
     // Snapshot the question so the review still works if it is later deleted.
-    return { id: q.id, deck: q.deck, question: q.question, options: q.options, answer: q.answer, explanation: q.explanation, chosen: it.chosen, correct };
+    return { id: q.id, deck: q.deck, question: q.question, image: q.image, options: q.options, answer: q.answer, explanation: q.explanation, chosen: it.chosen, correct };
   });
   const total = items.length;
   const correct = items.filter((i) => i.correct).length;
@@ -249,7 +314,7 @@ function submitTest() {
 
   save(KEYS.progress, progress);
   save(KEYS.stats, stats);
-  save(KEYS.lastResult, { date: today, correct, total, passed, maxWrong, records, items, fresh: true });
+  save(KEYS.lastResult, { date: today, collection: t.collection, correct, total, passed, maxWrong, records, items, fresh: true });
   remove(KEYS.currentTest);
   showResults();
 }
@@ -259,6 +324,7 @@ function submitTest() {
 function reviewItem(it, hidden, open) {
   const your = it.chosen == null ? '<em>No answer</em>' : renderRich(it.options[it.chosen]);
   const body = `
+    ${open ? '' : questionImage(it.image)}
     <div class="answers">
       ${it.correct ? '' : `<div class="ans wrong"><span>Your answer</span><div class="rich">${your}</div></div>`}
       <div class="ans right"><span>Correct answer</span><div class="rich">${renderRich(it.options[it.answer])}</div></div>
@@ -271,9 +337,9 @@ function reviewItem(it, hidden, open) {
       <span class="muted id">${esc(it.id)}</span>
     </div>`;
   if (open) {
-    return `<article class="review wrong-item"><div class="deck">${esc(it.deck)}</div><div class="question rich">${renderRich(it.question)}</div>${body}</article>`;
+    return `<article class="review wrong-item"><div class="deck">${esc(it.deck.replace(/-/g, ' '))}</div>${questionImage(it.image)}<div class="question rich">${renderRich(it.question)}</div>${body}</article>`;
   }
-  return `<details class="review"><summary><span class="tick">✓</span><span class="rich">${renderRich(it.question)}</span></summary>${body}</details>`;
+  return `<details class="review"><summary><span class="tick">✓</span><span class="rich">${renderRich(it.question)}${it.image ? ' 🖼' : ''}</span></summary>${body}</details>`;
 }
 
 function showResults() {
@@ -285,7 +351,7 @@ function showResults() {
   const celebrate = r.fresh && (r.records.length || r.passed);
 
   render(`
-    ${topbar('Results')}
+    ${topbar(r.collection && r.collection !== mainCollection() ? `Results · ${collectionTitle(r.collection)}` : 'Results')}
     <section class="score ${r.passed ? 'pass' : 'fail'}">
       <div class="score-num">${r.correct}<span>/ ${r.total}</span></div>
       <div class="verdict">${r.passed ? 'Passed' : 'Failed'}</div>
@@ -293,11 +359,11 @@ function showResults() {
     </section>
     ${r.records.length ? `<section class="records">${r.records.map((x) => `<div class="record">${esc(x.label)}</div>`).join('')}</section>` : ''}
     <div class="results-actions">
-      <button class="btn primary" data-action="start">New test</button>
+      <button class="btn primary" data-action="start" data-collection="${esc(r.collection || mainCollection())}">New test</button>
     </div>
     ${wrong.length ? `<h2 class="section-title">Wrong (${wrong.length})</h2>${wrong.map((i) => reviewItem(i, hidden, true)).join('')}` : ''}
     ${right.length ? `<h2 class="section-title">Correct (${right.length})</h2>${right.map((i) => reviewItem(i, hidden, false)).join('')}` : ''}
-    <div class="results-actions"><button class="btn primary" data-action="start">New test</button></div>
+    <div class="results-actions"><button class="btn primary" data-action="start" data-collection="${esc(r.collection || mainCollection())}">New test</button></div>
   `, 'results');
 
   if (celebrate) confetti(r.records.length ? 40 : 18);
@@ -336,10 +402,27 @@ function removeQuestion(id) {
 
 // ---------------------------------------------------------------- stats
 
+function masteryCard(m, title) {
+  const maxBox = Math.max(1, ...m.boxes, m.fresh);
+  return `
+    <section class="card mastery">
+      ${title ? `<h2 class="mastery-title">${esc(title)}</h2>` : ''}
+      <div class="mastery-head"><b>${m.mastered}</b> of ${m.total} questions in box 5 <span class="pct">${m.pct}%</span></div>
+      <div class="boxes">
+        ${[['New', m.fresh], ...m.boxes.map((v, i) => [`Box ${i + 1}`, v])].map(([label, v], i) => `
+          <div class="box-col ${i === 0 ? 'new' : ''}" title="${label}: ${v}">
+            <span class="box-val">${v}</span>
+            <div class="box-bar"><div style="height:${(v / maxBox) * 100}%"></div></div>
+            <span class="box-label">${label}</span>
+          </div>`).join('')}
+      </div>
+    </section>`;
+}
+
 function showStats() {
   const s = { ...emptyStats(), ...load(KEYS.stats, {}) };
-  const m = masteryOf(visibleQuestions(), load(KEYS.progress, {}));
-  const maxBox = Math.max(1, ...m.boxes, m.fresh);
+  const progress = load(KEYS.progress, {});
+  const titled = collections.length > 1;
   const cell = (v, label) => `<div class="stat"><b>${v}</b><i>${label}</i></div>`;
   render(`
     ${topbar('Stats')}
@@ -354,18 +437,8 @@ function showStats() {
       ${cell(s.testsPassed, 'tests passed')}
     </section>
     <h2 class="section-title">Mastery</h2>
-    <section class="card mastery">
-      <div class="mastery-head"><b>${m.mastered}</b> of ${m.total} questions in box 5 <span class="pct">${m.pct}%</span></div>
-      <div class="boxes">
-        ${[['New', m.fresh], ...m.boxes.map((v, i) => [`Box ${i + 1}`, v])].map(([label, v], i) => `
-          <div class="box-col ${i === 0 ? 'new' : ''}" title="${label}: ${v}">
-            <span class="box-val">${v}</span>
-            <div class="box-bar"><div style="height:${(v / maxBox) * 100}%"></div></div>
-            <span class="box-label">${label}</span>
-          </div>`).join('')}
-      </div>
-      <p class="muted small">Box intervals: ${CONFIG.intervals.map((d, i) => `${i + 1}→${d}d`).join(' · ')}</p>
-    </section>
+    ${collections.map((c) => masteryCard(masteryOf(visibleQuestions(c.id), progress), titled ? c.title : '')).join('')}
+    <p class="muted small">Box intervals: ${CONFIG.intervals.map((d, i) => `${i + 1}→${d}d`).join(' · ')}</p>
   `, 'stats');
 }
 
@@ -467,9 +540,22 @@ async function importProgress(file) {
   }
 }
 
+// Full-screen image viewer. Lives outside #app so re-renders don't touch it.
+function zoomImage(src) {
+  if (!src) return;
+  const layer = document.createElement('div');
+  layer.className = 'zoom';
+  layer.setAttribute('role', 'dialog');
+  layer.setAttribute('aria-label', 'Image, tap to close');
+  layer.innerHTML = `<img src="${esc(src)}" alt="" crossorigin="anonymous">`;
+  layer.addEventListener('click', () => layer.remove());
+  document.body.append(layer);
+}
+const closeZoom = () => { const z = document.querySelector('.zoom'); if (z) { z.remove(); return true; } return false; };
+
 // ---------------------------------------------------------------- routing & events
 
-const screens = { home: showHome, test: showTest, results: showResults, stats: showStats, add: showAdd, settings: showSettings };
+const screens = { home: showHome, more: showMore, test: showTest, results: showResults, stats: showStats, add: showAdd, settings: showSettings };
 const rerender = () => (screens[screen] || showHome)();
 
 app.addEventListener('click', async (e) => {
@@ -479,7 +565,8 @@ app.addEventListener('click', async (e) => {
   if (el.tagName === 'A') e.preventDefault();
   switch (a) {
     case 'go': return (screens[el.dataset.to] || showHome)();
-    case 'start': return startTest();
+    case 'start': return startTest(el.dataset.collection);
+    case 'zoom': return zoomImage(el.querySelector('img')?.src);
     case 'continue': return showTest();
     case 'abandon':
       if (confirm('Discard the test in progress? Nothing from it will be counted.')) { remove(KEYS.currentTest); showHome(); }
@@ -524,6 +611,7 @@ app.addEventListener('submit', (e) => {
 });
 
 document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && closeZoom()) return;
   if (screen === 'add' && e.key === 'Enter' && (e.metaKey || e.ctrlKey)) return submitAdd();
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   const tag = document.activeElement?.tagName;

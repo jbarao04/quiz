@@ -205,3 +205,20 @@ test('buildTest: every deck appears even when one deck has 30 due questions', ()
   const tf = ids.filter((id) => deckOf[id] === 'transformers');
   assert.ok(tf.every((id) => progress[id]?.box === 1), 'transformers slots should go to failed questions');
 });
+
+test('buildTest: at most one question per group when the pool allows it', () => {
+  // 40 groups of 3 questions each (e.g. three questions about one painting).
+  const pool = Array.from({ length: 120 }, (_, i) => ({ id: 'q' + String(i + 1).padStart(4, '0'), deck: 'd' + (i % 5), group: 'g' + Math.floor(i / 3) }));
+  for (let s = 1; s <= 5; s++) {
+    const ids = buildTest({ questions: pool, today: T, rng: seeded(s), config: { ...CONFIG, newPerTest: 30 } });
+    assert.equal(ids.length, CONFIG.testSize);
+    const groups = ids.map((id) => pool.find((q) => q.id === id).group);
+    assert.equal(new Set(groups).size, groups.length);
+  }
+});
+
+test('buildTest: group rule gives way when the pool is too small', () => {
+  const pool = Array.from({ length: 12 }, (_, i) => ({ id: 'q' + String(i + 1).padStart(4, '0'), deck: 'd', group: 'g' + (i % 2) }));
+  const ids = buildTest({ questions: pool, today: T, rng: seeded() });
+  assert.equal(ids.length, 12);
+});

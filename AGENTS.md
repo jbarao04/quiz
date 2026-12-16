@@ -33,6 +33,14 @@ When the owner says **"process the question inbox"**, do exactly this:
      `**bold**`, `*italic*` and `` `code` `` also work.
    - `deck` comes from the note's `Deck:` line; if it says `(none)`, pick a short
      lowercase tag that fits (`ml`, `math`, `facts`, `work`, …).
+   - **Collections.** `questions.json` has a `collections` list; the first (`main`) is
+     the work deck on the home screen, the others are under "More decks". A question
+     without `collection` is in `main`. If a note is about paintings or art (or its
+     deck is an art movement), add `"collection": "paintings"` and use the movement
+     slug as `deck` (`impressionism`, `baroque`, …).
+   - Optional `image`: an https URL shown above the question (use a Wikimedia
+     thumbnail, `.../960px-...`). Optional `group`: questions with the same group
+     (e.g. several about one painting, `art:<key>`) never appear in the same test.
    - `created` is today's date, `YYYY-MM-DD`.
    - **If a note is ambiguous or too thin** to write a good question, don't guess.
      Comment on the issue asking the owner, and leave it open:
@@ -93,7 +101,7 @@ gh label create remove-question --color c93a3a --description "Delete this questi
 | `render.js` | Safe HTML from text with `$math$` and light Markdown |
 | `config.js` | Test size, new-question cap, box intervals, pass threshold, repo |
 | `sw.js` | Service worker: precache shell, stale-while-revalidate; `questions.json` network-first |
-| `questions.json` | All questions |
+| `questions.json` | All questions, plus the `collections` list |
 | `scripts/validate.mjs` | Schema check for `questions.json` |
 | `scripts/make-icons.mjs` | Regenerates `icons/*.png` |
 | `tests/` | `node --test` unit tests |

@@ -21,7 +21,19 @@ if (!Array.isArray(data.questions)) {
   data.questions = [];
 }
 
-const ALLOWED = new Set(['id', 'deck', 'question', 'options', 'answer', 'explanation', 'created']);
+// Optional "collections": [{ id, title }]. The first is the main one; questions
+// without a "collection" field belong to it.
+const collections = data.collections ?? [{ id: 'main', title: 'Main' }];
+const collectionIds = new Set();
+if (!Array.isArray(collections) || !collections.length) err('root', '"collections" must be a non-empty array');
+else collections.forEach((c, i) => {
+  if (!c || typeof c.id !== 'string' || !/^[a-z0-9-]+$/.test(c.id)) err('root', `collections[${i}].id must be a lowercase slug`);
+  else if (collectionIds.has(c.id)) err('root', `duplicate collection ${c.id}`);
+  else collectionIds.add(c.id);
+  if (!c || typeof c.title !== 'string' || !c.title.trim()) err('root', `collections[${i}].title must be a non-empty string`);
+});
+
+const ALLOWED = new Set(['id', 'deck', 'collection', 'group', 'question', 'image', 'options', 'answer', 'explanation', 'created']);
 const seen = new Set();
 const nonEmpty = (v) => typeof v === 'string' && v.trim().length > 0;
 
@@ -37,6 +49,9 @@ data.questions.forEach((q, i) => {
 
   if (!nonEmpty(q.deck)) err(where, '"deck" must be a non-empty string');
   if (!nonEmpty(q.question)) err(where, '"question" must be a non-empty string');
+  if (q.collection !== undefined && !collectionIds.has(q.collection)) err(where, `"collection" must be one of: ${[...collectionIds].join(', ')}`);
+  if (q.group !== undefined && !nonEmpty(q.group)) err(where, '"group" must be a non-empty string');
+  if (q.image !== undefined && !(typeof q.image === 'string' && /^https:\/\/\S+$/.test(q.image))) err(where, '"image" must be an https URL');
   if (!nonEmpty(q.explanation)) err(where, '"explanation" must be a non-empty string');
   if (q.created !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(q.created)) err(where, '"created" must be YYYY-MM-DD');
 
