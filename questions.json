@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastId": "q0667",
+  "lastId": "q0900",
   "collections": [
     {
       "id": "main",
@@ -9,6 +9,10 @@
     {
       "id": "paintings",
       "title": "Paintings"
+    },
+    {
+      "id": "quotes",
+      "title": "Quotes"
     }
   ],
   "questions": [
@@ -10302,6 +10306,3734 @@
       ],
       "answer": 2,
       "explanation": "Unusually, the husband sits and the wife stands, reversing tradition. The painting nods to van Eyck's *Arnolfini Portrait*. (*Mr and Mrs Clark and Percy*, David Hockney, 1970–1971.)",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0668",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:socrates-unexamined",
+      "question": "Who said it?\n\n“The unexamined life is not worth living.”",
+      "options": [
+        "Socrates",
+        "Plato",
+        "Aristotle",
+        "Diogenes"
+      ],
+      "answer": 0,
+      "explanation": "**Socrates**, at his trial, in Plato’s *Apology* (399 BC). Socrates says it at his trial (Plato, *Apology* 38a), explaining why he would rather die than stop questioning people. Socrates wrote nothing; we have it through Plato.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0669",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:socrates-unexamined",
+      "question": "**Socrates**, at his trial, in Plato’s *Apology* (399 BC). Which wording is right?",
+      "options": [
+        "The unexamined life is not worth examining.",
+        "The unlived life is not worth examining.",
+        "The unexamined life is not worth living.",
+        "The unexamined mind is not worth having."
+      ],
+      "answer": 2,
+      "explanation": "Socrates says it at his trial (Plato, *Apology* 38a), explaining why he would rather die than stop questioning people. Socrates wrote nothing; we have it through Plato.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0670",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:heraclitus-river",
+      "question": "Who said it?\n\n“You cannot step into the same river twice.”",
+      "options": [
+        "Parmenides",
+        "Heraclitus",
+        "Thales",
+        "Zeno of Elea"
+      ],
+      "answer": 1,
+      "explanation": "**Heraclitus**, a fragment (c. 500 BC), reported by Plato. Heraclitus’ doctrine of flux (*panta rhei*, “everything flows”), known through Plato’s *Cratylus*. Parmenides held the opposite: change is an illusion.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0671",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:heraclitus-river",
+      "question": "**Heraclitus**, a fragment (c. 500 BC), reported by Plato. Which wording is right?",
+      "options": [
+        "You cannot step into the same river once.",
+        "You cannot cross the same river twice.",
+        "Everything flows, but the river stays the same.",
+        "You cannot step into the same river twice."
+      ],
+      "answer": 3,
+      "explanation": "Heraclitus’ doctrine of flux (*panta rhei*, “everything flows”), known through Plato’s *Cratylus*. Parmenides held the opposite: change is an illusion. “Not even once” was the more extreme version of his follower Cratylus.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0672",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:aristotle-political-animal",
+      "question": "Who said it?\n\n“Man is by nature a political animal.”",
+      "options": [
+        "Plato",
+        "Thomas Hobbes",
+        "Aristotle",
+        "Cicero"
+      ],
+      "answer": 2,
+      "explanation": "**Aristotle**, *Politics*, Book I (c. 350 BC). For Aristotle, humans fulfil their nature only inside a *polis*, a city-state. Hobbes later argued the reverse: society is an artificial contract against our nature.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0673",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:aristotle-political-animal",
+      "question": "**Aristotle**, *Politics*, Book I (c. 350 BC). Which wording is right?",
+      "options": [
+        "Man is by nature a political animal.",
+        "Man is by nature a rational animal.",
+        "Man is by nature a selfish animal.",
+        "Man is by habit a political animal."
+      ],
+      "answer": 0,
+      "explanation": "For Aristotle, humans fulfil their nature only inside a *polis*, a city-state. Hobbes later argued the reverse: society is an artificial contract against our nature.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0674",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:durant-excellence",
+      "question": "Who said it?\n\n“We are what we repeatedly do. Excellence, then, is not an act, but a habit.”",
+      "options": [
+        "Aristotle",
+        "Marcus Aurelius",
+        "Confucius",
+        "Will Durant"
+      ],
+      "answer": 3,
+      "explanation": "**Will Durant**, *The Story of Philosophy* (1926), summarizing Aristotle. Endlessly credited to Aristotle, but it is the American historian Will Durant paraphrasing Aristotle’s *Nicomachean Ethics* (virtue comes from habit). Knowing this is peak pretension.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0675",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:durant-excellence",
+      "question": "**Will Durant**, *The Story of Philosophy* (1926), summarizing Aristotle. Which wording is right?",
+      "options": [
+        "We are what we repeatedly think. Excellence, then, is not a gift, but a habit.",
+        "We are what we repeatedly do. Excellence, then, is not an act, but a habit.",
+        "We become what we repeatedly do. Virtue, then, is not a habit, but an act.",
+        "We are what we repeatedly do. Excellence, then, is not a habit, but a choice."
+      ],
+      "answer": 1,
+      "explanation": "Endlessly credited to Aristotle, but it is the American historian Will Durant paraphrasing Aristotle’s *Nicomachean Ethics* (virtue comes from habit). Knowing this is peak pretension.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0676",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:protagoras-measure",
+      "question": "Who said it?\n\n“Man is the measure of all things.”",
+      "options": [
+        "Protagoras",
+        "Socrates",
+        "Gorgias",
+        "Pythagoras"
+      ],
+      "answer": 0,
+      "explanation": "**Protagoras**, a fragment (5th century BC), reported by Plato’s *Theaetetus*. The founding slogan of relativism: things are as they appear to each person. Protagoras was the most famous of the Sophists, the paid teachers Socrates argued against.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0677",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:protagoras-measure",
+      "question": "**Protagoras**, a fragment (5th century BC), reported by Plato’s *Theaetetus*. Which wording is right?",
+      "options": [
+        "Man is the master of all things.",
+        "Reason is the measure of all things.",
+        "Man is the measure of all things.",
+        "Man is the measure of all men."
+      ],
+      "answer": 2,
+      "explanation": "The founding slogan of relativism: things are as they appear to each person. Protagoras was the most famous of the Sophists, the paid teachers Socrates argued against.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0678",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:epicurus-death",
+      "question": "Who said it?\n\n“Death is nothing to us: when we are, death is not; when death is, we are not.”",
+      "options": [
+        "Epictetus",
+        "Epicurus",
+        "Seneca",
+        "Lucretius"
+      ],
+      "answer": 1,
+      "explanation": "**Epicurus**, *Letter to Menoeceus* (c. 300 BC). Epicurus’ argument that fearing death is irrational: we never experience being dead. Lucretius, a Roman Epicurean, repeated it in verse, which makes him the tempting wrong answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0679",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:epicurus-death",
+      "question": "**Epicurus**, *Letter to Menoeceus* (c. 300 BC). Which wording is right?",
+      "options": [
+        "Death is everything to us: when we are, death waits; when death is, we wait.",
+        "Death is nothing to us: when we live, we fear; when we die, we do not.",
+        "Life is nothing to us: when we are, death is near; when death is, life is not.",
+        "Death is nothing to us: when we are, death is not; when death is, we are not."
+      ],
+      "answer": 3,
+      "explanation": "Epicurus’ argument that fearing death is irrational: we never experience being dead. Lucretius, a Roman Epicurean, repeated it in verse, which makes him the tempting wrong answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0680",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:marcus-obstacle",
+      "question": "Who said it?\n\n“The impediment to action advances action. What stands in the way becomes the way.”",
+      "options": [
+        "Seneca",
+        "Epictetus",
+        "Marcus Aurelius",
+        "Cicero"
+      ],
+      "answer": 2,
+      "explanation": "**Marcus Aurelius**, *Meditations* 5.20 (c. 170 AD). A Stoic idea from the emperor’s private notebook: obstacles are material to work with. Ryan Holiday’s *The Obstacle Is the Way* is named after it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0681",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:marcus-obstacle",
+      "question": "**Marcus Aurelius**, *Meditations* 5.20 (c. 170 AD). Which wording is right?",
+      "options": [
+        "The impediment to action advances action. What stands in the way becomes the way.",
+        "The impediment to action ends action. What stands in the way must be removed.",
+        "The impediment to action advances action. What stands in the way shows the way.",
+        "Action removes the impediment. What stands in the way becomes the enemy."
+      ],
+      "answer": 0,
+      "explanation": "A Stoic idea from the emperor’s private notebook: obstacles are material to work with. Ryan Holiday’s *The Obstacle Is the Way* is named after it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0682",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:seneca-imagination",
+      "question": "Who said it?\n\n“We suffer more often in imagination than in reality.”",
+      "options": [
+        "Marcus Aurelius",
+        "Epictetus",
+        "Michel de Montaigne",
+        "Seneca"
+      ],
+      "answer": 3,
+      "explanation": "**Seneca**, *Letters to Lucilius*, Letter 13 (c. 65 AD). Seneca, Nero’s tutor and adviser, on Stoic calm: most of what we dread never happens. His letters to Lucilius are the most readable Stoic text.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0683",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:seneca-imagination",
+      "question": "**Seneca**, *Letters to Lucilius*, Letter 13 (c. 65 AD). Which wording is right?",
+      "options": [
+        "We suffer more often in reality than in imagination.",
+        "We suffer more often in imagination than in reality.",
+        "We suffer less in imagination than in memory.",
+        "We are wounded more often by fear than by the sword."
+      ],
+      "answer": 1,
+      "explanation": "Seneca, Nero’s tutor and adviser, on Stoic calm: most of what we dread never happens. His letters to Lucilius are the most readable Stoic text.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0684",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:epictetus-opinions",
+      "question": "Who said it?\n\n“Men are disturbed not by things, but by the opinions about things.”",
+      "options": [
+        "Epictetus",
+        "Marcus Aurelius",
+        "Seneca",
+        "Epicurus"
+      ],
+      "answer": 0,
+      "explanation": "**Epictetus**, *Enchiridion* 5 (c. 125 AD). The core of Stoicism, from a former slave turned teacher: we control our judgements, not events. It is also the founding idea of cognitive behavioural therapy.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0685",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:epictetus-opinions",
+      "question": "**Epictetus**, *Enchiridion* 5 (c. 125 AD). Which wording is right?",
+      "options": [
+        "Men are disturbed not by opinions, but by the things themselves.",
+        "Men are disturbed not by things, but by other men.",
+        "Men are disturbed not by things, but by the opinions about things.",
+        "Men are moved not by reasons, but by the opinions of others."
+      ],
+      "answer": 2,
+      "explanation": "The core of Stoicism, from a former slave turned teacher: we control our judgements, not events. It is also the founding idea of cognitive behavioural therapy.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0686",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:confucius-knowledge",
+      "question": "Who said it?\n\n“To know what you know and to know what you do not know, that is true knowledge.”",
+      "options": [
+        "Laozi",
+        "Confucius",
+        "Sun Tzu",
+        "Mencius"
+      ],
+      "answer": 1,
+      "explanation": "**Confucius**, *Analects* 2.17 (c. 5th century BC). Confucius to his disciple Zilu, who tended to overstate what he knew. A cousin of Socrates’ claim to wisdom through knowing his own ignorance.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0687",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:confucius-knowledge",
+      "question": "**Confucius**, *Analects* 2.17 (c. 5th century BC). Which wording is right?",
+      "options": [
+        "To know what others know and to hide what you know, that is true wisdom.",
+        "To know what you know and to do what you know, that is true knowledge.",
+        "To know that you know nothing, and to say nothing, that is true knowledge.",
+        "To know what you know and to know what you do not know, that is true knowledge."
+      ],
+      "answer": 3,
+      "explanation": "Confucius to his disciple Zilu, who tended to overstate what he knew. A cousin of Socrates’ claim to wisdom through knowing his own ignorance.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0688",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:laozi-journey",
+      "question": "Who said it?\n\n“A journey of a thousand miles begins with a single step.”",
+      "options": [
+        "Confucius",
+        "Sun Tzu",
+        "Laozi",
+        "Zhuangzi"
+      ],
+      "answer": 2,
+      "explanation": "**Laozi**, *Tao Te Ching*, chapter 64 (c. 4th century BC). From the founding text of Taoism. The original says more literally that it begins “beneath one’s feet”: great things grow from small, present acts.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0689",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:laozi-journey",
+      "question": "**Laozi**, *Tao Te Ching*, chapter 64 (c. 4th century BC). Which wording is right?",
+      "options": [
+        "A journey of a thousand miles begins with a single step.",
+        "A journey of a thousand miles ends with a single step.",
+        "A journey of a thousand miles begins with a single map.",
+        "A road of a thousand miles is walked one mile at a time."
+      ],
+      "answer": 0,
+      "explanation": "From the founding text of Taoism. The original says more literally that it begins “beneath one’s feet”: great things grow from small, present acts.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0690",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:suntzu-without-fighting",
+      "question": "Who said it?\n\n“The supreme art of war is to subdue the enemy without fighting.”",
+      "options": [
+        "Carl von Clausewitz",
+        "Niccolò Machiavelli",
+        "Laozi",
+        "Sun Tzu"
+      ],
+      "answer": 3,
+      "explanation": "**Sun Tzu**, *The Art of War* (c. 5th century BC). Sun Tzu prizes deception, strategy and diplomacy over battle. It is the opposite emphasis from Clausewitz, for whom war is ultimately decided by fighting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0691",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:suntzu-without-fighting",
+      "question": "**Sun Tzu**, *The Art of War* (c. 5th century BC). Which wording is right?",
+      "options": [
+        "The supreme art of war is to destroy the enemy before he can fight.",
+        "The supreme art of war is to subdue the enemy without fighting.",
+        "The supreme art of war is to fight only when the enemy is subdued.",
+        "The supreme art of peace is to defeat the enemy without his knowing."
+      ],
+      "answer": 1,
+      "explanation": "Sun Tzu prizes deception, strategy and diplomacy over battle. It is the opposite emphasis from Clausewitz, for whom war is ultimately decided by fighting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0692",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:archimedes-lever",
+      "question": "Who said it?\n\n“Give me a place to stand, and I shall move the earth.”",
+      "options": [
+        "Archimedes",
+        "Euclid",
+        "Pythagoras",
+        "Galileo Galilei"
+      ],
+      "answer": 0,
+      "explanation": "**Archimedes**, 3rd century BC, as reported by Pappus of Alexandria. Archimedes on the law of the lever: with a long enough lever and a fulcrum, any weight can be lifted. Today it is used for any small force with enormous leverage.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0693",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:archimedes-lever",
+      "question": "**Archimedes**, 3rd century BC, as reported by Pappus of Alexandria. Which wording is right?",
+      "options": [
+        "Give me a lever long enough, and I shall stop the earth.",
+        "Give me a place to stand, and I shall measure the earth.",
+        "Give me a place to stand, and I shall move the earth.",
+        "Give me a fixed point, and I shall move the heavens."
+      ],
+      "answer": 2,
+      "explanation": "Archimedes on the law of the lever: with a long enough lever and a fulcrum, any weight can be lifted. Today it is used for any small force with enormous leverage.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0694",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:diogenes-cosmopolitan",
+      "question": "Who said it?\n\n“I am a citizen of the world.”",
+      "options": [
+        "Socrates",
+        "Diogenes the Cynic",
+        "Zeno of Citium",
+        "Epicurus"
+      ],
+      "answer": 1,
+      "explanation": "**Diogenes the Cynic**, reported by Diogenes Laërtius (4th century BC). Asked where he came from, Diogenes answered *kosmopolitēs*, the origin of “cosmopolitan”. He lived in a jar in Athens and told Alexander the Great to stand out of his sunlight.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0695",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:diogenes-cosmopolitan",
+      "question": "**Diogenes the Cynic**, reported by Diogenes Laërtius (4th century BC). Which wording is right?",
+      "options": [
+        "I am a citizen of no city.",
+        "I am a stranger in every city.",
+        "The world is my only city.",
+        "I am a citizen of the world."
+      ],
+      "answer": 3,
+      "explanation": "Asked where he came from, Diogenes answered *kosmopolitēs*, the origin of “cosmopolitan”. He lived in a jar in Athens and told Alexander the Great to stand out of his sunlight.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0696",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:cicero-history",
+      "question": "Who said it?\n\n“To be ignorant of what occurred before you were born is to remain always a child.”",
+      "options": [
+        "Seneca",
+        "Tacitus",
+        "Cicero",
+        "Livy"
+      ],
+      "answer": 2,
+      "explanation": "**Cicero**, *Orator* 120 (46 BC). Cicero, Rome’s great orator, arguing that an educated speaker must know history. A perfect line for defending the humanities.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0697",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:cicero-history",
+      "question": "**Cicero**, *Orator* 120 (46 BC). Which wording is right?",
+      "options": [
+        "To be ignorant of what occurred before you were born is to remain always a child.",
+        "To be ignorant of what will occur after you die is to remain always a child.",
+        "To be ignorant of what occurred before you were born is to be born again each day.",
+        "To know only what occurred after you were born is to remain always a stranger."
+      ],
+      "answer": 0,
+      "explanation": "Cicero, Rome’s great orator, arguing that an educated speaker must know history. A perfect line for defending the humanities.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0698",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:tacitus-desert",
+      "question": "Who said it?\n\n“They make a desert and call it peace.”",
+      "options": [
+        "Cicero",
+        "Livy",
+        "Julius Caesar",
+        "Tacitus"
+      ],
+      "answer": 3,
+      "explanation": "**Tacitus**, *Agricola* 30 (98 AD), in the speech of a British chieftain. *Ubi solitudinem faciunt, pacem appellant.* Tacitus puts it in the mouth of Calgacus, a Caledonian chief, before battle against Rome: a Roman historian’s sharpest line against Roman imperialism.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0699",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:tacitus-desert",
+      "question": "**Tacitus**, *Agricola* 30 (98 AD), in the speech of a British chieftain. Which wording is right?",
+      "options": [
+        "They make a peace and call it a desert.",
+        "They make a desert and call it peace.",
+        "They make a war and call it peace.",
+        "They make a ruin and call it an empire."
+      ],
+      "answer": 1,
+      "explanation": "*Ubi solitudinem faciunt, pacem appellant.* Tacitus puts it in the mouth of Calgacus, a Caledonian chief, before battle against Rome: a Roman historian’s sharpest line against Roman imperialism.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0700",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:juvenal-guards",
+      "question": "Who said it?\n\n“Who will guard the guards themselves?”",
+      "options": [
+        "Juvenal",
+        "Plato",
+        "Cicero",
+        "Tacitus"
+      ],
+      "answer": 0,
+      "explanation": "**Juvenal**, *Satires* VI (early 2nd century AD). *Quis custodiet ipsos custodes?* Now quoted about oversight of power, but Juvenal meant it about locking up a wife: the guards you hire can be seduced too. Plato’s *Republic* discusses the same problem, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0701",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:juvenal-guards",
+      "question": "**Juvenal**, *Satires* VI (early 2nd century AD). Which wording is right?",
+      "options": [
+        "Who will judge the judges themselves?",
+        "Who will guard the guards’ families?",
+        "Who will guard the guards themselves?",
+        "Who will rule the rulers themselves?"
+      ],
+      "answer": 2,
+      "explanation": "*Quis custodiet ipsos custodes?* Now quoted about oversight of power, but Juvenal meant it about locking up a wife: the guards you hire can be seduced too. Plato’s *Republic* discusses the same problem, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0702",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:augustine-not-yet",
+      "question": "Who said it?\n\n“Grant me chastity and continence, but not yet.”",
+      "options": [
+        "Thomas Aquinas",
+        "Saint Augustine",
+        "Boethius",
+        "Francis of Assisi"
+      ],
+      "answer": 1,
+      "explanation": "**Saint Augustine**, *Confessions*, Book VIII (c. 400 AD). Augustine recalling his young self’s prayer, afraid God would answer too quickly. The classic line on procrastinating virtue.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0703",
+      "deck": "ancient",
+      "collection": "quotes",
+      "group": "quote:augustine-not-yet",
+      "question": "**Saint Augustine**, *Confessions*, Book VIII (c. 400 AD). Which wording is right?",
+      "options": [
+        "Grant me chastity and patience, but not today.",
+        "Grant me wisdom and continence, but not yet.",
+        "Grant me chastity and continence, and grant it now.",
+        "Grant me chastity and continence, but not yet."
+      ],
+      "answer": 3,
+      "explanation": "Augustine recalling his young self’s prayer, afraid God would answer too quickly. The classic line on procrastinating virtue.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0704",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:descartes-cogito",
+      "question": "Who said it?\n\n“I think, therefore I am.”",
+      "options": [
+        "Blaise Pascal",
+        "Baruch Spinoza",
+        "René Descartes",
+        "Gottfried Wilhelm Leibniz"
+      ],
+      "answer": 2,
+      "explanation": "**René Descartes**, *Discourse on the Method* (1637). *Je pense, donc je suis* in French (1637); the Latin *cogito, ergo sum* came in the *Principles of Philosophy* (1644). After doubting everything, the one thing Descartes could not doubt was that he was doubting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0705",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:descartes-cogito",
+      "question": "**René Descartes**, *Discourse on the Method* (1637). Which wording is right?",
+      "options": [
+        "I think, therefore I am.",
+        "I am, therefore I think.",
+        "I doubt, therefore God is.",
+        "I feel, therefore I am."
+      ],
+      "answer": 0,
+      "explanation": "*Je pense, donc je suis* in French (1637); the Latin *cogito, ergo sum* came in the *Principles of Philosophy* (1644). After doubting everything, the one thing Descartes could not doubt was that he was doubting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0706",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:pascal-heart",
+      "question": "Who said it?\n\n“The heart has its reasons, which reason does not know.”",
+      "options": [
+        "René Descartes",
+        "Jean-Jacques Rousseau",
+        "Michel de Montaigne",
+        "Blaise Pascal"
+      ],
+      "answer": 3,
+      "explanation": "**Blaise Pascal**, *Pensées* (published 1670). *Le cœur a ses raisons que la raison ne connaît point.* Pascal, mathematician and Catholic thinker, on faith: we know God by the heart, not by proof. Now used for any love that makes no sense.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0707",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:pascal-heart",
+      "question": "**Blaise Pascal**, *Pensées* (published 1670). Which wording is right?",
+      "options": [
+        "Reason has its reasons, which the heart does not know.",
+        "The heart has its reasons, which reason does not know.",
+        "The heart has its reasons, which reason must obey.",
+        "The heart has no reasons, which is why reason exists."
+      ],
+      "answer": 1,
+      "explanation": "*Le cœur a ses raisons que la raison ne connaît point.* Pascal, mathematician and Catholic thinker, on faith: we know God by the heart, not by proof. Now used for any love that makes no sense.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0708",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:pascal-room",
+      "question": "Who said it?\n\n“All of humanity’s problems stem from man’s inability to sit quietly in a room alone.”",
+      "options": [
+        "Blaise Pascal",
+        "Søren Kierkegaard",
+        "Arthur Schopenhauer",
+        "Michel de Montaigne"
+      ],
+      "answer": 0,
+      "explanation": "**Blaise Pascal**, *Pensées* (published 1670). Pascal on “diversion”: we chase hunting, war and gambling to avoid facing ourselves. It is quoted endlessly now about phones.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0709",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:pascal-room",
+      "question": "**Blaise Pascal**, *Pensées* (published 1670). Which wording is right?",
+      "options": [
+        "All of humanity’s problems stem from man’s inability to live quietly with his neighbours.",
+        "All of humanity’s problems stem from man’s inability to leave a quiet room.",
+        "All of humanity’s problems stem from man’s inability to sit quietly in a room alone.",
+        "All of humanity’s joys stem from man’s ability to sit quietly in a room alone."
+      ],
+      "answer": 2,
+      "explanation": "Pascal on “diversion”: we chase hunting, war and gambling to avoid facing ourselves. It is quoted endlessly now about phones.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0710",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:hobbes-nasty-brutish",
+      "question": "Who said it?\n\n“The life of man, solitary, poor, nasty, brutish, and short.”",
+      "options": [
+        "John Locke",
+        "Thomas Hobbes",
+        "Jean-Jacques Rousseau",
+        "Niccolò Machiavelli"
+      ],
+      "answer": 1,
+      "explanation": "**Thomas Hobbes**, *Leviathan* (1651), on life without a state. Hobbes’ picture of the “state of nature”, a war of all against all, which justifies an absolute sovereign. Locke and Rousseau imagined the state of nature far more kindly.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0711",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:hobbes-nasty-brutish",
+      "question": "**Thomas Hobbes**, *Leviathan* (1651), on life without a state. Which wording is right?",
+      "options": [
+        "The life of man, solitary, poor, cruel, brutish, and short.",
+        "The life of man, lonely, poor, nasty, brutish, and long.",
+        "The life of man, solitary, nasty, poor, brutal, and short.",
+        "The life of man, solitary, poor, nasty, brutish, and short."
+      ],
+      "answer": 3,
+      "explanation": "Hobbes’ picture of the “state of nature”, a war of all against all, which justifies an absolute sovereign. Locke and Rousseau imagined the state of nature far more kindly.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0712",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:spinoza-understand",
+      "question": "Who said it?\n\n“Not to laugh, not to lament, not to detest, but to understand.”",
+      "options": [
+        "Michel de Montaigne",
+        "David Hume",
+        "Baruch Spinoza",
+        "Gottfried Wilhelm Leibniz"
+      ],
+      "answer": 2,
+      "explanation": "**Baruch Spinoza**, *Political Treatise* (1677). *Non ridere, non lugere, neque detestari, sed intelligere.* Spinoza on studying human actions as calmly as geometry. Excommunicated from Amsterdam’s Jewish community, he ground lenses for a living.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0713",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:spinoza-understand",
+      "question": "**Baruch Spinoza**, *Political Treatise* (1677). Which wording is right?",
+      "options": [
+        "Not to laugh, not to lament, not to detest, but to understand.",
+        "Not to judge, not to forgive, not to forget, but to understand.",
+        "Not to laugh, not to lament, but to detest and to understand.",
+        "Not to understand, but to laugh, to lament, and to detest."
+      ],
+      "answer": 0,
+      "explanation": "*Non ridere, non lugere, neque detestari, sed intelligere.* Spinoza on studying human actions as calmly as geometry. Excommunicated from Amsterdam’s Jewish community, he ground lenses for a living.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0714",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:leibniz-best-world",
+      "question": "Who said it?\n\n“We live in the best of all possible worlds.”",
+      "options": [
+        "Voltaire",
+        "Baruch Spinoza",
+        "René Descartes",
+        "Gottfried Wilhelm Leibniz"
+      ],
+      "answer": 3,
+      "explanation": "**Gottfried Wilhelm Leibniz**, *Theodicy* (1710). Leibniz’s answer to why God allows evil: a perfect God chose the best world possible. Voltaire mocked it in *Candide* (1759) through Dr Pangloss, so Voltaire is the tempting answer. Schopenhauer replied that this is the *worst* of all possible worlds.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0715",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:leibniz-best-world",
+      "question": "**Gottfried Wilhelm Leibniz**, *Theodicy* (1710). Which wording is right?",
+      "options": [
+        "We live in the worst of all possible worlds.",
+        "We live in the best of all possible worlds.",
+        "We live in the best of all imaginable worlds.",
+        "We live in one of many possible worlds."
+      ],
+      "answer": 1,
+      "explanation": "Leibniz’s answer to why God allows evil: a perfect God chose the best world possible. Voltaire mocked it in *Candide* (1759) through Dr Pangloss, so Voltaire is the tempting answer. Schopenhauer replied that this is the *worst* of all possible worlds.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0716",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:voltaire-garden",
+      "question": "Who said it?\n\n“We must cultivate our garden.”",
+      "options": [
+        "Voltaire",
+        "Jean-Jacques Rousseau",
+        "Denis Diderot",
+        "Montesquieu"
+      ],
+      "answer": 0,
+      "explanation": "**Voltaire**, the last line of *Candide* (1759). *Il faut cultiver notre jardin.* After a novel of disasters mocking Leibnizian optimism, Candide concludes: stop philosophizing about the world and do useful work close to home.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0717",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:voltaire-garden",
+      "question": "**Voltaire**, the last line of *Candide* (1759). Which wording is right?",
+      "options": [
+        "We must cultivate our minds.",
+        "We must cultivate our neighbour’s garden.",
+        "We must cultivate our garden.",
+        "We must abandon our garden."
+      ],
+      "answer": 2,
+      "explanation": "*Il faut cultiver notre jardin.* After a novel of disasters mocking Leibnizian optimism, Candide concludes: stop philosophizing about the world and do useful work close to home.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0718",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:voltaire-invent-god",
+      "question": "Who said it?\n\n“If God did not exist, it would be necessary to invent him.”",
+      "options": [
+        "Friedrich Nietzsche",
+        "Voltaire",
+        "Denis Diderot",
+        "Fyodor Dostoevsky"
+      ],
+      "answer": 1,
+      "explanation": "**Voltaire**, a verse letter, *Épître à l’auteur du livre des Trois imposteurs* (c. 1770). *Si Dieu n’existait pas, il faudrait l’inventer.* Voltaire, a deist, argued belief in God keeps society moral. “Everything is permitted” is the (paraphrased) Dostoevsky line, not this one.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0719",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:voltaire-invent-god",
+      "question": "**Voltaire**, a verse letter, *Épître à l’auteur du livre des Trois imposteurs* (c. 1770). Which wording is right?",
+      "options": [
+        "If God did exist, it would be necessary to abolish him.",
+        "If God did not exist, everything would be permitted.",
+        "If God did not exist, man would have to become him.",
+        "If God did not exist, it would be necessary to invent him."
+      ],
+      "answer": 3,
+      "explanation": "*Si Dieu n’existait pas, il faudrait l’inventer.* Voltaire, a deist, argued belief in God keeps society moral. “Everything is permitted” is the (paraphrased) Dostoevsky line, not this one.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0720",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:hall-defend-to-death",
+      "question": "Who said it?\n\n“I disapprove of what you say, but I will defend to the death your right to say it.”",
+      "options": [
+        "Voltaire",
+        "John Stuart Mill",
+        "Evelyn Beatrice Hall",
+        "Jean-Jacques Rousseau"
+      ],
+      "answer": 2,
+      "explanation": "**Evelyn Beatrice Hall**, *The Friends of Voltaire* (1906), summing up Voltaire’s attitude. Almost always credited to Voltaire, but it was written in 1906 by his English biographer Evelyn Beatrice Hall, as a summary of his attitude. Correcting this at dinner is the whole point of this deck.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0721",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:hall-defend-to-death",
+      "question": "**Evelyn Beatrice Hall**, *The Friends of Voltaire* (1906), summing up Voltaire’s attitude. Which wording is right?",
+      "options": [
+        "I disapprove of what you say, but I will defend to the death your right to say it.",
+        "I agree with what you say, but I will fight to the death your right to say it.",
+        "I disapprove of what you say, and I will fight to the death to stop you saying it.",
+        "I disapprove of what you do, but I will defend to the death your right to do it."
+      ],
+      "answer": 0,
+      "explanation": "Almost always credited to Voltaire, but it was written in 1906 by his English biographer Evelyn Beatrice Hall, as a summary of his attitude. Correcting this at dinner is the whole point of this deck.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0722",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:rousseau-chains",
+      "question": "Who said it?\n\n“Man is born free, and everywhere he is in chains.”",
+      "options": [
+        "Voltaire",
+        "John Locke",
+        "Karl Marx",
+        "Jean-Jacques Rousseau"
+      ],
+      "answer": 3,
+      "explanation": "**Jean-Jacques Rousseau**, opening of *The Social Contract* (1762). *L’homme est né libre, et partout il est dans les fers.* Rousseau asks how political authority can be legitimate; his answer, the general will, inspired the French Revolution.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0723",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:rousseau-chains",
+      "question": "**Jean-Jacques Rousseau**, opening of *The Social Contract* (1762). Which wording is right?",
+      "options": [
+        "Man is born in chains, and everywhere he seeks freedom.",
+        "Man is born free, and everywhere he is in chains.",
+        "Man is born free, but everywhere he forges chains.",
+        "All men are born free, yet most die in chains."
+      ],
+      "answer": 1,
+      "explanation": "*L’homme est né libre, et partout il est dans les fers.* Rousseau asks how political authority can be legitimate; his answer, the general will, inspired the French Revolution.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0724",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:rousseau-brioche",
+      "question": "Who said it?\n\n“Let them eat brioche.”",
+      "options": [
+        "Jean-Jacques Rousseau",
+        "Marie Antoinette",
+        "Voltaire",
+        "Louis XVI"
+      ],
+      "answer": 0,
+      "explanation": "**Jean-Jacques Rousseau**, *Confessions*, Book VI (written c. 1765), quoting “a great princess”. The line pinned on Marie Antoinette (“let them eat cake”) first appears in Rousseau’s *Confessions*, about an unnamed “great princess”, written when Marie Antoinette was a child in Austria. No evidence she ever said it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0725",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:rousseau-brioche",
+      "question": "**Jean-Jacques Rousseau**, *Confessions*, Book VI (written c. 1765), quoting “a great princess”. Which wording is right?",
+      "options": [
+        "Let them eat bread.",
+        "Let them eat cake and be merry.",
+        "Let them eat brioche.",
+        "Let them eat what they sow."
+      ],
+      "answer": 2,
+      "explanation": "The line pinned on Marie Antoinette (“let them eat cake”) first appears in Rousseau’s *Confessions*, about an unnamed “great princess”, written when Marie Antoinette was a child in Austria. No evidence she ever said it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0726",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:hume-slave-passions",
+      "question": "Who said it?\n\n“Reason is, and ought only to be the slave of the passions.”",
+      "options": [
+        "Immanuel Kant",
+        "David Hume",
+        "Baruch Spinoza",
+        "Blaise Pascal"
+      ],
+      "answer": 1,
+      "explanation": "**David Hume**, *A Treatise of Human Nature* (1739). Hume’s provocation: reason alone never motivates; it only tells us how to get what we already desire. Kant built his ethics on the opposite view, which makes him the tempting answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0727",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:hume-slave-passions",
+      "question": "**David Hume**, *A Treatise of Human Nature* (1739). Which wording is right?",
+      "options": [
+        "The passions are, and ought only to be the slaves of reason.",
+        "Reason is, and ought always to be the master of the passions.",
+        "Reason is, and must only be the servant of the senses.",
+        "Reason is, and ought only to be the slave of the passions."
+      ],
+      "answer": 3,
+      "explanation": "Hume’s provocation: reason alone never motivates; it only tells us how to get what we already desire. Kant built his ethics on the opposite view, which makes him the tempting answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0728",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:kant-starry-heavens",
+      "question": "Who said it?\n\n“Two things fill the mind with ever new and increasing admiration and awe: the starry heavens above me and the moral law within me.”",
+      "options": [
+        "Isaac Newton",
+        "Georg Wilhelm Friedrich Hegel",
+        "Immanuel Kant",
+        "Johann Wolfgang von Goethe"
+      ],
+      "answer": 2,
+      "explanation": "**Immanuel Kant**, *Critique of Practical Reason* (1788). The conclusion of Kant’s second Critique, now engraved on a plaque at his grave in Kaliningrad (old Königsberg): the order of nature and the order of morality.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0729",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:kant-starry-heavens",
+      "question": "**Immanuel Kant**, *Critique of Practical Reason* (1788). Which wording is right?",
+      "options": [
+        "Two things fill the mind with ever new and increasing admiration and awe: the starry heavens above me and the moral law within me.",
+        "Two things fill the mind with ever new and increasing admiration and awe: the starry heavens above me and the beating heart within me.",
+        "Two things fill the mind with ever new and increasing doubt and fear: the starry heavens above me and the moral law within me.",
+        "Two things fill the mind with ever new and increasing admiration and awe: the laws of nature around me and the moral law above me."
+      ],
+      "answer": 0,
+      "explanation": "The conclusion of Kant’s second Critique, now engraved on a plaque at his grave in Kaliningrad (old Königsberg): the order of nature and the order of morality.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0730",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:kant-sapere-aude",
+      "question": "Who said it?\n\n“Sapere aude! Have courage to use your own understanding!”",
+      "options": [
+        "Voltaire",
+        "Denis Diderot",
+        "Georg Wilhelm Friedrich Hegel",
+        "Immanuel Kant"
+      ],
+      "answer": 3,
+      "explanation": "**Immanuel Kant**, *What Is Enlightenment?* (1784). Kant defines Enlightenment as leaving our self-imposed immaturity, and takes Horace’s *sapere aude* (“dare to know”) as its motto.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0731",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:kant-sapere-aude",
+      "question": "**Immanuel Kant**, *What Is Enlightenment?* (1784). Which wording is right?",
+      "options": [
+        "Sapere aude! Have courage to doubt your own understanding!",
+        "Sapere aude! Have courage to use your own understanding!",
+        "Sapere aude! Have patience to learn from your teachers!",
+        "Carpe diem! Have courage to use your own understanding!"
+      ],
+      "answer": 1,
+      "explanation": "Kant defines Enlightenment as leaving our self-imposed immaturity, and takes Horace’s *sapere aude* (“dare to know”) as its motto.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0732",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:kant-crooked-timber",
+      "question": "Who said it?\n\n“Out of the crooked timber of humanity, no straight thing was ever made.”",
+      "options": [
+        "Immanuel Kant",
+        "Isaiah Berlin",
+        "Edmund Burke",
+        "Thomas Hobbes"
+      ],
+      "answer": 0,
+      "explanation": "**Immanuel Kant**, *Idea for a Universal History* (1784). Kant on why a perfect society is impossible. Isaiah Berlin took it as the title of his 1990 book against utopian politics, so he is the tempting answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0733",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:kant-crooked-timber",
+      "question": "**Immanuel Kant**, *Idea for a Universal History* (1784). Which wording is right?",
+      "options": [
+        "Out of the straight timber of humanity, no crooked thing was ever made.",
+        "Out of the crooked timber of humanity, every great thing was made.",
+        "Out of the crooked timber of humanity, no straight thing was ever made.",
+        "Out of the crooked timber of history, no straight road was ever built."
+      ],
+      "answer": 2,
+      "explanation": "Kant on why a perfect society is impossible. Isaiah Berlin took it as the title of his 1990 book against utopian politics, so he is the tempting answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0734",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:bacon-knowledge-power",
+      "question": "Who said it?\n\n“Knowledge itself is power.”",
+      "options": [
+        "John Locke",
+        "Francis Bacon",
+        "René Descartes",
+        "Galileo Galilei"
+      ],
+      "answer": 1,
+      "explanation": "**Francis Bacon**, *Meditationes Sacrae* (1597). *Ipsa scientia potestas est.* Bacon, father of the scientific method, meant that understanding nature lets us command it. Foucault later reversed the link into “power/knowledge”.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0735",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:bacon-knowledge-power",
+      "question": "**Francis Bacon**, *Meditationes Sacrae* (1597). Which wording is right?",
+      "options": [
+        "Power itself is knowledge.",
+        "Knowledge itself is virtue.",
+        "Doubt itself is power.",
+        "Knowledge itself is power."
+      ],
+      "answer": 3,
+      "explanation": "*Ipsa scientia potestas est.* Bacon, father of the scientific method, meant that understanding nature lets us command it. Foucault later reversed the link into “power/knowledge”.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0736",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:montaigne-que-sais-je",
+      "question": "Who said it?\n\n“What do I know?”",
+      "options": [
+        "Blaise Pascal",
+        "René Descartes",
+        "Michel de Montaigne",
+        "François Rabelais"
+      ],
+      "answer": 2,
+      "explanation": "**Michel de Montaigne**, his motto, in the *Essays* (1580). *Que sais-je?* Montaigne’s sceptical motto, engraved on a medal with a pair of balanced scales. “What can I know?” is Kant’s first question, a different project.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0737",
+      "deck": "early-modern",
+      "collection": "quotes",
+      "group": "quote:montaigne-que-sais-je",
+      "question": "**Michel de Montaigne**, his motto, in the *Essays* (1580). Which wording is right?",
+      "options": [
+        "What do I know?",
+        "What can I know?",
+        "What do I doubt?",
+        "Who am I?"
+      ],
+      "answer": 0,
+      "explanation": "*Que sais-je?* Montaigne’s sceptical motto, engraved on a medal with a pair of balanced scales. “What can I know?” is Kant’s first question, a different project.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0738",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:machiavelli-feared",
+      "question": "Who said it?\n\n“It is much safer to be feared than loved, if one must choose.”",
+      "options": [
+        "Thomas Hobbes",
+        "Cardinal Richelieu",
+        "Sun Tzu",
+        "Niccolò Machiavelli"
+      ],
+      "answer": 3,
+      "explanation": "**Niccolò Machiavelli**, *The Prince*, chapter 17 (written 1513). Machiavelli’s reasoning: love depends on the subjects, fear on the prince. But he adds that a prince must avoid being *hated*, a nuance most people miss.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0739",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:machiavelli-feared",
+      "question": "**Niccolò Machiavelli**, *The Prince*, chapter 17 (written 1513). Which wording is right?",
+      "options": [
+        "It is much safer to be loved than feared, if one must choose.",
+        "It is much safer to be feared than loved, if one must choose.",
+        "It is much safer to be feared and hated, if one must choose.",
+        "It is much wiser to be respected than feared, if one must choose."
+      ],
+      "answer": 1,
+      "explanation": "Machiavelli’s reasoning: love depends on the subjects, fear on the prince. But he adds that a prince must avoid being *hated*, a nuance most people miss.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0740",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:hegel-owl",
+      "question": "Who said it?\n\n“The owl of Minerva spreads its wings only with the falling of the dusk.”",
+      "options": [
+        "Georg Wilhelm Friedrich Hegel",
+        "Immanuel Kant",
+        "Friedrich Schelling",
+        "Johann Gottlieb Fichte"
+      ],
+      "answer": 0,
+      "explanation": "**Georg Wilhelm Friedrich Hegel**, preface to *Philosophy of Right* (1820). Minerva’s owl is wisdom. Hegel means philosophy understands an era only when it is ending: understanding always comes too late to guide it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0741",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:hegel-owl",
+      "question": "**Georg Wilhelm Friedrich Hegel**, preface to *Philosophy of Right* (1820). Which wording is right?",
+      "options": [
+        "The owl of Minerva spreads its wings only with the coming of the dawn.",
+        "The eagle of Jupiter spreads its wings only with the falling of the dusk.",
+        "The owl of Minerva spreads its wings only with the falling of the dusk.",
+        "The owl of Minerva folds its wings only with the falling of the dusk."
+      ],
+      "answer": 2,
+      "explanation": "Minerva’s owl is wisdom. Hegel means philosophy understands an era only when it is ending: understanding always comes too late to guide it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0742",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:hegel-rational-actual",
+      "question": "Who said it?\n\n“What is rational is actual and what is actual is rational.”",
+      "options": [
+        "Karl Marx",
+        "Georg Wilhelm Friedrich Hegel",
+        "Immanuel Kant",
+        "Gottfried Wilhelm Leibniz"
+      ],
+      "answer": 1,
+      "explanation": "**Georg Wilhelm Friedrich Hegel**, preface to *Philosophy of Right* (1820). Hegel’s most debated line: reason unfolds itself in history and institutions. Conservatives read it as justifying the Prussian state; the young Hegelians, Marx among them, read it as a call to make reality rational.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0743",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:hegel-rational-actual",
+      "question": "**Georg Wilhelm Friedrich Hegel**, preface to *Philosophy of Right* (1820). Which wording is right?",
+      "options": [
+        "What is rational is possible and what is possible is rational.",
+        "What is rational is actual, but what is actual is rarely rational.",
+        "What is real is rational and what is rational is just.",
+        "What is rational is actual and what is actual is rational."
+      ],
+      "answer": 3,
+      "explanation": "Hegel’s most debated line: reason unfolds itself in history and institutions. Conservatives read it as justifying the Prussian state; the young Hegelians, Marx among them, read it as a call to make reality rational.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0744",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:nietzsche-god-dead",
+      "question": "Who said it?\n\n“God is dead. God remains dead. And we have killed him.”",
+      "options": [
+        "Arthur Schopenhauer",
+        "Ludwig Feuerbach",
+        "Friedrich Nietzsche",
+        "Fyodor Dostoevsky"
+      ],
+      "answer": 2,
+      "explanation": "**Friedrich Nietzsche**, *The Gay Science* §125 (1882), the madman’s speech. Not a celebration: the madman says modern people have lost the foundation of their values without noticing. The next question is how to create new ones.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0745",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:nietzsche-god-dead",
+      "question": "**Friedrich Nietzsche**, *The Gay Science* §125 (1882), the madman’s speech. Which wording is right?",
+      "options": [
+        "God is dead. God remains dead. And we have killed him.",
+        "God is dead. God remains dead. And he has killed himself.",
+        "God is dead. God remains dead. And no one has noticed.",
+        "God is dead. God will rise again. And we will kill him."
+      ],
+      "answer": 0,
+      "explanation": "Not a celebration: the madman says modern people have lost the foundation of their values without noticing. The next question is how to create new ones.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0746",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:nietzsche-why-how",
+      "question": "Who said it?\n\n“He who has a why to live can bear almost any how.”",
+      "options": [
+        "Viktor Frankl",
+        "Søren Kierkegaard",
+        "Arthur Schopenhauer",
+        "Friedrich Nietzsche"
+      ],
+      "answer": 3,
+      "explanation": "**Friedrich Nietzsche**, *Twilight of the Idols*, “Maxims and Arrows” 12 (1888). Nietzsche’s maxim, made famous by Viktor Frankl, who quoted it in *Man’s Search for Meaning* about surviving the concentration camps. That makes Frankl the tempting answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0747",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:nietzsche-why-how",
+      "question": "**Friedrich Nietzsche**, *Twilight of the Idols*, “Maxims and Arrows” 12 (1888). Which wording is right?",
+      "options": [
+        "He who has a how to live can bear almost any why.",
+        "He who has a why to live can bear almost any how.",
+        "He who has a why to live can bear almost any loss.",
+        "He who knows how to live need never ask why."
+      ],
+      "answer": 1,
+      "explanation": "Nietzsche’s maxim, made famous by Viktor Frankl, who quoted it in *Man’s Search for Meaning* about surviving the concentration camps. That makes Frankl the tempting answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0748",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:nietzsche-abyss",
+      "question": "Who said it?\n\n“If you gaze long into an abyss, the abyss also gazes into you.”",
+      "options": [
+        "Friedrich Nietzsche",
+        "Søren Kierkegaard",
+        "Fyodor Dostoevsky",
+        "Arthur Schopenhauer"
+      ],
+      "answer": 0,
+      "explanation": "**Friedrich Nietzsche**, *Beyond Good and Evil* §146 (1886). The aphorism opens with: “He who fights with monsters should be careful lest he thereby become a monster.” Whoever fights evil long enough risks being shaped by it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0749",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:nietzsche-abyss",
+      "question": "**Friedrich Nietzsche**, *Beyond Good and Evil* §146 (1886). Which wording is right?",
+      "options": [
+        "If you gaze long into an abyss, you will fall into it.",
+        "If you gaze long into a mirror, the mirror also gazes into you.",
+        "If you gaze long into an abyss, the abyss also gazes into you.",
+        "If the abyss gazes long into you, you become the abyss."
+      ],
+      "answer": 2,
+      "explanation": "The aphorism opens with: “He who fights with monsters should be careful lest he thereby become a monster.” Whoever fights evil long enough risks being shaped by it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0750",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:marx-change-world",
+      "question": "Who said it?\n\n“Philosophers have only interpreted the world, in various ways; the point is to change it.”",
+      "options": [
+        "Friedrich Engels",
+        "Karl Marx",
+        "Vladimir Lenin",
+        "Georg Wilhelm Friedrich Hegel"
+      ],
+      "answer": 1,
+      "explanation": "**Karl Marx**, *Theses on Feuerbach*, XI (1845). Marx’s break with philosophy as contemplation. Engels published the notes in 1888, which is why he is tempting; it is carved on Marx’s grave in Highgate Cemetery.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0751",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:marx-change-world",
+      "question": "**Karl Marx**, *Theses on Feuerbach*, XI (1845). Which wording is right?",
+      "options": [
+        "Philosophers have only changed the world, in various ways; the point is to interpret it.",
+        "Philosophers have only described the world, in various ways; the point is to explain it.",
+        "Philosophers have only interpreted the world, in various ways; the point is to understand it.",
+        "Philosophers have only interpreted the world, in various ways; the point is to change it."
+      ],
+      "answer": 3,
+      "explanation": "Marx’s break with philosophy as contemplation. Engels published the notes in 1888, which is why he is tempting; it is carved on Marx’s grave in Highgate Cemetery.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0752",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:marx-opium",
+      "question": "Who said it?\n\n“Religion is the sigh of the oppressed creature, the heart of a heartless world. It is the opium of the people.”",
+      "options": [
+        "Friedrich Nietzsche",
+        "Ludwig Feuerbach",
+        "Karl Marx",
+        "Vladimir Lenin"
+      ],
+      "answer": 2,
+      "explanation": "**Karl Marx**, *A Contribution to the Critique of Hegel’s Philosophy of Right* (1843). The full passage is more sympathetic than the slogan: religion is a painkiller for real suffering, and the point is to abolish the conditions that need it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0753",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:marx-opium",
+      "question": "**Karl Marx**, *A Contribution to the Critique of Hegel’s Philosophy of Right* (1843). Which wording is right?",
+      "options": [
+        "Religion is the sigh of the oppressed creature, the heart of a heartless world. It is the opium of the people.",
+        "Religion is the voice of the oppressed creature, the soul of a soulless world. It is the poison of the people.",
+        "Religion is the sigh of the ruling class, the heart of a heartless world. It is the opium of the masses.",
+        "Religion is the cry of the oppressed creature, the mind of a mindless world. It is the cure of the people."
+      ],
+      "answer": 0,
+      "explanation": "The full passage is more sympathetic than the slogan: religion is a painkiller for real suffering, and the point is to abolish the conditions that need it.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0754",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:marx-tragedy-farce",
+      "question": "Who said it?\n\n“History repeats itself, first as tragedy, second as farce.”",
+      "options": [
+        "Georg Wilhelm Friedrich Hegel",
+        "George Santayana",
+        "Alexis de Tocqueville",
+        "Karl Marx"
+      ],
+      "answer": 3,
+      "explanation": "**Karl Marx**, *The Eighteenth Brumaire of Louis Bonaparte* (1852). Marx says Hegel noted that great events happen twice, and adds the twist. The tragedy was Napoleon’s coup; the farce, his nephew Louis-Napoleon’s. “History rhymes” is attributed to Mark Twain, without evidence.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0755",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:marx-tragedy-farce",
+      "question": "**Karl Marx**, *The Eighteenth Brumaire of Louis Bonaparte* (1852). Which wording is right?",
+      "options": [
+        "History repeats itself, first as farce, second as tragedy.",
+        "History repeats itself, first as tragedy, second as farce.",
+        "History never repeats itself, but it often rhymes.",
+        "History repeats itself, first as tragedy, second as warning."
+      ],
+      "answer": 1,
+      "explanation": "Marx says Hegel noted that great events happen twice, and adds the twist. The tragedy was Napoleon’s coup; the farce, his nephew Louis-Napoleon’s. “History rhymes” is attributed to Mark Twain, without evidence.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0756",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:kierkegaard-backwards",
+      "question": "Who said it?\n\n“Life can only be understood backwards; but it must be lived forwards.”",
+      "options": [
+        "Søren Kierkegaard",
+        "Friedrich Nietzsche",
+        "Martin Heidegger",
+        "Arthur Schopenhauer"
+      ],
+      "answer": 0,
+      "explanation": "**Søren Kierkegaard**, his *Journals* (1843). The Danish father of existentialism: we make choices without the understanding that only hindsight gives.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0757",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:kierkegaard-backwards",
+      "question": "**Søren Kierkegaard**, his *Journals* (1843). Which wording is right?",
+      "options": [
+        "Life can only be lived backwards; but it must be understood forwards.",
+        "Life can only be understood forwards; but it must be lived in the present.",
+        "Life can only be understood backwards; but it must be lived forwards.",
+        "Life can only be understood by others; but it must be lived by oneself."
+      ],
+      "answer": 2,
+      "explanation": "The Danish father of existentialism: we make choices without the understanding that only hindsight gives.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0758",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:kierkegaard-anxiety",
+      "question": "Who said it?\n\n“Anxiety is the dizziness of freedom.”",
+      "options": [
+        "Jean-Paul Sartre",
+        "Søren Kierkegaard",
+        "Martin Heidegger",
+        "Albert Camus"
+      ],
+      "answer": 1,
+      "explanation": "**Søren Kierkegaard**, *The Concept of Anxiety* (1844). Looking down into the possibilities of a free choice is like looking down from a height. Sartre and Heidegger took the idea up a century later, which makes them tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0759",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:kierkegaard-anxiety",
+      "question": "**Søren Kierkegaard**, *The Concept of Anxiety* (1844). Which wording is right?",
+      "options": [
+        "Freedom is the dizziness of anxiety.",
+        "Anxiety is the price of freedom.",
+        "Anxiety is the dizziness of reason.",
+        "Anxiety is the dizziness of freedom."
+      ],
+      "answer": 3,
+      "explanation": "Looking down into the possibilities of a free choice is like looking down from a height. Sartre and Heidegger took the idea up a century later, which makes them tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0760",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:schopenhauer-genius",
+      "question": "Who said it?\n\n“Talent hits a target no one else can hit; genius hits a target no one else can see.”",
+      "options": [
+        "Friedrich Nietzsche",
+        "Johann Wolfgang von Goethe",
+        "Arthur Schopenhauer",
+        "Immanuel Kant"
+      ],
+      "answer": 2,
+      "explanation": "**Arthur Schopenhauer**, *The World as Will and Representation*, vol. 2 (1844). Schopenhauer distinguishes skill from vision: talent outdoes others at a shared task, genius sees a task no one else noticed.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0761",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:schopenhauer-genius",
+      "question": "**Arthur Schopenhauer**, *The World as Will and Representation*, vol. 2 (1844). Which wording is right?",
+      "options": [
+        "Talent hits a target no one else can hit; genius hits a target no one else can see.",
+        "Genius hits a target no one else can hit; talent hits a target no one else can see.",
+        "Talent hits a target no one else can see; genius hits a target no one else can reach.",
+        "Talent hits the target others aim at; genius aims at a target no one else can hit."
+      ],
+      "answer": 0,
+      "explanation": "Schopenhauer distinguishes skill from vision: talent outdoes others at a shared task, genius sees a task no one else noticed.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0762",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:schopenhauer-will",
+      "question": "Who said it?\n\n“Man can do what he wills, but he cannot will what he wills.”",
+      "options": [
+        "Baruch Spinoza",
+        "Friedrich Nietzsche",
+        "David Hume",
+        "Arthur Schopenhauer"
+      ],
+      "answer": 3,
+      "explanation": "**Arthur Schopenhauer**, *On the Freedom of the Will* (1839). We are free to act on our desires but not to choose them. Einstein said this line consoled him and kept him from taking himself too seriously.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0763",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:schopenhauer-will",
+      "question": "**Arthur Schopenhauer**, *On the Freedom of the Will* (1839). Which wording is right?",
+      "options": [
+        "Man can will what he wills, but he cannot do what he wills.",
+        "Man can do what he wills, but he cannot will what he wills.",
+        "Man can do what he wills, but he cannot know what he wills.",
+        "Man cannot do what he wills, but he can will what he wills."
+      ],
+      "answer": 1,
+      "explanation": "We are free to act on our desires but not to choose them. Einstein said this line consoled him and kept him from taking himself too seriously.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0764",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:mill-socrates-pig",
+      "question": "Who said it?\n\n“It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied.”",
+      "options": [
+        "John Stuart Mill",
+        "Jeremy Bentham",
+        "David Hume",
+        "Henry Sidgwick"
+      ],
+      "answer": 0,
+      "explanation": "**John Stuart Mill**, *Utilitarianism* (1863). Mill’s correction to Bentham’s utilitarianism: pleasures differ in quality, not just quantity. Bentham had said pushpin (a children’s game) is as good as poetry.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0765",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:mill-socrates-pig",
+      "question": "**John Stuart Mill**, *Utilitarianism* (1863). Which wording is right?",
+      "options": [
+        "It is better to be a pig satisfied than a human being dissatisfied; better to be a fool satisfied than Socrates dissatisfied.",
+        "It is better to be a human being satisfied than a pig dissatisfied; better to be Socrates satisfied than a fool dissatisfied.",
+        "It is better to be a human being dissatisfied than a pig satisfied; better to be Socrates dissatisfied than a fool satisfied.",
+        "It is better to be a human being dissatisfied than a pig satisfied; better to be a fool dissatisfied than Socrates satisfied."
+      ],
+      "answer": 2,
+      "explanation": "Mill’s correction to Bentham’s utilitarianism: pleasures differ in quality, not just quantity. Bentham had said pushpin (a children’s game) is as good as poetry.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0766",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:thoreau-desperation",
+      "question": "Who said it?\n\n“The mass of men lead lives of quiet desperation.”",
+      "options": [
+        "Ralph Waldo Emerson",
+        "Henry David Thoreau",
+        "Walt Whitman",
+        "Søren Kierkegaard"
+      ],
+      "answer": 1,
+      "explanation": "**Henry David Thoreau**, *Walden* (1854). Thoreau, writing from his cabin at Walden Pond, on people trapped by work and convention. Emerson was his friend and owned the land, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0767",
+      "deck": "19th-century",
+      "collection": "quotes",
+      "group": "quote:thoreau-desperation",
+      "question": "**Henry David Thoreau**, *Walden* (1854). Which wording is right?",
+      "options": [
+        "The mass of men lead lives of loud desperation.",
+        "The mass of men lead lives of quiet contentment.",
+        "Most men lead lives of silent resignation.",
+        "The mass of men lead lives of quiet desperation."
+      ],
+      "answer": 3,
+      "explanation": "Thoreau, writing from his cabin at Walden Pond, on people trapped by work and convention. Emerson was his friend and owned the land, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0768",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:santayana-repeat",
+      "question": "Who said it?\n\n“Those who cannot remember the past are condemned to repeat it.”",
+      "options": [
+        "Winston Churchill",
+        "Edmund Burke",
+        "George Santayana",
+        "Karl Marx"
+      ],
+      "answer": 2,
+      "explanation": "**George Santayana**, *The Life of Reason* (1905). Often credited to Churchill or Burke, but it is the Spanish-American philosopher Santayana. “Those who do not learn history…” is the common misquote.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0769",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:santayana-repeat",
+      "question": "**George Santayana**, *The Life of Reason* (1905). Which wording is right?",
+      "options": [
+        "Those who cannot remember the past are condemned to repeat it.",
+        "Those who do not learn history are doomed to repeat it.",
+        "Those who cannot repeat the past are condemned to remember it.",
+        "Those who forget the past are destined to relive it."
+      ],
+      "answer": 0,
+      "explanation": "Often credited to Churchill or Burke, but it is the Spanish-American philosopher Santayana. “Those who do not learn history…” is the common misquote.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0770",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:wittgenstein-silent",
+      "question": "Who said it?\n\n“Whereof one cannot speak, thereof one must be silent.”",
+      "options": [
+        "Bertrand Russell",
+        "Martin Heidegger",
+        "Rudolf Carnap",
+        "Ludwig Wittgenstein"
+      ],
+      "answer": 3,
+      "explanation": "**Ludwig Wittgenstein**, the last line of the *Tractatus* (1921). Proposition 7, the whole of the last chapter. Ethics, God and the meaning of life cannot be stated in meaningful propositions; for Wittgenstein they were not unimportant, just unsayable.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0771",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:wittgenstein-silent",
+      "question": "**Ludwig Wittgenstein**, the last line of the *Tractatus* (1921). Which wording is right?",
+      "options": [
+        "Whereof one cannot be silent, thereof one must speak.",
+        "Whereof one cannot speak, thereof one must be silent.",
+        "Whereof one cannot know, thereof one must doubt.",
+        "Whereof one cannot speak, thereof one must write."
+      ],
+      "answer": 1,
+      "explanation": "Proposition 7, the whole of the last chapter. Ethics, God and the meaning of life cannot be stated in meaningful propositions; for Wittgenstein they were not unimportant, just unsayable.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0772",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:wittgenstein-limits",
+      "question": "Who said it?\n\n“The limits of my language mean the limits of my world.”",
+      "options": [
+        "Ludwig Wittgenstein",
+        "Martin Heidegger",
+        "Noam Chomsky",
+        "Ferdinand de Saussure"
+      ],
+      "answer": 0,
+      "explanation": "**Ludwig Wittgenstein**, *Tractatus Logico-Philosophicus* 5.6 (1921). *Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.* What can’t be put into language can’t be thought about as a fact.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0773",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:wittgenstein-limits",
+      "question": "**Ludwig Wittgenstein**, *Tractatus Logico-Philosophicus* 5.6 (1921). Which wording is right?",
+      "options": [
+        "The limits of my world mean the limits of my language.",
+        "The limits of my language mean the limits of my thought.",
+        "The limits of my language mean the limits of my world.",
+        "The limits of our language are the limits of our science."
+      ],
+      "answer": 2,
+      "explanation": "*Die Grenzen meiner Sprache bedeuten die Grenzen meiner Welt.* What can’t be put into language can’t be thought about as a fact.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0774",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:sartre-hell",
+      "question": "Who said it?\n\n“Hell is other people.”",
+      "options": [
+        "Albert Camus",
+        "Jean-Paul Sartre",
+        "Simone de Beauvoir",
+        "Franz Kafka"
+      ],
+      "answer": 1,
+      "explanation": "**Jean-Paul Sartre**, *No Exit* (1944). *L’enfer, c’est les autres.* Three dead people locked in a room are each other’s torture. Sartre later explained he meant that we see ourselves through others’ eyes, not that relationships are always hellish.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0775",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:sartre-hell",
+      "question": "**Jean-Paul Sartre**, *No Exit* (1944). Which wording is right?",
+      "options": [
+        "Hell is being alone.",
+        "Hell is other people’s opinions.",
+        "Heaven is other people.",
+        "Hell is other people."
+      ],
+      "answer": 3,
+      "explanation": "*L’enfer, c’est les autres.* Three dead people locked in a room are each other’s torture. Sartre later explained he meant that we see ourselves through others’ eyes, not that relationships are always hellish.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0776",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:sartre-existence-essence",
+      "question": "Who said it?\n\n“Existence precedes essence.”",
+      "options": [
+        "Martin Heidegger",
+        "Albert Camus",
+        "Jean-Paul Sartre",
+        "Søren Kierkegaard"
+      ],
+      "answer": 2,
+      "explanation": "**Jean-Paul Sartre**, *Existentialism Is a Humanism* (lecture, 1945). The slogan of existentialism: humans have no pre-given nature; we exist first and define ourselves by our choices. For a paper-knife, essence (its purpose) comes first.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0777",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:sartre-existence-essence",
+      "question": "**Jean-Paul Sartre**, *Existentialism Is a Humanism* (lecture, 1945). Which wording is right?",
+      "options": [
+        "Existence precedes essence.",
+        "Essence precedes existence.",
+        "Existence exceeds essence.",
+        "Consciousness precedes existence."
+      ],
+      "answer": 0,
+      "explanation": "The slogan of existentialism: humans have no pre-given nature; we exist first and define ourselves by our choices. For a paper-knife, essence (its purpose) comes first.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0778",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:camus-sisyphus",
+      "question": "Who said it?\n\n“One must imagine Sisyphus happy.”",
+      "options": [
+        "Jean-Paul Sartre",
+        "Franz Kafka",
+        "Samuel Beckett",
+        "Albert Camus"
+      ],
+      "answer": 3,
+      "explanation": "**Albert Camus**, the last line of *The Myth of Sisyphus* (1942). Sisyphus pushes his rock forever. Camus says the struggle itself is enough to fill a heart: we accept the absurd and revolt against it instead of despairing.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0779",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:camus-sisyphus",
+      "question": "**Albert Camus**, the last line of *The Myth of Sisyphus* (1942). Which wording is right?",
+      "options": [
+        "One must imagine Sisyphus free.",
+        "One must imagine Sisyphus happy.",
+        "One must imagine Sisyphus resting.",
+        "One must not pity Sisyphus."
+      ],
+      "answer": 1,
+      "explanation": "Sisyphus pushes his rock forever. Camus says the struggle itself is enough to fill a heart: we accept the absurd and revolt against it instead of despairing.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0780",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:camus-suicide",
+      "question": "Who said it?\n\n“There is but one truly serious philosophical problem, and that is suicide.”",
+      "options": [
+        "Albert Camus",
+        "Jean-Paul Sartre",
+        "Arthur Schopenhauer",
+        "Emil Cioran"
+      ],
+      "answer": 0,
+      "explanation": "**Albert Camus**, opening of *The Myth of Sisyphus* (1942). Judging whether life is worth living, Camus says, answers the fundamental question of philosophy. His answer is no to suicide and yes to revolt.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0781",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:camus-suicide",
+      "question": "**Albert Camus**, opening of *The Myth of Sisyphus* (1942). Which wording is right?",
+      "options": [
+        "There is but one truly serious philosophical problem, and that is freedom.",
+        "There is but one truly serious philosophical problem, and that is God.",
+        "There is but one truly serious philosophical problem, and that is suicide.",
+        "There is but one truly serious philosophical problem, and that is death."
+      ],
+      "answer": 2,
+      "explanation": "Judging whether life is worth living, Camus says, answers the fundamental question of philosophy. His answer is no to suicide and yes to revolt.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0782",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:beauvoir-woman",
+      "question": "Who said it?\n\n“One is not born, but rather becomes, a woman.”",
+      "options": [
+        "Virginia Woolf",
+        "Simone de Beauvoir",
+        "Hannah Arendt",
+        "Judith Butler"
+      ],
+      "answer": 1,
+      "explanation": "**Simone de Beauvoir**, *The Second Sex* (1949). *On ne naît pas femme : on le devient.* The founding sentence of modern feminism’s distinction between sex and gender, which Judith Butler later developed.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0783",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:beauvoir-woman",
+      "question": "**Simone de Beauvoir**, *The Second Sex* (1949). Which wording is right?",
+      "options": [
+        "One is not made, but rather born, a woman.",
+        "One is born, and then is made into, a woman.",
+        "One is not born a woman, but chooses to become one.",
+        "One is not born, but rather becomes, a woman."
+      ],
+      "answer": 3,
+      "explanation": "*On ne naît pas femme : on le devient.* The founding sentence of modern feminism’s distinction between sex and gender, which Judith Butler later developed.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0784",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:arendt-banality",
+      "question": "Who said it?\n\n“The banality of evil.”",
+      "options": [
+        "Theodor Adorno",
+        "Primo Levi",
+        "Hannah Arendt",
+        "Karl Jaspers"
+      ],
+      "answer": 2,
+      "explanation": "**Hannah Arendt**, *Eichmann in Jerusalem* (1963). Arendt covered Adolf Eichmann’s trial and found not a monster but a careerist who didn’t think about what he was doing. Evil on a huge scale can come from thoughtlessness. “Radical evil” is Kant’s term, which Arendt used earlier.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0785",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:arendt-banality",
+      "question": "**Hannah Arendt**, *Eichmann in Jerusalem* (1963). Which wording is right?",
+      "options": [
+        "The banality of evil.",
+        "The bureaucracy of evil.",
+        "The normality of evil.",
+        "The radical evil."
+      ],
+      "answer": 0,
+      "explanation": "Arendt covered Adolf Eichmann’s trial and found not a monster but a careerist who didn’t think about what he was doing. Evil on a huge scale can come from thoughtlessness. “Radical evil” is Kant’s term, which Arendt used earlier.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0786",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:heidegger-house-being",
+      "question": "Who said it?\n\n“Language is the house of Being.”",
+      "options": [
+        "Ludwig Wittgenstein",
+        "Hans-Georg Gadamer",
+        "Edmund Husserl",
+        "Martin Heidegger"
+      ],
+      "answer": 3,
+      "explanation": "**Martin Heidegger**, *Letter on Humanism* (1947). For Heidegger, Being shows itself through language, and “thinkers and poets are its guardians”. Maximum pretension, minimum clarity.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0787",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:heidegger-house-being",
+      "question": "**Martin Heidegger**, *Letter on Humanism* (1947). Which wording is right?",
+      "options": [
+        "Being is the house of language.",
+        "Language is the house of Being.",
+        "Language is the prison of Being.",
+        "Thought is the house of Being."
+      ],
+      "answer": 1,
+      "explanation": "For Heidegger, Being shows itself through language, and “thinkers and poets are its guardians”. Maximum pretension, minimum clarity.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0788",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:russell-cocksure",
+      "question": "Who said it?\n\n“The fundamental cause of the trouble is that in the modern world the stupid are cocksure while the intelligent are full of doubt.”",
+      "options": [
+        "Bertrand Russell",
+        "George Orwell",
+        "H. L. Mencken",
+        "W. B. Yeats"
+      ],
+      "answer": 0,
+      "explanation": "**Bertrand Russell**, “The Triumph of Stupidity” (1933). Russell writing about the rise of Nazism. The Dunning–Kruger effect, avant la lettre. Yeats said something close in “The Second Coming”, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0789",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:russell-cocksure",
+      "question": "**Bertrand Russell**, “The Triumph of Stupidity” (1933). Which wording is right?",
+      "options": [
+        "The fundamental cause of the trouble is that in the modern world the intelligent are cocksure while the stupid are full of doubt.",
+        "The fundamental cause of the trouble is that in the modern world the stupid are silent while the intelligent are full of noise.",
+        "The fundamental cause of the trouble is that in the modern world the stupid are cocksure while the intelligent are full of doubt.",
+        "The fundamental cause of the trouble is that in the modern world the stupid are cocksure while the intelligent are too lazy to act."
+      ],
+      "answer": 2,
+      "explanation": "Russell writing about the rise of Nazism. The Dunning–Kruger effect, avant la lettre. Yeats said something close in “The Second Coming”, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0790",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:popper-tolerance",
+      "question": "Who said it?\n\n“Unlimited tolerance must lead to the disappearance of tolerance.”",
+      "options": [
+        "John Rawls",
+        "Karl Popper",
+        "John Stuart Mill",
+        "Isaiah Berlin"
+      ],
+      "answer": 1,
+      "explanation": "**Karl Popper**, *The Open Society and Its Enemies* (1945). The “paradox of tolerance”, in a footnote: a tolerant society must be ready to defend itself against the intolerant. Popper adds that suppression is a last resort while argument still works.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0791",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:popper-tolerance",
+      "question": "**Karl Popper**, *The Open Society and Its Enemies* (1945). Which wording is right?",
+      "options": [
+        "Limited tolerance must lead to the disappearance of freedom.",
+        "Unlimited tolerance must lead to the triumph of tolerance.",
+        "Unlimited freedom must lead to the disappearance of freedom.",
+        "Unlimited tolerance must lead to the disappearance of tolerance."
+      ],
+      "answer": 3,
+      "explanation": "The “paradox of tolerance”, in a footnote: a tolerant society must be ready to defend itself against the intolerant. Popper adds that suppression is a last resort while argument still works.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0792",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:foucault-resistance",
+      "question": "Who said it?\n\n“Where there is power, there is resistance.”",
+      "options": [
+        "Jacques Derrida",
+        "Gilles Deleuze",
+        "Michel Foucault",
+        "Pierre Bourdieu"
+      ],
+      "answer": 2,
+      "explanation": "**Michel Foucault**, *The History of Sexuality*, vol. 1 (1976). For Foucault power is not a thing someone holds but relations spread everywhere, and resistance is part of those relations, never outside them.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0793",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:foucault-resistance",
+      "question": "**Michel Foucault**, *The History of Sexuality*, vol. 1 (1976). Which wording is right?",
+      "options": [
+        "Where there is power, there is resistance.",
+        "Where there is resistance, there is no power.",
+        "Where there is power, there is knowledge.",
+        "Where there is power, there is no freedom."
+      ],
+      "answer": 0,
+      "explanation": "For Foucault power is not a thing someone holds but relations spread everywhere, and resistance is part of those relations, never outside them.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0794",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:derrida-text",
+      "question": "Who said it?\n\n“There is nothing outside the text.”",
+      "options": [
+        "Roland Barthes",
+        "Michel Foucault",
+        "Jacques Lacan",
+        "Jacques Derrida"
+      ],
+      "answer": 3,
+      "explanation": "**Jacques Derrida**, *Of Grammatology* (1967). *Il n’y a pas de hors-texte.* Not that the world doesn’t exist, but that we never reach meaning outside of context and interpretation. The motto of deconstruction.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0795",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:derrida-text",
+      "question": "**Jacques Derrida**, *Of Grammatology* (1967). Which wording is right?",
+      "options": [
+        "There is nothing inside the text.",
+        "There is nothing outside the text.",
+        "There is nothing but the author.",
+        "The text is nothing but its outside."
+      ],
+      "answer": 1,
+      "explanation": "*Il n’y a pas de hors-texte.* Not that the world doesn’t exist, but that we never reach meaning outside of context and interpretation. The motto of deconstruction.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0796",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:weil-attention",
+      "question": "Who said it?\n\n“Attention is the rarest and purest form of generosity.”",
+      "options": [
+        "Simone Weil",
+        "Simone de Beauvoir",
+        "Iris Murdoch",
+        "Hannah Arendt"
+      ],
+      "answer": 0,
+      "explanation": "**Simone Weil**, letter to Joë Bousquet (1942). Simone Weil, French mystic and philosopher, not Simone de Beauvoir. Iris Murdoch built her moral philosophy on Weil’s idea of attention, which makes her tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0797",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:weil-attention",
+      "question": "**Simone Weil**, letter to Joë Bousquet (1942). Which wording is right?",
+      "options": [
+        "Generosity is the rarest and purest form of attention.",
+        "Attention is the rarest and purest form of love.",
+        "Attention is the rarest and purest form of generosity.",
+        "Silence is the rarest and purest form of generosity."
+      ],
+      "answer": 2,
+      "explanation": "Simone Weil, French mystic and philosopher, not Simone de Beauvoir. Iris Murdoch built her moral philosophy on Weil’s idea of attention, which makes her tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0798",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:frankl-last-freedom",
+      "question": "Who said it?\n\n“Everything can be taken from a man but one thing: the last of the human freedoms, to choose one’s attitude in any given set of circumstances.”",
+      "options": [
+        "Primo Levi",
+        "Viktor Frankl",
+        "Epictetus",
+        "Elie Wiesel"
+      ],
+      "answer": 1,
+      "explanation": "**Viktor Frankl**, *Man’s Search for Meaning* (1946). Frankl, a psychiatrist who survived Auschwitz, on what the camps could not take. Epictetus, himself a slave, taught nearly the same thing 1,800 years earlier.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0799",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:frankl-last-freedom",
+      "question": "**Viktor Frankl**, *Man’s Search for Meaning* (1946). Which wording is right?",
+      "options": [
+        "Everything can be given to a man but one thing: the last of the human freedoms, to choose one’s circumstances in any given attitude.",
+        "Everything can be taken from a man but one thing: the last of the human freedoms, to choose one’s death in any given set of circumstances.",
+        "Everything can be taken from a man but one thing: the first of the human rights, to choose one’s country in any given set of circumstances.",
+        "Everything can be taken from a man but one thing: the last of the human freedoms, to choose one’s attitude in any given set of circumstances."
+      ],
+      "answer": 3,
+      "explanation": "Frankl, a psychiatrist who survived Auschwitz, on what the camps could not take. Epictetus, himself a slave, taught nearly the same thing 1,800 years earlier.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0800",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:mcluhan-medium",
+      "question": "Who said it?\n\n“The medium is the message.”",
+      "options": [
+        "Neil Postman",
+        "Jean Baudrillard",
+        "Marshall McLuhan",
+        "Guy Debord"
+      ],
+      "answer": 2,
+      "explanation": "**Marshall McLuhan**, *Understanding Media* (1964). McLuhan’s point: the form of a technology changes society more than any content it carries. Television changed us regardless of what was on.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0801",
+      "deck": "20th-century",
+      "collection": "quotes",
+      "group": "quote:mcluhan-medium",
+      "question": "**Marshall McLuhan**, *Understanding Media* (1964). Which wording is right?",
+      "options": [
+        "The medium is the message.",
+        "The message is the medium.",
+        "The method is the message.",
+        "The medium shapes the message."
+      ],
+      "answer": 0,
+      "explanation": "McLuhan’s point: the form of a technology changes society more than any content it carries. Television changed us regardless of what was on.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0802",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:box-models",
+      "question": "Who said it?\n\n“All models are wrong, but some are useful.”",
+      "options": [
+        "Ronald Fisher",
+        "John Tukey",
+        "Karl Pearson",
+        "George Box"
+      ],
+      "answer": 3,
+      "explanation": "**George Box**, *Empirical Model-Building* (1987). The statistician George Box: a model is a simplification, so ask whether it is useful, not whether it is true. Essential for anyone in ML.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0803",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:box-models",
+      "question": "**George Box**, *Empirical Model-Building* (1987). Which wording is right?",
+      "options": [
+        "All models are useful, but some are wrong.",
+        "All models are wrong, but some are useful.",
+        "All models are wrong, but some are right.",
+        "No model is right, and none is useful."
+      ],
+      "answer": 1,
+      "explanation": "The statistician George Box: a model is a simplification, so ask whether it is useful, not whether it is true. Essential for anyone in ML.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0804",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:donne-island",
+      "question": "Who said it?\n\n“No man is an island, entire of itself.”",
+      "options": [
+        "John Donne",
+        "John Milton",
+        "William Shakespeare",
+        "George Herbert"
+      ],
+      "answer": 0,
+      "explanation": "**John Donne**, *Devotions upon Emergent Occasions*, Meditation XVII (1624). Written while Donne was seriously ill. The same meditation continues: “never send to know for whom the bell tolls; it tolls for thee”, which gave Hemingway his title.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0805",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:donne-island",
+      "question": "**John Donne**, *Devotions upon Emergent Occasions*, Meditation XVII (1624). Which wording is right?",
+      "options": [
+        "Every man is an island, entire of itself.",
+        "No man is an island, apart from the sea.",
+        "No man is an island, entire of itself.",
+        "No man is a continent, entire of itself."
+      ],
+      "answer": 2,
+      "explanation": "Written while Donne was seriously ill. The same meditation continues: “never send to know for whom the bell tolls; it tolls for thee”, which gave Hemingway his title.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0806",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:milton-reign-hell",
+      "question": "Who said it?\n\n“Better to reign in Hell, than serve in Heaven.”",
+      "options": [
+        "Dante Alighieri",
+        "John Milton",
+        "John Donne",
+        "Christopher Marlowe"
+      ],
+      "answer": 1,
+      "explanation": "**John Milton**, *Paradise Lost*, Book I (1667), spoken by Satan. Satan, just cast out of Heaven, prefers ruling in Hell to submission. Romantic poets like Blake read Milton’s Satan as the poem’s real hero.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0807",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:milton-reign-hell",
+      "question": "**John Milton**, *Paradise Lost*, Book I (1667), spoken by Satan. Which wording is right?",
+      "options": [
+        "Better to serve in Hell, than reign in Heaven.",
+        "Better to rule in Hell, than kneel in Heaven.",
+        "Better to burn in Hell, than serve in Heaven.",
+        "Better to reign in Hell, than serve in Heaven."
+      ],
+      "answer": 3,
+      "explanation": "Satan, just cast out of Heaven, prefers ruling in Hell to submission. Romantic poets like Blake read Milton’s Satan as the poem’s real hero.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0808",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:shakespeare-thinking",
+      "question": "Who said it?\n\n“There is nothing either good or bad, but thinking makes it so.”",
+      "options": [
+        "Christopher Marlowe",
+        "Michel de Montaigne",
+        "William Shakespeare",
+        "Ben Jonson"
+      ],
+      "answer": 2,
+      "explanation": "**William Shakespeare**, *Hamlet*, Act II (c. 1600). Hamlet to Rosencrantz and Guildenstern, about Denmark being a prison to him. Pure Stoicism (Epictetus), possibly via Montaigne, whom Shakespeare read.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0809",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:shakespeare-thinking",
+      "question": "**William Shakespeare**, *Hamlet*, Act II (c. 1600). Which wording is right?",
+      "options": [
+        "There is nothing either good or bad, but thinking makes it so.",
+        "There is nothing either good or bad, but acting makes it so.",
+        "There is nothing either true or false, but thinking makes it so.",
+        "There is nothing either good or bad, but feeling makes it so."
+      ],
+      "answer": 0,
+      "explanation": "Hamlet to Rosencrantz and Guildenstern, about Denmark being a prison to him. Pure Stoicism (Epictetus), possibly via Montaigne, whom Shakespeare read.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0810",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:shakespeare-stage",
+      "question": "Who said it?\n\n“All the world’s a stage, and all the men and women merely players.”",
+      "options": [
+        "Pedro Calderón de la Barca",
+        "Christopher Marlowe",
+        "Ben Jonson",
+        "William Shakespeare"
+      ],
+      "answer": 3,
+      "explanation": "**William Shakespeare**, *As You Like It*, Act II (c. 1599), spoken by Jaques. The opening of the “Seven Ages of Man” speech. Calderón wrote *The Great Theatre of the World* on the same metaphor, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0811",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:shakespeare-stage",
+      "question": "**William Shakespeare**, *As You Like It*, Act II (c. 1599), spoken by Jaques. Which wording is right?",
+      "options": [
+        "All the world’s a stage, and all the men and women merely puppets.",
+        "All the world’s a stage, and all the men and women merely players.",
+        "All the world’s a play, and all the men and women merely actors.",
+        "All the world’s a stage, and all the men and women merely audience."
+      ],
+      "answer": 1,
+      "explanation": "The opening of the “Seven Ages of Man” speech. Calderón wrote *The Great Theatre of the World* on the same metaphor, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0812",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:dante-abandon-hope",
+      "question": "Who said it?\n\n“Abandon all hope, ye who enter here.”",
+      "options": [
+        "Dante Alighieri",
+        "Virgil",
+        "John Milton",
+        "Petrarch"
+      ],
+      "answer": 0,
+      "explanation": "**Dante Alighieri**, *Inferno*, Canto III (c. 1314), above the gate of Hell. *Lasciate ogne speranza, voi ch’intrate.* The inscription on the gate of Hell. Virgil is Dante’s guide in the poem, not its author.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0813",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:dante-abandon-hope",
+      "question": "**Dante Alighieri**, *Inferno*, Canto III (c. 1314), above the gate of Hell. Which wording is right?",
+      "options": [
+        "Abandon all fear, ye who enter here.",
+        "Abandon all hope, ye who leave here.",
+        "Abandon all hope, ye who enter here.",
+        "Abandon all pride, ye who enter here."
+      ],
+      "answer": 2,
+      "explanation": "*Lasciate ogne speranza, voi ch’intrate.* The inscription on the gate of Hell. Virgil is Dante’s guide in the poem, not its author.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0814",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:goethe-two-souls",
+      "question": "Who said it?\n\n“Two souls, alas, dwell in my breast.”",
+      "options": [
+        "Friedrich Schiller",
+        "Johann Wolfgang von Goethe",
+        "Heinrich Heine",
+        "Friedrich Hölderlin"
+      ],
+      "answer": 1,
+      "explanation": "**Johann Wolfgang von Goethe**, *Faust*, Part One (1808). *Zwei Seelen wohnen, ach! in meiner Brust.* Faust, torn between earthly pleasure and higher longing. The line for any inner conflict.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0815",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:goethe-two-souls",
+      "question": "**Johann Wolfgang von Goethe**, *Faust*, Part One (1808). Which wording is right?",
+      "options": [
+        "Two hearts, alas, beat in my breast.",
+        "One soul, alas, dwells in two breasts.",
+        "Two souls, alas, fight over my head.",
+        "Two souls, alas, dwell in my breast."
+      ],
+      "answer": 3,
+      "explanation": "*Zwei Seelen wohnen, ach! in meiner Brust.* Faust, torn between earthly pleasure and higher longing. The line for any inner conflict.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0816",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:dostoevsky-beauty",
+      "question": "Who said it?\n\n“Beauty will save the world.”",
+      "options": [
+        "Leo Tolstoy",
+        "Aleksandr Solzhenitsyn",
+        "Fyodor Dostoevsky",
+        "Anton Chekhov"
+      ],
+      "answer": 2,
+      "explanation": "**Fyodor Dostoevsky**, *The Idiot* (1869). Attributed to Prince Myshkin by another character, half mockingly. Solzhenitsyn built his 1970 Nobel lecture around it, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0817",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:dostoevsky-beauty",
+      "question": "**Fyodor Dostoevsky**, *The Idiot* (1869). Which wording is right?",
+      "options": [
+        "Beauty will save the world.",
+        "Beauty will end the world.",
+        "Love will save the world.",
+        "Suffering will save the world."
+      ],
+      "answer": 0,
+      "explanation": "Attributed to Prince Myshkin by another character, half mockingly. Solzhenitsyn built his 1970 Nobel lecture around it, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0818",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:tolstoy-families",
+      "question": "Who said it?\n\n“All happy families are alike; each unhappy family is unhappy in its own way.”",
+      "options": [
+        "Fyodor Dostoevsky",
+        "Anton Chekhov",
+        "Ivan Turgenev",
+        "Leo Tolstoy"
+      ],
+      "answer": 3,
+      "explanation": "**Leo Tolstoy**, the first line of *Anna Karenina* (1878). Perhaps the most famous opening line in fiction. Jared Diamond named the “Anna Karenina principle” after it: success needs everything to go right, failure needs only one thing to go wrong.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0819",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:tolstoy-families",
+      "question": "**Leo Tolstoy**, the first line of *Anna Karenina* (1878). Which wording is right?",
+      "options": [
+        "All unhappy families are alike; each happy family is happy in its own way.",
+        "All happy families are alike; each unhappy family is unhappy in its own way.",
+        "All happy families are different; each unhappy family is unhappy in the same way.",
+        "All happy families are alike; each unhappy family hides it in its own way."
+      ],
+      "answer": 1,
+      "explanation": "Perhaps the most famous opening line in fiction. Jared Diamond named the “Anna Karenina principle” after it: success needs everything to go right, failure needs only one thing to go wrong.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0820",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:wilde-gutter",
+      "question": "Who said it?\n\n“We are all in the gutter, but some of us are looking at the stars.”",
+      "options": [
+        "Oscar Wilde",
+        "George Bernard Shaw",
+        "W. B. Yeats",
+        "James Joyce"
+      ],
+      "answer": 0,
+      "explanation": "**Oscar Wilde**, *Lady Windermere’s Fan* (1892). Said by Lord Darlington. Wilde and Shaw were the two great Irish wits of London theatre, so Shaw is the tempting answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0821",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:wilde-gutter",
+      "question": "**Oscar Wilde**, *Lady Windermere’s Fan* (1892). Which wording is right?",
+      "options": [
+        "We are all among the stars, but some of us are looking at the gutter.",
+        "We are all in the gutter, but some of us were born among the stars.",
+        "We are all in the gutter, but some of us are looking at the stars.",
+        "We are all in the gutter, but none of us is looking at the stars."
+      ],
+      "answer": 2,
+      "explanation": "Said by Lord Darlington. Wilde and Shaw were the two great Irish wits of London theatre, so Shaw is the tempting answer.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0822",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:wilde-cynic",
+      "question": "Who said it?\n\n“A cynic is a man who knows the price of everything and the value of nothing.”",
+      "options": [
+        "George Bernard Shaw",
+        "Oscar Wilde",
+        "Mark Twain",
+        "Ambrose Bierce"
+      ],
+      "answer": 1,
+      "explanation": "**Oscar Wilde**, *Lady Windermere’s Fan* (1892). Lord Darlington’s definition. The flipped version is the reply in the same play: a sentimentalist “sees an absurd value in everything, and doesn’t know the market price of any single thing”.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0823",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:wilde-cynic",
+      "question": "**Oscar Wilde**, *Lady Windermere’s Fan* (1892). Which wording is right?",
+      "options": [
+        "A cynic is a man who knows the value of everything and the price of nothing.",
+        "An economist is a man who knows the price of everything and the value of nothing.",
+        "A cynic is a man who knows the price of nothing and the value of everything.",
+        "A cynic is a man who knows the price of everything and the value of nothing."
+      ],
+      "answer": 3,
+      "explanation": "Lord Darlington’s definition. The flipped version is the reply in the same play: a sentimentalist “sees an absurd value in everything, and doesn’t know the market price of any single thing”.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0824",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:orwell-more-equal",
+      "question": "Who said it?\n\n“All animals are equal, but some animals are more equal than others.”",
+      "options": [
+        "Aldous Huxley",
+        "Arthur Koestler",
+        "George Orwell",
+        "H. G. Wells"
+      ],
+      "answer": 2,
+      "explanation": "**George Orwell**, *Animal Farm* (1945). The commandment on the barn wall after the pigs rewrite it: Orwell’s satire of how the Soviet revolution produced a new ruling class.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0825",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:orwell-more-equal",
+      "question": "**George Orwell**, *Animal Farm* (1945). Which wording is right?",
+      "options": [
+        "All animals are equal, but some animals are more equal than others.",
+        "All animals are equal, but some animals are more animal than others.",
+        "All animals are free, but some animals are more free than others.",
+        "Some animals are equal, but all animals are more equal than others."
+      ],
+      "answer": 0,
+      "explanation": "The commandment on the barn wall after the pigs rewrite it: Orwell’s satire of how the Soviet revolution produced a new ruling class.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0826",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:orwell-controls-past",
+      "question": "Who said it?\n\n“Who controls the past controls the future: who controls the present controls the past.”",
+      "options": [
+        "Aldous Huxley",
+        "Hannah Arendt",
+        "Yevgeny Zamyatin",
+        "George Orwell"
+      ],
+      "answer": 3,
+      "explanation": "**George Orwell**, *Nineteen Eighty-Four* (1949). The Party slogan in *1984*: by rewriting records, whoever holds power now decides what happened, and so what will happen.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0827",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:orwell-controls-past",
+      "question": "**George Orwell**, *Nineteen Eighty-Four* (1949). Which wording is right?",
+      "options": [
+        "Who controls the future controls the past: who controls the past controls the present.",
+        "Who controls the past controls the future: who controls the present controls the past.",
+        "Who controls the past controls the present: who controls the future controls the past.",
+        "Who remembers the past controls the future: who forgets the present loses the past."
+      ],
+      "answer": 1,
+      "explanation": "The Party slogan in *1984*: by rewriting records, whoever holds power now decides what happened, and so what will happen.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0828",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:kafka-axe",
+      "question": "Who said it?\n\n“A book must be the axe for the frozen sea within us.”",
+      "options": [
+        "Franz Kafka",
+        "Rainer Maria Rilke",
+        "Hermann Hesse",
+        "Thomas Mann"
+      ],
+      "answer": 0,
+      "explanation": "**Franz Kafka**, letter to Oskar Pollak (1904). Kafka at 20: we should read only books that wound and stab us. The perfect line for justifying difficult reading.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0829",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:kafka-axe",
+      "question": "**Franz Kafka**, letter to Oskar Pollak (1904). Which wording is right?",
+      "options": [
+        "A book must be the fire for the frozen sea within us.",
+        "A book must be the key for the locked door within us.",
+        "A book must be the axe for the frozen sea within us.",
+        "A book must be the mirror for the frozen sea within us."
+      ],
+      "answer": 2,
+      "explanation": "Kafka at 20: we should read only books that wound and stab us. The perfect line for justifying difficult reading.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0830",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:beckett-fail-better",
+      "question": "Who said it?\n\n“Ever tried. Ever failed. No matter. Try again. Fail again. Fail better.”",
+      "options": [
+        "James Joyce",
+        "Samuel Beckett",
+        "Albert Camus",
+        "Eugène Ionesco"
+      ],
+      "answer": 1,
+      "explanation": "**Samuel Beckett**, *Worstward Ho* (1983). Now a startup slogan, but in the bleak late prose of *Worstward Ho* it is about the impossibility of ever succeeding, not about iterating towards success.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0831",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:beckett-fail-better",
+      "question": "**Samuel Beckett**, *Worstward Ho* (1983). Which wording is right?",
+      "options": [
+        "Ever tried. Ever failed. No matter. Try again. Fail again. Succeed.",
+        "Ever tried. Ever failed. Then stop. Try again. Fail again. Fail better.",
+        "Never tried. Never failed. No matter. Try again. Fail again. Fail better.",
+        "Ever tried. Ever failed. No matter. Try again. Fail again. Fail better."
+      ],
+      "answer": 3,
+      "explanation": "Now a startup slogan, but in the bleak late prose of *Worstward Ho* it is about the impossibility of ever succeeding, not about iterating towards success.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0832",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:yeats-conviction",
+      "question": "Who said it?\n\n“The best lack all conviction, while the worst are full of passionate intensity.”",
+      "options": [
+        "T. S. Eliot",
+        "W. H. Auden",
+        "W. B. Yeats",
+        "Bertrand Russell"
+      ],
+      "answer": 2,
+      "explanation": "**W. B. Yeats**, “The Second Coming” (1919). Written after the First World War, in the same poem as “Things fall apart; the centre cannot hold.” Russell later made a similar point in prose.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0833",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:yeats-conviction",
+      "question": "**W. B. Yeats**, “The Second Coming” (1919). Which wording is right?",
+      "options": [
+        "The best lack all conviction, while the worst are full of passionate intensity.",
+        "The worst lack all conviction, while the best are full of passionate intensity.",
+        "The best lack all intensity, while the worst are full of passionate conviction.",
+        "The best lack all courage, while the worst are full of passionate certainty."
+      ],
+      "answer": 0,
+      "explanation": "Written after the First World War, in the same poem as “Things fall apart; the centre cannot hold.” Russell later made a similar point in prose.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0834",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:eliot-whimper",
+      "question": "Who said it?\n\n“This is the way the world ends: not with a bang but a whimper.”",
+      "options": [
+        "W. B. Yeats",
+        "Ezra Pound",
+        "W. H. Auden",
+        "T. S. Eliot"
+      ],
+      "answer": 3,
+      "explanation": "**T. S. Eliot**, “The Hollow Men” (1925). The famous last lines of Eliot’s poem of spiritual emptiness after the First World War.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0835",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:eliot-whimper",
+      "question": "**T. S. Eliot**, “The Hollow Men” (1925). Which wording is right?",
+      "options": [
+        "This is the way the world ends: not with a whimper but a bang.",
+        "This is the way the world ends: not with a bang but a whimper.",
+        "This is the way the world ends: not with a bang but a sigh.",
+        "This is the way the world begins: not with a bang but a whimper."
+      ],
+      "answer": 1,
+      "explanation": "The famous last lines of Eliot’s poem of spiritual emptiness after the First World War.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0836",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:fitzgerald-two-ideas",
+      "question": "Who said it?\n\n“The test of a first-rate intelligence is the ability to hold two opposed ideas in mind at the same time and still retain the ability to function.”",
+      "options": [
+        "F. Scott Fitzgerald",
+        "Ernest Hemingway",
+        "Aldous Huxley",
+        "Bertrand Russell"
+      ],
+      "answer": 0,
+      "explanation": "**F. Scott Fitzgerald**, “The Crack-Up” (1936). From Fitzgerald’s essay about his own breakdown. The quote people use to sound balanced in an argument.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0837",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:fitzgerald-two-ideas",
+      "question": "**F. Scott Fitzgerald**, “The Crack-Up” (1936). Which wording is right?",
+      "options": [
+        "The test of a first-rate intelligence is the ability to reconcile two opposed ideas in mind at the same time and still retain the ability to doubt.",
+        "The test of a first-rate intelligence is the ability to hold one idea in mind for a long time and still retain the ability to change it.",
+        "The test of a first-rate intelligence is the ability to hold two opposed ideas in mind at the same time and still retain the ability to function.",
+        "The test of a first-rate character is the ability to hold two opposed ideas in mind at the same time and still retain the ability to choose."
+      ],
+      "answer": 2,
+      "explanation": "From Fitzgerald’s essay about his own breakdown. The quote people use to sound balanced in an argument.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0838",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:fitzgerald-boats",
+      "question": "Who said it?\n\n“So we beat on, boats against the current, borne back ceaselessly into the past.”",
+      "options": [
+        "Ernest Hemingway",
+        "F. Scott Fitzgerald",
+        "John Steinbeck",
+        "William Faulkner"
+      ],
+      "answer": 1,
+      "explanation": "**F. Scott Fitzgerald**, the last line of *The Great Gatsby* (1925). The ending of *Gatsby*: we strive forward but keep being pulled back into the past, like Gatsby chasing Daisy and the green light. It is engraved on Fitzgerald’s gravestone.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0839",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:fitzgerald-boats",
+      "question": "**F. Scott Fitzgerald**, the last line of *The Great Gatsby* (1925). Which wording is right?",
+      "options": [
+        "So we beat on, boats against the current, borne forward ceaselessly into the future.",
+        "So we drift on, boats with the current, borne back ceaselessly into the past.",
+        "So we beat on, boats against the wind, carried slowly towards the shore.",
+        "So we beat on, boats against the current, borne back ceaselessly into the past."
+      ],
+      "answer": 3,
+      "explanation": "The ending of *Gatsby*: we strive forward but keep being pulled back into the past, like Gatsby chasing Daisy and the green light. It is engraved on Fitzgerald’s gravestone.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0840",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:joyce-nightmare",
+      "question": "Who said it?\n\n“History is a nightmare from which I am trying to awake.”",
+      "options": [
+        "Samuel Beckett",
+        "W. B. Yeats",
+        "James Joyce",
+        "Oscar Wilde"
+      ],
+      "answer": 2,
+      "explanation": "**James Joyce**, *Ulysses* (1922), spoken by Stephen Dedalus. Stephen to the headmaster Mr Deasy, who believes history moves towards God. For an Irish young man, history is a weight to escape.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0841",
+      "deck": "literature",
+      "collection": "quotes",
+      "group": "quote:joyce-nightmare",
+      "question": "**James Joyce**, *Ulysses* (1922), spoken by Stephen Dedalus. Which wording is right?",
+      "options": [
+        "History is a nightmare from which I am trying to awake.",
+        "History is a dream from which I am trying not to awake.",
+        "History is a nightmare from which no one can awake.",
+        "Memory is a nightmare from which I am trying to awake."
+      ],
+      "answer": 0,
+      "explanation": "Stephen to the headmaster Mr Deasy, who believes history moves towards God. For an Irish young man, history is a weight to escape.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0842",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:churchill-democracy",
+      "question": "Who said it?\n\n“Democracy is the worst form of government except for all those other forms that have been tried from time to time.”",
+      "options": [
+        "Franklin D. Roosevelt",
+        "Abraham Lincoln",
+        "Clement Attlee",
+        "Winston Churchill"
+      ],
+      "answer": 3,
+      "explanation": "**Winston Churchill**, House of Commons, 11 November 1947. Churchill prefaced it with “it has been said that…”, so he was quoting a common saying, not coining it. He had just lost the 1945 election.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0843",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:churchill-democracy",
+      "question": "**Winston Churchill**, House of Commons, 11 November 1947. Which wording is right?",
+      "options": [
+        "Democracy is the best form of government except for all those other forms that have been tried from time to time.",
+        "Democracy is the worst form of government except for all those other forms that have been tried from time to time.",
+        "Democracy is the worst form of government, and all those other forms that have been tried are worse still.",
+        "Democracy is the worst form of government except for the one that has never been tried."
+      ],
+      "answer": 1,
+      "explanation": "Churchill prefaced it with “it has been said that…”, so he was quoting a common saying, not coining it. He had just lost the 1945 election.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0844",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:churchill-so-few",
+      "question": "Who said it?\n\n“Never in the field of human conflict was so much owed by so many to so few.”",
+      "options": [
+        "Winston Churchill",
+        "Clement Attlee",
+        "Neville Chamberlain",
+        "Charles de Gaulle"
+      ],
+      "answer": 0,
+      "explanation": "**Winston Churchill**, House of Commons, 20 August 1940, on the RAF pilots. About the RAF pilots during the Battle of Britain, while it was still being fought.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0845",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:churchill-so-few",
+      "question": "**Winston Churchill**, House of Commons, 20 August 1940, on the RAF pilots. Which wording is right?",
+      "options": [
+        "Never in the field of human conflict was so much owed by so few to so many.",
+        "Never in the field of human conflict was so much given by so many for so few.",
+        "Never in the field of human conflict was so much owed by so many to so few.",
+        "Never in the history of human conflict was so little owed by so many to so few."
+      ],
+      "answer": 2,
+      "explanation": "About the RAF pilots during the Battle of Britain, while it was still being fought.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0846",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:churchill-iron-curtain",
+      "question": "Who said it?\n\n“From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent.”",
+      "options": [
+        "Harry Truman",
+        "Winston Churchill",
+        "George Kennan",
+        "Dwight Eisenhower"
+      ],
+      "answer": 1,
+      "explanation": "**Winston Churchill**, speech at Fulton, Missouri, 5 March 1946. The “Sinews of Peace” speech, given with Truman in the audience, usually taken as a starting point of the Cold War. Kennan’s “Long Telegram” had come two weeks earlier.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0847",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:churchill-iron-curtain",
+      "question": "**Winston Churchill**, speech at Fulton, Missouri, 5 March 1946. Which wording is right?",
+      "options": [
+        "From Danzig in the Baltic to Trieste in the Adriatic, an iron wall has risen across the Continent.",
+        "From Stettin in the Baltic to Athens in the Aegean, an iron curtain has descended across the Continent.",
+        "From Stettin in the Baltic to Trieste in the Adriatic, a cold war has descended across the Continent.",
+        "From Stettin in the Baltic to Trieste in the Adriatic, an iron curtain has descended across the Continent."
+      ],
+      "answer": 3,
+      "explanation": "The “Sinews of Peace” speech, given with Truman in the audience, usually taken as a starting point of the Cold War. Kennan’s “Long Telegram” had come two weeks earlier.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0848",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:lincoln-house-divided",
+      "question": "Who said it?\n\n“A house divided against itself cannot stand.”",
+      "options": [
+        "George Washington",
+        "Thomas Jefferson",
+        "Abraham Lincoln",
+        "Frederick Douglass"
+      ],
+      "answer": 2,
+      "explanation": "**Abraham Lincoln**, speech in Springfield, Illinois (1858). Lincoln quoting Jesus (Mark 3:25) to argue the US could not stay half slave and half free. It lost him that Senate race and won him national fame.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0849",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:lincoln-house-divided",
+      "question": "**Abraham Lincoln**, speech in Springfield, Illinois (1858). Which wording is right?",
+      "options": [
+        "A house divided against itself cannot stand.",
+        "A house united against itself cannot fall.",
+        "A nation divided against itself cannot last.",
+        "A house divided against itself must fall."
+      ],
+      "answer": 0,
+      "explanation": "Lincoln quoting Jesus (Mark 3:25) to argue the US could not stay half slave and half free. It lost him that Senate race and won him national fame.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0850",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:lincoln-gettysburg",
+      "question": "Who said it?\n\n“Government of the people, by the people, for the people, shall not perish from the earth.”",
+      "options": [
+        "Thomas Jefferson",
+        "John F. Kennedy",
+        "Franklin D. Roosevelt",
+        "Abraham Lincoln"
+      ],
+      "answer": 3,
+      "explanation": "**Abraham Lincoln**, the Gettysburg Address (1863). The last line of a speech of about 270 words, given at the dedication of a Civil War cemetery. The order is *of*, *by*, *for*.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0851",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:lincoln-gettysburg",
+      "question": "**Abraham Lincoln**, the Gettysburg Address (1863). Which wording is right?",
+      "options": [
+        "Government by the people, of the people, for the people, shall not perish from the earth.",
+        "Government of the people, by the people, for the people, shall not perish from the earth.",
+        "Government of the people, by the people, for the nation, shall not perish from the earth.",
+        "Government for the people, by the people, of the people, shall not vanish from the earth."
+      ],
+      "answer": 1,
+      "explanation": "The last line of a speech of about 270 words, given at the dedication of a Civil War cemetery. The order is *of*, *by*, *for*.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0852",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:jfk-ask-not",
+      "question": "Who said it?\n\n“Ask not what your country can do for you; ask what you can do for your country.”",
+      "options": [
+        "John F. Kennedy",
+        "Franklin D. Roosevelt",
+        "Martin Luther King Jr.",
+        "Ronald Reagan"
+      ],
+      "answer": 0,
+      "explanation": "**John F. Kennedy**, inaugural address (1961). A chiasmus (the reversed repetition is the figure), written with his speechwriter Ted Sorensen.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0853",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:jfk-ask-not",
+      "question": "**John F. Kennedy**, inaugural address (1961). Which wording is right?",
+      "options": [
+        "Ask not what you can do for your country; ask what your country can do for you.",
+        "Ask not what your country can do for you; ask what you can do for the world.",
+        "Ask not what your country can do for you; ask what you can do for your country.",
+        "Ask not what your government can do for you; ask what you can do for yourself."
+      ],
+      "answer": 2,
+      "explanation": "A chiasmus (the reversed repetition is the figure), written with his speechwriter Ted Sorensen.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0854",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:fdr-fear",
+      "question": "Who said it?\n\n“The only thing we have to fear is fear itself.”",
+      "options": [
+        "Winston Churchill",
+        "Franklin D. Roosevelt",
+        "John F. Kennedy",
+        "Theodore Roosevelt"
+      ],
+      "answer": 1,
+      "explanation": "**Franklin D. Roosevelt**, first inaugural address (1933). Said in the depths of the Great Depression, to stop bank panic. The thought echoes Montaigne: “the thing I fear most is fear.”",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0855",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:fdr-fear",
+      "question": "**Franklin D. Roosevelt**, first inaugural address (1933). Which wording is right?",
+      "options": [
+        "The only thing we have to fear is the fear of others.",
+        "The only thing we have to fear is ourselves.",
+        "The only thing we have to fight is fear itself.",
+        "The only thing we have to fear is fear itself."
+      ],
+      "answer": 3,
+      "explanation": "Said in the depths of the Great Depression, to stop bank panic. The thought echoes Montaigne: “the thing I fear most is fear.”",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0856",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:mlk-arc",
+      "question": "Who said it?\n\n“The arc of the moral universe is long, but it bends toward justice.”",
+      "options": [
+        "Barack Obama",
+        "Frederick Douglass",
+        "Martin Luther King Jr.",
+        "Nelson Mandela"
+      ],
+      "answer": 2,
+      "explanation": "**Martin Luther King Jr.**, speech in Montgomery, Alabama (1965). King adapted it from the abolitionist preacher Theodore Parker (1853). Obama quoted it so often that it was woven into the Oval Office rug, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0857",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:mlk-arc",
+      "question": "**Martin Luther King Jr.**, speech in Montgomery, Alabama (1965). Which wording is right?",
+      "options": [
+        "The arc of the moral universe is long, but it bends toward justice.",
+        "The arc of the moral universe is short, but it bends toward justice.",
+        "The arc of the moral universe is long, and it bends toward freedom.",
+        "The arc of history is long, but it bends toward truth."
+      ],
+      "answer": 0,
+      "explanation": "King adapted it from the abolitionist preacher Theodore Parker (1853). Obama quoted it so often that it was woven into the Oval Office rug, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0858",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:clausewitz-war-politics",
+      "question": "Who said it?\n\n“War is the continuation of politics by other means.”",
+      "options": [
+        "Otto von Bismarck",
+        "Sun Tzu",
+        "Niccolò Machiavelli",
+        "Carl von Clausewitz"
+      ],
+      "answer": 3,
+      "explanation": "**Carl von Clausewitz**, *On War* (1832). War is never an end in itself but an instrument of policy. Foucault famously inverted it: politics is war continued by other means.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0859",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:clausewitz-war-politics",
+      "question": "**Carl von Clausewitz**, *On War* (1832). Which wording is right?",
+      "options": [
+        "Politics is the continuation of war by other means.",
+        "War is the continuation of politics by other means.",
+        "War is the failure of politics by other means.",
+        "War is the continuation of trade by other means."
+      ],
+      "answer": 1,
+      "explanation": "War is never an end in itself but an instrument of policy. Foucault famously inverted it: politics is war continued by other means.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0860",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:bismarck-possible",
+      "question": "Who said it?\n\n“Politics is the art of the possible.”",
+      "options": [
+        "Otto von Bismarck",
+        "Klemens von Metternich",
+        "Charles-Maurice de Talleyrand",
+        "Benjamin Disraeli"
+      ],
+      "answer": 0,
+      "explanation": "**Otto von Bismarck**, interview (1867). *Die Politik ist die Lehre vom Möglichen.* The motto of *Realpolitik*: Bismarck unified Germany by working with what was achievable, not ideals. Václav Havel later spoke of politics as “the art of the impossible”.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0861",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:bismarck-possible",
+      "question": "**Otto von Bismarck**, interview (1867). Which wording is right?",
+      "options": [
+        "Politics is the art of the necessary.",
+        "Politics is the art of the impossible.",
+        "Politics is the art of the possible.",
+        "Politics is the science of the possible."
+      ],
+      "answer": 2,
+      "explanation": "*Die Politik ist die Lehre vom Möglichen.* The motto of *Realpolitik*: Bismarck unified Germany by working with what was achievable, not ideals. Václav Havel later spoke of politics as “the art of the impossible”.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0862",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:acton-power",
+      "question": "Who said it?\n\n“Power tends to corrupt, and absolute power corrupts absolutely.”",
+      "options": [
+        "Edmund Burke",
+        "Lord Acton",
+        "Winston Churchill",
+        "John Stuart Mill"
+      ],
+      "answer": 1,
+      "explanation": "**Lord Acton**, letter to Bishop Mandell Creighton (1887). Acton, a Catholic historian, was arguing against papal infallibility. Note “tends to”: the common misquote drops it and makes the claim absolute.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0863",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:acton-power",
+      "question": "**Lord Acton**, letter to Bishop Mandell Creighton (1887). Which wording is right?",
+      "options": [
+        "Power corrupts, and absolute power corrupts absolutely.",
+        "Power tends to corrupt, and absolute power is corrupt already.",
+        "Power always corrupts, and absolute power destroys absolutely.",
+        "Power tends to corrupt, and absolute power corrupts absolutely."
+      ],
+      "answer": 3,
+      "explanation": "Acton, a Catholic historian, was arguing against papal infallibility. Note “tends to”: the common misquote drops it and makes the claim absolute.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0864",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:thatcher-society",
+      "question": "Who said it?\n\n“There is no such thing as society.”",
+      "options": [
+        "Ronald Reagan",
+        "Friedrich Hayek",
+        "Margaret Thatcher",
+        "Milton Friedman"
+      ],
+      "answer": 2,
+      "explanation": "**Margaret Thatcher**, interview with *Woman’s Own* (1987). She continued: “There are individual men and women and there are families.” Her other slogan was “There is no alternative” (TINA); the free lunch line is associated with Friedman.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0865",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:thatcher-society",
+      "question": "**Margaret Thatcher**, interview with *Woman’s Own* (1987). Which wording is right?",
+      "options": [
+        "There is no such thing as society.",
+        "There is no such thing as a free lunch.",
+        "There is no such thing as the state.",
+        "There is no alternative."
+      ],
+      "answer": 0,
+      "explanation": "She continued: “There are individual men and women and there are families.” Her other slogan was “There is no alternative” (TINA); the free lunch line is associated with Friedman.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0866",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:degaulle-cheese",
+      "question": "Who said it?\n\n“How can you govern a country which has 246 varieties of cheese?”",
+      "options": [
+        "Georges Clemenceau",
+        "François Mitterrand",
+        "Napoleon Bonaparte",
+        "Charles de Gaulle"
+      ],
+      "answer": 3,
+      "explanation": "**Charles de Gaulle**, reported in 1962. De Gaulle’s complaint about governing the French. The number varies in retellings (265, 365…), but 246 is the original version.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0867",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:degaulle-cheese",
+      "question": "**Charles de Gaulle**, reported in 1962. Which wording is right?",
+      "options": [
+        "How can you govern a country which has 365 varieties of cheese?",
+        "How can you govern a country which has 246 varieties of cheese?",
+        "How can you govern a country which has 246 varieties of wine?",
+        "How can you unite a country which has 246 varieties of bread?"
+      ],
+      "answer": 1,
+      "explanation": "De Gaulle’s complaint about governing the French. The number varies in retellings (265, 365…), but 246 is the original version.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0868",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:mandela-prepared-to-die",
+      "question": "Who said it?\n\n“It is an ideal which I hope to live for and to achieve. But if needs be, it is an ideal for which I am prepared to die.”",
+      "options": [
+        "Nelson Mandela",
+        "Martin Luther King Jr.",
+        "Steve Biko",
+        "Desmond Tutu"
+      ],
+      "answer": 0,
+      "explanation": "**Nelson Mandela**, statement from the dock at the Rivonia Trial (1964). The end of Mandela’s three-hour speech, facing a possible death sentence; he got life imprisonment instead. The ideal: a democratic society with equal opportunities for all.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0869",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:mandela-prepared-to-die",
+      "question": "**Nelson Mandela**, statement from the dock at the Rivonia Trial (1964). Which wording is right?",
+      "options": [
+        "It is an ideal which I hope to live for and to achieve. But if needs be, it is an ideal for which I am prepared to kill.",
+        "It is an ideal which I hope to die for and to achieve. But if needs be, it is an ideal for which I am prepared to live.",
+        "It is an ideal which I hope to live for and to achieve. But if needs be, it is an ideal for which I am prepared to die.",
+        "It is a dream which I hope to live to see. But if needs be, it is a dream for which I am prepared to wait."
+      ],
+      "answer": 2,
+      "explanation": "The end of Mandela’s three-hour speech, facing a possible death sentence; he got life imprisonment instead. The ideal: a democratic society with equal opportunities for all.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0870",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:thucydides-strong-weak",
+      "question": "Who said it?\n\n“The strong do what they can and the weak suffer what they must.”",
+      "options": [
+        "Herodotus",
+        "Thucydides",
+        "Plato",
+        "Niccolò Machiavelli"
+      ],
+      "answer": 1,
+      "explanation": "**Thucydides**, *History of the Peloponnesian War*, the Melian Dialogue (c. 400 BC). Athens to the island of Melos before destroying it. The founding text of political realism in international relations.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0871",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:thucydides-strong-weak",
+      "question": "**Thucydides**, *History of the Peloponnesian War*, the Melian Dialogue (c. 400 BC). Which wording is right?",
+      "options": [
+        "The strong do what they must and the weak suffer what they can.",
+        "The strong do what is just and the weak suffer what is unjust.",
+        "The strong take what they want and the weak keep what they can.",
+        "The strong do what they can and the weak suffer what they must."
+      ],
+      "answer": 3,
+      "explanation": "Athens to the island of Melos before destroying it. The founding text of political realism in international relations.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0872",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:keynes-long-run",
+      "question": "Who said it?\n\n“In the long run we are all dead.”",
+      "options": [
+        "Friedrich Hayek",
+        "Milton Friedman",
+        "John Maynard Keynes",
+        "Joseph Schumpeter"
+      ],
+      "answer": 2,
+      "explanation": "**John Maynard Keynes**, *A Tract on Monetary Reform* (1923). Keynes against economists who said markets correct themselves “in the long run”: policy must deal with the present crisis.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0873",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:keynes-long-run",
+      "question": "**John Maynard Keynes**, *A Tract on Monetary Reform* (1923). Which wording is right?",
+      "options": [
+        "In the long run we are all dead.",
+        "In the long run we are all equal.",
+        "In the long run we are all wrong.",
+        "In the short run we are all dead."
+      ],
+      "answer": 0,
+      "explanation": "Keynes against economists who said markets correct themselves “in the long run”: policy must deal with the present crisis.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0874",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:smith-butcher",
+      "question": "Who said it?\n\n“It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from their regard to their own interest.”",
+      "options": [
+        "David Ricardo",
+        "David Hume",
+        "John Locke",
+        "Adam Smith"
+      ],
+      "answer": 3,
+      "explanation": "**Adam Smith**, *The Wealth of Nations* (1776). The classic statement that markets coordinate self-interest for the common good. Smith’s other book, *The Theory of Moral Sentiments*, is all about sympathy, a nice counterpoint.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0875",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:smith-butcher",
+      "question": "**Adam Smith**, *The Wealth of Nations* (1776). Which wording is right?",
+      "options": [
+        "It is not from the self-interest of the butcher, the brewer, or the baker that we expect our dinner, but from their benevolence.",
+        "It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from their regard to their own interest.",
+        "It is not from the benevolence of the butcher, the brewer, or the baker that we expect our dinner, but from the law of the state.",
+        "It is from the benevolence of the butcher, the brewer, and the baker that we expect our dinner, not from their own interest."
+      ],
+      "answer": 1,
+      "explanation": "The classic statement that markets coordinate self-interest for the common good. Smith’s other book, *The Theory of Moral Sentiments*, is all about sympathy, a nice counterpoint.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0876",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:caesar-die-cast",
+      "question": "Who said it?\n\n“The die is cast.”",
+      "options": [
+        "Julius Caesar",
+        "Pompey",
+        "Augustus",
+        "Mark Antony"
+      ],
+      "answer": 0,
+      "explanation": "**Julius Caesar**, crossing the Rubicon (49 BC), reported by Suetonius. *Alea iacta est.* Crossing the Rubicon with an army meant civil war with the Senate and Pompey. Plutarch says he actually said it in Greek, quoting the playwright Menander.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0877",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:caesar-die-cast",
+      "question": "**Julius Caesar**, crossing the Rubicon (49 BC), reported by Suetonius. Which wording is right?",
+      "options": [
+        "The die is thrown away.",
+        "The bridge is burned.",
+        "The die is cast.",
+        "The river is crossed."
+      ],
+      "answer": 2,
+      "explanation": "*Alea iacta est.* Crossing the Rubicon with an army meant civil war with the Senate and Pompey. Plutarch says he actually said it in Greek, quoting the playwright Menander.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0878",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:newton-giants",
+      "question": "Who said it?\n\n“If I have seen further, it is by standing on the shoulders of giants.”",
+      "options": [
+        "Galileo Galilei",
+        "Isaac Newton",
+        "Gottfried Wilhelm Leibniz",
+        "Albert Einstein"
+      ],
+      "answer": 1,
+      "explanation": "**Isaac Newton**, letter to Robert Hooke (1675). The image goes back to Bernard of Chartres (12th century). Some historians read it as a jab at Hooke, Newton’s rival, who was short.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0879",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:newton-giants",
+      "question": "**Isaac Newton**, letter to Robert Hooke (1675). Which wording is right?",
+      "options": [
+        "If I have seen further, it is by standing on the graves of giants.",
+        "If I have seen further, it is because giants stood on my shoulders.",
+        "If I have done more, it is by standing on the shoulders of giants.",
+        "If I have seen further, it is by standing on the shoulders of giants."
+      ],
+      "answer": 3,
+      "explanation": "The image goes back to Bernard of Chartres (12th century). Some historians read it as a jab at Hooke, Newton’s rival, who was short.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0880",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:galileo-mathematics",
+      "question": "Who said it?\n\n“The book of nature is written in the language of mathematics.”",
+      "options": [
+        "Johannes Kepler",
+        "René Descartes",
+        "Galileo Galilei",
+        "Isaac Newton"
+      ],
+      "answer": 2,
+      "explanation": "**Galileo Galilei**, *The Assayer* (1623). Galileo’s programme for physics: to read nature you need triangles, circles and other geometric figures. (His “and yet it moves” is a legend first printed in 1757.)",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0881",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:galileo-mathematics",
+      "question": "**Galileo Galilei**, *The Assayer* (1623). Which wording is right?",
+      "options": [
+        "The book of nature is written in the language of mathematics.",
+        "The book of mathematics is written in the language of nature.",
+        "The book of nature is written in the language of God.",
+        "The book of nature is written in the language of experiment."
+      ],
+      "answer": 0,
+      "explanation": "Galileo’s programme for physics: to read nature you need triangles, circles and other geometric figures. (His “and yet it moves” is a legend first printed in 1757.)",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0882",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:einstein-dice",
+      "question": "Who said it?\n\n“God does not play dice.”",
+      "options": [
+        "Niels Bohr",
+        "Werner Heisenberg",
+        "Max Planck",
+        "Albert Einstein"
+      ],
+      "answer": 3,
+      "explanation": "**Albert Einstein**, letter to Max Born (1926). Einstein’s objection to quantum mechanics being fundamentally random. Bohr reportedly answered: stop telling God what to do.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0883",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:einstein-dice",
+      "question": "**Albert Einstein**, letter to Max Born (1926). Which wording is right?",
+      "options": [
+        "God does not play chess.",
+        "God does not play dice.",
+        "God does play dice.",
+        "God does not throw coins."
+      ],
+      "answer": 1,
+      "explanation": "Einstein’s objection to quantum mechanics being fundamentally random. Bohr reportedly answered: stop telling God what to do.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0884",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:einstein-lame-blind",
+      "question": "Who said it?\n\n“Science without religion is lame, religion without science is blind.”",
+      "options": [
+        "Albert Einstein",
+        "Max Planck",
+        "Blaise Pascal",
+        "Niels Bohr"
+      ],
+      "answer": 0,
+      "explanation": "**Albert Einstein**, “Science and Religion” (1941). Einstein meant religion as aspiration towards truth, not a personal God. The structure echoes Kant: “thoughts without content are empty, intuitions without concepts are blind.”",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0885",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:einstein-lame-blind",
+      "question": "**Albert Einstein**, “Science and Religion” (1941). Which wording is right?",
+      "options": [
+        "Science without religion is blind, religion without science is lame.",
+        "Science without philosophy is lame, philosophy without science is blind.",
+        "Science without religion is lame, religion without science is blind.",
+        "Science without religion is empty, religion without science is blind."
+      ],
+      "answer": 2,
+      "explanation": "Einstein meant religion as aspiration towards truth, not a personal God. The structure echoes Kant: “thoughts without content are empty, intuitions without concepts are blind.”",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0886",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:planck-funerals",
+      "question": "Who said it?\n\n“A new scientific truth does not triumph by convincing its opponents, but rather because its opponents eventually die, and a new generation grows up that is familiar with it.”",
+      "options": [
+        "Thomas Kuhn",
+        "Max Planck",
+        "Albert Einstein",
+        "Karl Popper"
+      ],
+      "answer": 1,
+      "explanation": "**Max Planck**, *Scientific Autobiography* (1948). Usually shortened to “science advances one funeral at a time.” Thomas Kuhn’s *Structure of Scientific Revolutions* (1962) developed the idea, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0887",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:planck-funerals",
+      "question": "**Max Planck**, *Scientific Autobiography* (1948). Which wording is right?",
+      "options": [
+        "A new scientific truth does not triumph by convincing its supporters, but rather because its supporters eventually die, and a new generation grows up that rejects it.",
+        "A new scientific truth does not triumph by convincing the public, but rather because its opponents are eventually proven wrong by experiment.",
+        "A new scientific truth triumphs by convincing its opponents, and then a new generation grows up that takes it for granted.",
+        "A new scientific truth does not triumph by convincing its opponents, but rather because its opponents eventually die, and a new generation grows up that is familiar with it."
+      ],
+      "answer": 3,
+      "explanation": "Usually shortened to “science advances one funeral at a time.” Thomas Kuhn’s *Structure of Scientific Revolutions* (1962) developed the idea, which makes him tempting.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0888",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:megginson-adaptable",
+      "question": "Who said it?\n\n“It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change.”",
+      "options": [
+        "Charles Darwin",
+        "Herbert Spencer",
+        "Leon C. Megginson",
+        "Thomas Huxley"
+      ],
+      "answer": 2,
+      "explanation": "**Leon C. Megginson**, a 1963 speech paraphrasing *On the Origin of Species*. Endlessly quoted as Darwin, but it is a 1963 paraphrase by the management professor Leon Megginson. “Survival of the fittest” is Herbert Spencer’s phrase, which Darwin adopted later.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0889",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:megginson-adaptable",
+      "question": "**Leon C. Megginson**, a 1963 speech paraphrasing *On the Origin of Species*. Which wording is right?",
+      "options": [
+        "It is not the strongest of the species that survives, nor the most intelligent, but the one most responsive to change.",
+        "It is not the most responsive to change that survives, nor the most intelligent, but the strongest.",
+        "It is not the strongest of the species that survives, nor the most adaptable, but the most intelligent.",
+        "It is the strongest of the species that survives, and the most intelligent, but not the one most responsive to change."
+      ],
+      "answer": 0,
+      "explanation": "Endlessly quoted as Darwin, but it is a 1963 paraphrase by the management professor Leon Megginson. “Survival of the fittest” is Herbert Spencer’s phrase, which Darwin adopted later.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0890",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:feynman-fool-yourself",
+      "question": "Who said it?\n\n“The first principle is that you must not fool yourself, and you are the easiest person to fool.”",
+      "options": [
+        "Carl Sagan",
+        "Karl Popper",
+        "Albert Einstein",
+        "Richard Feynman"
+      ],
+      "answer": 3,
+      "explanation": "**Richard Feynman**, “Cargo Cult Science”, Caltech commencement (1974). Feynman on scientific integrity: “cargo cult” science imitates the form of science without the honesty. Very useful in ML when your eval looks suspiciously good.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0891",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:feynman-fool-yourself",
+      "question": "**Richard Feynman**, “Cargo Cult Science”, Caltech commencement (1974). Which wording is right?",
+      "options": [
+        "The first principle is that you must not fool others, and they are the easiest people to fool.",
+        "The first principle is that you must not fool yourself, and you are the easiest person to fool.",
+        "The first principle is that you must not trust yourself, and you are the hardest person to fool.",
+        "The first principle is that you must not fool yourself, and experts are the easiest people to fool."
+      ],
+      "answer": 1,
+      "explanation": "Feynman on scientific integrity: “cargo cult” science imitates the form of science without the honesty. Very useful in ML when your eval looks suspiciously good.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0892",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:sagan-extraordinary",
+      "question": "Who said it?\n\n“Extraordinary claims require extraordinary evidence.”",
+      "options": [
+        "Carl Sagan",
+        "Richard Feynman",
+        "Christopher Hitchens",
+        "Richard Dawkins"
+      ],
+      "answer": 0,
+      "explanation": "**Carl Sagan**, *Cosmos* (1980). The “Sagan standard”. Laplace said something similar around 1812. Hitchens’ razor is a different line: “What can be asserted without evidence can be dismissed without evidence.”",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0893",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:sagan-extraordinary",
+      "question": "**Carl Sagan**, *Cosmos* (1980). Which wording is right?",
+      "options": [
+        "Extraordinary claims require extraordinary courage.",
+        "Extraordinary evidence requires extraordinary claims.",
+        "Extraordinary claims require extraordinary evidence.",
+        "Ordinary claims require extraordinary evidence."
+      ],
+      "answer": 2,
+      "explanation": "The “Sagan standard”. Laplace said something similar around 1812. Hitchens’ razor is a different line: “What can be asserted without evidence can be dismissed without evidence.”",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0894",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:bohr-profound-truth",
+      "question": "Who said it?\n\n“The opposite of a correct statement is a false statement. But the opposite of a profound truth may well be another profound truth.”",
+      "options": [
+        "Werner Heisenberg",
+        "Niels Bohr",
+        "Albert Einstein",
+        "Ludwig Wittgenstein"
+      ],
+      "answer": 1,
+      "explanation": "**Niels Bohr**, recalled by his son Hans Bohr (1967). Bohr, who chose the yin-yang symbol for his coat of arms with the motto *contraria sunt complementa*, on complementarity beyond physics.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0895",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:bohr-profound-truth",
+      "question": "**Niels Bohr**, recalled by his son Hans Bohr (1967). Which wording is right?",
+      "options": [
+        "The opposite of a correct statement is a false statement. And the opposite of a profound truth is always a profound lie.",
+        "The opposite of a false statement is a correct statement. But the opposite of a profound lie may well be a profound truth.",
+        "The opposite of a correct statement is a profound truth. But the opposite of a false statement may well be another false statement.",
+        "The opposite of a correct statement is a false statement. But the opposite of a profound truth may well be another profound truth."
+      ],
+      "answer": 3,
+      "explanation": "Bohr, who chose the yin-yang symbol for his coat of arms with the motto *contraria sunt complementa*, on complementarity beyond physics.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0896",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:laplace-hypothesis",
+      "question": "Who said it?\n\n“Sire, I had no need of that hypothesis.”",
+      "options": [
+        "Isaac Newton",
+        "Joseph-Louis Lagrange",
+        "Pierre-Simon Laplace",
+        "Denis Diderot"
+      ],
+      "answer": 2,
+      "explanation": "**Pierre-Simon Laplace**, to Napoleon, asked why God is absent from his *Celestial Mechanics* (reported). Newton had needed God to correct the planets’ orbits now and then; Laplace showed the solar system is stable on its own. Lagrange reportedly replied: “Ah, but it is a fine hypothesis; it explains many things.”",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0897",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:laplace-hypothesis",
+      "question": "**Pierre-Simon Laplace**, to Napoleon, asked why God is absent from his *Celestial Mechanics* (reported). Which wording is right?",
+      "options": [
+        "Sire, I had no need of that hypothesis.",
+        "Sire, I had no proof of that hypothesis.",
+        "Sire, that hypothesis had no need of me.",
+        "Sire, I had no time for that hypothesis."
+      ],
+      "answer": 0,
+      "explanation": "Newton had needed God to correct the planets’ orbits now and then; Laplace showed the solar system is stable on its own. Lagrange reportedly replied: “Ah, but it is a fine hypothesis; it explains many things.”",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0898",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:oppenheimer-death",
+      "question": "Who said it?\n\n“Now I am become Death, the destroyer of worlds.”",
+      "options": [
+        "Albert Einstein",
+        "Enrico Fermi",
+        "Edward Teller",
+        "J. Robert Oppenheimer"
+      ],
+      "answer": 3,
+      "explanation": "**J. Robert Oppenheimer**, recalling the Trinity test of 1945, in a 1965 interview. Oppenheimer, who read Sanskrit, quoting the *Bhagavad Gita* (11.32), where Krishna reveals his universal form. The Gita’s word is often translated as “time” as well as “death”.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0899",
+      "deck": "science",
+      "collection": "quotes",
+      "group": "quote:oppenheimer-death",
+      "question": "**J. Robert Oppenheimer**, recalling the Trinity test of 1945, in a 1965 interview. Which wording is right?",
+      "options": [
+        "Now I have become Death, the creator of worlds.",
+        "Now I am become Death, the destroyer of worlds.",
+        "Now I am become Light, the destroyer of worlds.",
+        "Now I am become Time, the destroyer of men."
+      ],
+      "answer": 1,
+      "explanation": "Oppenheimer, who read Sanskrit, quoting the *Bhagavad Gita* (11.32), where Krishna reveals his universal form. The Gita’s word is often translated as “time” as well as “death”.",
+      "created": "2026-12-16"
+    },
+    {
+      "id": "q0900",
+      "deck": "politics",
+      "collection": "quotes",
+      "group": "quote:zhou-too-early",
+      "question": "Zhou Enlai’s famous “It is too early to say” (1972) is quoted as proof of Chinese long-term thinking. What was he actually asked about?",
+      "options": [
+        "The French Revolution of 1789",
+        "The May 1968 protests in France",
+        "The Chinese Revolution of 1949",
+        "The American Revolution of 1776"
+      ],
+      "answer": 1,
+      "explanation": "Diplomat Chas Freeman, Nixon’s interpreter, said in 2011 that Zhou understood the question as being about the recent 1968 protests, not 1789. The “wise long view” reading is a happy misunderstanding.",
       "created": "2026-12-16"
     }
   ]
