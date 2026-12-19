@@ -21,9 +21,9 @@ if (!Array.isArray(data.questions)) {
   data.questions = [];
 }
 
-// Optional "collections": [{ id, title }]. The first is the main one; questions
-// without a "collection" field belong to it.
-const collections = data.collections ?? [{ id: 'main', title: 'Main' }];
+// "collections": [{ id, title, showDecks? }]. There is no default collection:
+// every question names one.
+const collections = data.collections;
 const collectionIds = new Set();
 if (!Array.isArray(collections) || !collections.length) err('root', '"collections" must be a non-empty array');
 else collections.forEach((c, i) => {
@@ -31,6 +31,8 @@ else collections.forEach((c, i) => {
   else if (collectionIds.has(c.id)) err('root', `duplicate collection ${c.id}`);
   else collectionIds.add(c.id);
   if (!c || typeof c.title !== 'string' || !c.title.trim()) err('root', `collections[${i}].title must be a non-empty string`);
+  if (c && c.showDecks !== undefined && typeof c.showDecks !== 'boolean') err('root', `collections[${i}].showDecks must be true or false`);
+  for (const k of Object.keys(c || {})) if (!['id', 'title', 'showDecks'].includes(k)) err('root', `collections[${i}] has unknown field "${k}"`);
 });
 
 const ALLOWED = new Set(['id', 'deck', 'collection', 'group', 'question', 'image', 'options', 'answer', 'explanation', 'created']);
@@ -49,7 +51,7 @@ data.questions.forEach((q, i) => {
 
   if (!nonEmpty(q.deck)) err(where, '"deck" must be a non-empty string');
   if (!nonEmpty(q.question)) err(where, '"question" must be a non-empty string');
-  if (q.collection !== undefined && !collectionIds.has(q.collection)) err(where, `"collection" must be one of: ${[...collectionIds].join(', ')}`);
+  if (!collectionIds.has(q.collection)) err(where, `"collection" must be one of: ${[...collectionIds].join(', ')}`);
   if (q.group !== undefined && !nonEmpty(q.group)) err(where, '"group" must be a non-empty string');
   if (q.image !== undefined && !(typeof q.image === 'string' && /^https:\/\/\S+$/.test(q.image))) err(where, '"image" must be an https URL');
   if (!nonEmpty(q.explanation)) err(where, '"explanation" must be a non-empty string');

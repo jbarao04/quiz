@@ -9,11 +9,12 @@ import { emptyStats, applyTestResult } from '../stats.js';
 import { load, save, remove, KEYS } from '../storage.js';
 import * as gh from '../github.js';
 import { renderRich } from '../render.js';
-import { questions, byId, mainCollection, collectionOf, collectionTitle, hiddenSet, getTest, saveTest, TEST_FORMAT } from '../data.js';
+import { questions, byId, collectionOf, collectionTitle, collectionById, showsDecks, resolveCollection, hiddenSet, getTest, saveTest, TEST_FORMAT } from '../data.js';
 import { go } from '../router.js';
 import { esc, render, topbar, toast, icon, confetti, zoomImage, sendQueued } from '../ui.js';
 
-export function startTest(collection = mainCollection()) {
+export function startTest(collection) {
+  if (!collectionById(collection)) return toast('Pick a deck first.');
   const running = getTest();
   if (running && running.collection !== collection) {
     if (!confirm(`A ${collectionTitle(running.collection)} test is in progress. Discard it and start a ${collectionTitle(collection)} test?`)) return;
@@ -60,7 +61,7 @@ export function showTest() {
       <span class="combo zero" aria-label="Question number">${t.index + 1}/${n}</span>
     </header>
     <article class="card round-card">
-      ${collectionOf(q) === mainCollection() ? `<div class="deck">${esc(q.deck)}</div>` : '' /* in other collections the deck (e.g. a movement) can give the answer away */}
+      ${showsDecks(collectionOf(q)) ? `<div class="deck">${esc(q.deck)}</div>` : '' /* elsewhere the deck (e.g. a movement) can give the answer away */}
       ${questionImage(q.image)}
       <div class="question rich">${renderRich(q.question)}</div>
     </article>
@@ -181,9 +182,10 @@ export function showResults() {
   const wrong = r.items.filter((i) => !i.correct);
   const right = r.items.filter((i) => i.correct);
   const burst = r.fresh && (r.records.length || r.passed);
+  const coll = resolveCollection(r.collection, r.items.map((i) => i.id));
 
   render(`
-    ${topbar(r.collection && r.collection !== mainCollection() ? `Results · ${collectionTitle(r.collection)}` : 'Results')}
+    ${topbar(coll ? `Results · ${collectionTitle(coll)}` : 'Results')}
     <section class="score ${r.passed ? 'pass' : 'fail'}">
       <div class="score-num">${r.correct}<span>/ ${r.total}</span></div>
       <div class="verdict">${r.passed ? 'Passed' : 'Failed'}</div>
@@ -192,11 +194,11 @@ export function showResults() {
     </section>
     ${r.records.length ? `<section class="records">${r.records.map((x) => `<div class="record">${esc(x.label)}</div>`).join('')}</section>` : ''}
     <div class="results-actions">
-      <button class="btn primary" data-action="start" data-collection="${esc(r.collection || mainCollection())}">New test</button>
+      <button class="btn primary" data-action="start" data-collection="${esc(coll)}">New test</button>
     </div>
     ${wrong.length ? `<h2 class="section-title">Wrong (${wrong.length})</h2>${wrong.map((i) => reviewItem(i, hidden, true)).join('')}` : ''}
     ${right.length ? `<h2 class="section-title">Correct (${right.length})</h2>${right.map((i) => reviewItem(i, hidden, false)).join('')}` : ''}
-    <div class="results-actions"><button class="btn primary" data-action="start" data-collection="${esc(r.collection || mainCollection())}">New test</button></div>
+    <div class="results-actions"><button class="btn primary" data-action="start" data-collection="${esc(coll)}">New test</button></div>
   `, 'results');
 
   if (burst) confetti(r.records.length ? 40 : 18);

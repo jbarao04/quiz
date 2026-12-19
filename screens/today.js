@@ -1,5 +1,6 @@
 // Today: streak and level chip, the daily-goal ring, one big Start round (or
 // Continue round / Done for today), then Exam, Review mistakes and the outbox note.
+// No collection is the default: Start round and Exam open a sheet to pick one.
 
 import { CONFIG } from '../config.js';
 import { todayKey, daysBetween, addDays } from '../dates.js';
@@ -8,9 +9,10 @@ import { emptyStats, currentDayStreak } from '../stats.js';
 import { loadGame, levelFor, xpVsYesterday } from '../game.js';
 import { load, remove, KEYS } from '../storage.js';
 import * as gh from '../github.js';
-import { questions, loadProblem, mainCollection, collectionTitle, visibleQuestions, hiddenSet, getTest } from '../data.js';
-import { esc, render, icon, largeTitle, tabbar, group, row } from '../ui.js';
-import { getRound, roundSizeFor, canPractice } from './round.js';
+import { questions, loadProblem, collections, collectionTitle, visibleQuestions, hiddenSet, getTest } from '../data.js';
+import { esc, render, icon, largeTitle, tabbar, group, row, sheet } from '../ui.js';
+import { getRound, roundSizeFor, canPractice, scopeTitle } from './round.js';
+import { collectionIcon } from './decks.js';
 
 const SECONDS_PER_ANSWER = 12;
 const RING_KEY = 'quiz.ringShown'; // sessionStorage: { day, answers } last drawn, so the ring grows from there
@@ -54,38 +56,67 @@ function beatYesterday(game, today) {
   return yesterday ? '<span class="behind">Level with yesterday</span>' : '';
 }
 
-// The main round button: Continue round, Start round, or Done for today.
-function roundCta({ round, main, counts }) {
+// Per collection: round size right now, again + due count, visible pool size.
+function collectionState(progress, today) {
+  return collections.map((c) => {
+    const scope = { kind: 'collection', id: c.id };
+    const pool = visibleQuestions(c.id);
+    const due = Object.values(deckCounts(pool, progress, today)).reduce((n, x) => n + x.again + x.due, 0);
+    return { c, scope, size: roundSizeFor(scope), due, pool: pool.length };
+  });
+}
+
+// The main round button: Continue round, Start round (opens the deck picker), or Done for today.
+function roundCta({ round, state }) {
   if (round) {
-    const where = round.scope?.kind === 'mistakes' ? 'Mistakes · '
-      : round.scope?.kind === 'deck' ? `${esc(round.scope.id)} · `
-      : round.scope?.id && round.scope.id !== main ? `${esc(collectionTitle(round.scope.id))} · ` : '';
+    const where = round.scope ? `${esc(scopeTitle(round.scope))} · ` : '';
     return `<button class="btn primary cta" data-action="go" data-to="round" data-dir="push">Continue round<small>${where}${round.cleared} / ${round.total} answered${round.practice ? ' · practice' : ''}</small></button>`;
   }
-  const scope = { kind: 'collection', id: main };
-  const size = roundSizeFor(scope);
-  if (size) {
-    const due = Object.values(counts).reduce((n, c) => n + c.again + c.due, 0);
-    return `<button class="btn primary cta" data-action="round-start" data-kind="collection" data-id="${esc(main)}">Start round<small>${size} question${size > 1 ? 's' : ''} · ${due} due</small></button>`;
+  if (state.some((s) => s.size)) {
+    const due = state.reduce((n, s) => n + s.due, 0);
+    return `<button class="btn primary cta" data-action="pick-round">Start round<small>Choose a deck${due ? ` · ${due} due` : ''}</small></button>`;
   }
-  const practice = canPractice(scope);
+  const practice = state.some((s) => canPractice(s.scope));
   return `
     <section class="done-card">
       <div class="done-head"><span class="done-check" aria-hidden="true">✓</span><span><b>Done for today</b><small>Congratulations! You've finished everything for now.</small></span></div>
-      ${practice ? `<button class="btn ghost cta" data-action="round-practice-anyway" data-kind="collection" data-id="${esc(main)}">Practice anyway<small>No box changes, practice XP only</small></button>` : ''}
+      ${practice ? '<button class="btn ghost cta" data-action="pick-practice">Practice anyway<small>Choose a deck · no box changes, practice XP only</small></button>' : ''}
     </section>`;
+}
+
+// Deck picker sheet. kind: 'round' | 'practice' | 'exam'.
+function pick(kind) {
+  const state = collectionState(load(KEYS.progress, {}), todayKey());
+  const rows = state.map(({ c, scope, size, due, pool }) => {
+    const ico = collectionIcon(c);
+    const base = { icon: ico.glyph, iconBg: ico.bg, title: c.title };
+    if (kind === 'exam') {
+      return row({ ...base, sub: pool ? `${Math.min(CONFIG.testSize, pool)} questions` : 'No questions yet', action: 'start', attrs: `data-collection="${esc(c.id)}"${pool ? '' : ' disabled'}` });
+    }
+    if (kind === 'practice') {
+      const ok = canPractice(scope);
+      return row({ ...base, sub: ok ? 'Questions answered today' : 'Nothing answered today', action: 'round-practice-anyway', attrs: `data-kind="collection" data-id="${esc(c.id)}"${ok ? '' : ' disabled'}` });
+    }
+    return row({ ...base, sub: size ? `${size} question${size > 1 ? 's' : ''} · ${due} due` : 'Done for today', action: 'round-start', attrs: `data-kind="collection" data-id="${esc(c.id)}"` });
+  });
+  const title = { round: 'Start a round', practice: 'Practice anyway', exam: 'Start an exam' }[kind];
+  const foot = kind === 'exam' ? `Pass with ≤ ${CONFIG.passMaxWrong} wrong.` : kind === 'practice' ? 'No box changes, practice XP only.' : '';
+  sheet(`
+    <h2 class="sheet-title">${title}</h2>
+    ${group(rows, { foot })}
+    <div class="sheet-actions"><button class="btn ghost" data-action="sheet-dismiss">Cancel</button></div>
+  `, { closeOnAction: true, label: title });
 }
 
 export function showToday() {
   const today = todayKey();
-  const main = mainCollection();
   const progress = load(KEYS.progress, {});
   const game = loadGame(load(KEYS.game), progress);
   const stats = { ...emptyStats(), ...load(KEYS.stats, {}) };
   const round = getRound({ quiet: true });
   const test = getTest();
   const last = load(KEYS.lastResult, null);
-  const counts = deckCounts(visibleQuestions(main), progress, today);
+  const state = collectionState(progress, today);
 
   // Chip: streak (❄️ when freezes are keeping it alive) and level.
   const streak = currentDayStreak(stats, today, game.freezes);
@@ -103,16 +134,16 @@ export function showToday() {
     ? `answers today · ~${Math.max(1, Math.ceil((remaining * SECONDS_PER_ANSWER) / 60))} min left`
     : '<span class="reached">Goal reached 🎉</span>';
 
-  // Exam row (main collection, or the exam in progress anywhere).
-  const mainPool = visibleQuestions(main).length;
+  // Exam row: the exam in progress, or the picker.
+  const anyPool = state.some((s) => s.pool);
   const examRow = test
     ? row({
       icon: icon.exam, title: 'Continue exam', action: 'continue',
-      sub: `${test.collection !== main ? collectionTitle(test.collection) + ' · ' : ''}${test.items.filter((i) => i.chosen != null).length} / ${test.items.length} answered`,
+      sub: `${collectionTitle(test.collection)} · ${test.items.filter((i) => i.chosen != null).length} / ${test.items.length} answered`,
     })
     : row({
-      icon: icon.exam, title: 'Exam', action: 'start', attrs: `data-collection="${esc(main)}"${mainPool ? '' : ' disabled'}`,
-      sub: `${Math.min(CONFIG.testSize, mainPool)} questions · pass with ≤ ${CONFIG.passMaxWrong} wrong`,
+      icon: icon.exam, title: 'Exam', action: 'pick-exam', attrs: anyPool ? '' : 'disabled',
+      sub: `Choose a deck · ${CONFIG.testSize} questions · pass with ≤ ${CONFIG.passMaxWrong} wrong`,
     });
   const mistakes = mistakeIds({ questions, progress, hidden: [...hiddenSet()], today, practice: false, limit: Infinity }).length;
   const mistakesRow = mistakes
@@ -130,7 +161,7 @@ export function showToday() {
         ${beatYesterday(game, today)}
       </div>
     </section>
-    ${roundCta({ round, main, counts })}
+    ${roundCta({ round, state })}
     ${group([examRow, mistakesRow], {
       foot: test ? '<button class="link-btn inline danger" data-action="abandon">Discard the exam in progress</button>' : '',
     })}
@@ -150,6 +181,10 @@ export function showToday() {
 }
 
 export const actions = {
+  'pick-round': () => pick('round'),
+  'pick-practice': () => pick('practice'),
+  'pick-exam': () => pick('exam'),
+  'sheet-dismiss': () => {}, // the sheet closes itself (closeOnAction)
   abandon: () => {
     if (confirm('Discard the exam in progress? Nothing from it will be counted.')) { remove(KEYS.currentTest); showToday(); }
   },

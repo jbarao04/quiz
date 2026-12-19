@@ -32,12 +32,23 @@ When the owner says **"process the question inbox"**, do exactly this:
      doubled: `"$\\hat{y}$"`. Write a literal dollar sign as `\\$` in JSON.
      `**bold**`, `*italic*` and `` `code` `` also work.
    - `deck` comes from the note's `Deck:` line; if it says `(none)`, pick a short
-     lowercase tag that fits (`ml`, `math`, `facts`, `work`, …).
-   - **Collections.** `questions.json` has a `collections` list; the first (`main`) is
-     the work deck on the home screen, the others are under "More decks". A question
-     without `collection` is in `main`. If a note is about paintings or art (or its
-     deck is an art movement), add `"collection": "paintings"` and use the movement
-     slug as `deck` (`impressionism`, `baroque`, …).
+     lowercase tag that fits the collection's existing decks (`transformers`,
+     `inference`, `post-training`, …).
+   - **Collections.** Every question has a `collection`, one of the ids in the
+     `collections` list. There is no default: the app asks which collection to study.
+     - `llm` (Transformers & LLMs): architecture, training, post-training (RLHF, DPO,
+       GRPO, RLVR), inference and serving, scaling numbers.
+     - `paintings`: if a note is about paintings or art (or its deck is an art
+       movement), use the movement slug as `deck` (`impressionism`, `baroque`, …).
+     - `quotes`: quotations.
+     - `unsorted`: a holding area for older math, probability, classic ML and
+       generic RL questions, waiting to be split into Math and RL collections.
+       Don't add new questions to it.
+     - If a note fits none of these (for example math or RL before those collections
+       exist), don't guess: comment on the issue asking where it should go.
+   - A collection with `"showDecks": true` shows deck names on cards and lets each
+     deck be studied alone. Leave it off when a deck name gives the answer away
+     (paintings: the movement; quotes: the era).
    - Optional `image`: an https URL shown above the question (use a Wikimedia
      thumbnail, `.../960px-...`). Optional `group`: questions with the same group
      (e.g. several about one painting, `art:<key>`) never appear in the same test.

@@ -1,6 +1,7 @@
-// Decks: Anki's deck list as iOS grouped lists. Main decks start a round of that
-// deck; other collections open their collection page (mastery, Round, Exam and a
-// read-only deck list: there a deck name such as a movement can give the answer away).
+// Decks: every collection as an iOS grouped list. A collection opens its page
+// (mastery, Round, Exam and its decks). Where the collection shows deck names,
+// a deck row starts a round of just that deck; elsewhere the list is read-only,
+// since a deck name such as a movement can give the answer away.
 
 import { CONFIG } from '../config.js';
 import { todayKey } from '../dates.js';
@@ -8,17 +9,19 @@ import { deckCounts } from '../scheduler.js';
 import { masteryOf } from '../stats.js';
 import { loadGame, newLeft } from '../game.js';
 import { load, KEYS } from '../storage.js';
-import { collections, mainCollection, collectionTitle, visibleQuestions, getTest } from '../data.js';
+import { collections, showsDecks, visibleQuestions, getTest } from '../data.js';
 import { go } from '../router.js';
 import { esc, render, icon, largeTitle, topbar, tabbar, group, row } from '../ui.js';
 import { getRound, roundSizeFor } from './round.js';
 
 // Icon tile per known collection; others get their initial.
 const COLLECTION_ICONS = {
+  llm: { glyph: '✦', bg: '#3d4fd1' },
+  unsorted: { glyph: '∑', bg: '#7a8290' },
   paintings: { glyph: '🖼', bg: '#b4693a' },
   quotes: { glyph: '❝', bg: '#5c6b7a' },
 };
-const collectionIcon = (c) => COLLECTION_ICONS[c.id] || { glyph: esc(c.title.slice(0, 1).toUpperCase()), bg: 'var(--accent)' };
+export const collectionIcon = (c) => COLLECTION_ICONS[c.id] || { glyph: esc(c.title.slice(0, 1).toUpperCase()), bg: 'var(--accent)' };
 
 let openId = null; // collection shown on the collection page
 
@@ -44,18 +47,8 @@ export function showDecks() {
   const today = todayKey();
   const progress = load(KEYS.progress, {});
   const game = loadGame(load(KEYS.game), progress);
-  const main = mainCollection();
-  const counts = deckCounts(visibleQuestions(main), progress, today);
-  const allowance = newLeft(game, today, main);
-  const decks = Object.keys(counts).sort(byName);
 
-  const mainRows = decks.map((d) => row({
-    title: d, action: 'round-start',
-    attrs: `data-kind="deck" data-id="${esc(d)}" aria-label="${esc(d)}: ${countsLabel(counts[d], allowance)}"`,
-    right: `${countsHtml(counts[d], allowance)}<span class="chev" aria-hidden="true">›</span>`,
-  }));
-
-  const others = collections.slice(1).map((c) => {
+  const rows = collections.map((c) => {
     const pool = visibleQuestions(c.id);
     const m = masteryOf(pool, progress);
     const total = sum(deckCounts(pool, progress, today));
@@ -70,18 +63,14 @@ export function showDecks() {
 
   render(`
     ${largeTitle('Decks', `<button class="plus-btn" data-action="go" data-to="add" data-dir="push" aria-label="Add question">${icon.plus}</button>`)}
-    ${group(mainRows.length ? mainRows : [row({ title: 'No questions yet', sub: 'Add one with +' })], {
-      title: collectionTitle(main), aside: legend(true),
-      foot: 'Tap a deck for a round of just that deck.',
-    })}
-    ${others.length ? group(others, { title: 'More decks' }) : ''}
+    ${group(rows.length ? rows : [row({ title: 'No questions yet', sub: 'Add one with +' })])}
     ${tabbar('decks')}
   `, 'decks');
 }
 
 export function showCollection() {
   const c = collections.find((x) => x.id === openId);
-  if (!c || c.id === mainCollection()) return go('decks');
+  if (!c) return go('decks');
   const today = todayKey();
   const progress = load(KEYS.progress, {});
   const game = loadGame(load(KEYS.game), progress);
@@ -104,9 +93,14 @@ export function showCollection() {
     ? `<button class="btn ghost" data-action="continue">Continue exam<small>${test.items.filter((i) => i.chosen != null).length} / ${test.items.length} answered</small></button>`
     : `<button class="btn ghost" data-action="start" data-collection="${esc(c.id)}" ${pool.length ? '' : 'disabled'}>Exam<small>${Math.min(CONFIG.testSize, pool.length)} questions</small></button>`;
 
-  const deckRows = Object.keys(counts).sort(byName).map((d) => row({
-    title: deckName(d), right: countsHtml(counts[d], allowance),
-  }));
+  const open = showsDecks(c.id);
+  const deckRows = Object.keys(counts).sort(byName).map((d) => (open
+    ? row({
+      title: deckName(d), action: 'round-start',
+      attrs: `data-kind="deck" data-id="${esc(d)}" data-collection="${esc(c.id)}" aria-label="${esc(deckName(d))}: ${countsLabel(counts[d], allowance)}"`,
+      right: `${countsHtml(counts[d], allowance)}<span class="chev" aria-hidden="true">›</span>`,
+    })
+    : row({ title: deckName(d), right: countsHtml(counts[d], allowance) })));
 
   render(`
     ${topbar(c.title, { backTo: 'decks' })}
@@ -121,7 +115,7 @@ export function showCollection() {
       <div class="bar" role="progressbar" aria-label="Mastered" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${m.pct}"><div style="width:${m.pct}%"></div></div>
     </section>
     <div class="coll-actions">${roundBtn}${examBtn}</div>
-    ${group(deckRows, { title: 'Decks', aside: legend(false) })}
+    ${group(deckRows, { title: 'Decks', aside: legend(open), foot: open ? 'Tap a deck for a round of just that deck.' : '' })}
     ${tabbar('decks')}
   `, 'collection');
 }

@@ -17,7 +17,7 @@ import {
 import { load, save, remove, KEYS } from '../storage.js';
 import * as gh from '../github.js';
 import { renderRich } from '../render.js';
-import { questions, byId, hiddenSet, mainCollection, collectionOf, collectionTitle, visibleQuestions } from '../data.js';
+import { questions, byId, hiddenSet, collectionOf, collectionTitle, showsDecks, resolveCollection, visibleQuestions } from '../data.js';
 import { go, current } from '../router.js';
 import { esc, render, icon, sheet, overlay, banner, confetti, toast, sendQueued } from '../ui.js';
 import { play, haptic } from '../sound.js';
@@ -34,19 +34,31 @@ let closeDone = null; // closes the open "Done for today" sheet
 
 // ---------------------------------------------------------------- scopes
 
+// Scopes: { kind: 'collection', id }, { kind: 'deck', id: deck, collection }, { kind: 'mistakes' }.
+// Deck scopes saved before decks carried their collection match the deck name anywhere.
+const deckMatch = (scope, q) => q.deck === scope.id && (!scope.collection || collectionOf(q) === scope.collection);
+
 // The collection a scope draws new questions from (null: no new questions).
-const scopeCollection = (scope) => (scope.kind === 'collection' ? scope.id : scope.kind === 'deck' ? mainCollection() : null);
+function scopeCollection(scope) {
+  if (scope.kind === 'collection') return scope.id;
+  if (scope.kind === 'deck') return scope.collection ?? collectionOf(questions.find((q) => deckMatch(scope, q)));
+  return null;
+}
 
 function scopeQuestions(scope) {
   if (scope.kind === 'collection') return questions.filter((q) => collectionOf(q) === scope.id);
-  if (scope.kind === 'deck') return questions.filter((q) => collectionOf(q) === mainCollection() && q.deck === scope.id);
+  if (scope.kind === 'deck') return questions.filter((q) => deckMatch(scope, q));
   return questions;
 }
 
-const scopeTitle = (scope) => (scope.kind === 'mistakes' ? 'Mistakes' : scope.kind === 'deck' ? scope.id : collectionTitle(scope.id));
+export const scopeTitle = (scope) => (scope.kind === 'mistakes' ? 'Mistakes' : scope.kind === 'deck' ? scope.id.replace(/-/g, ' ') : collectionTitle(scope.id));
 
-const scopeFrom = (el) => (el.dataset.kind === 'mistakes' ? { kind: 'mistakes' } : { kind: el.dataset.kind, id: el.dataset.id });
-const scopeAttrs = (scope) => `data-kind="${esc(scope.kind)}"${scope.id ? ` data-id="${esc(scope.id)}"` : ''}`;
+const scopeFrom = (el) => {
+  const { kind, id, collection } = el.dataset;
+  if (kind === 'mistakes') return { kind };
+  return kind === 'deck' ? { kind, id, collection } : { kind, id };
+};
+const scopeAttrs = (scope) => `data-kind="${esc(scope.kind)}"${scope.id ? ` data-id="${esc(scope.id)}"` : ''}${scope.collection ? ` data-collection="${esc(scope.collection)}"` : ''}`;
 
 // Size of a new (non-practice) round of a collection or deck right now; 0 means
 // "Done for today". Mirrors buildRound: every visible question not answered
@@ -141,6 +153,10 @@ export function getRound({ quiet = true } = {}) {
   const hidden = hiddenSet();
   let round = pruneRound(saved, (id) => byId.has(id) && !hidden.has(id));
   if (!round) { remove(KEYS.currentRound); return null; }
+  if (round.scope?.kind === 'collection') {
+    const id = resolveCollection(round.scope.id, Object.keys(round.items));
+    if (id !== round.scope.id) round = { ...round, scope: { ...round.scope, id } }; // a round of the old "main" collection
+  }
   if (round.feedback) round = advance(round);
   if (isDone(round)) {
     finishRound(round);
@@ -171,7 +187,7 @@ export function showRound(enter = false) {
     </header>
     <div id="crit-slot" class="crit-slot"></div>
     <article class="card round-card${enter ? ' enter' : ''}" data-action="round-hold">
-      ${collectionOf(q) === mainCollection() ? `<div class="deck">${esc(q.deck)}</div>` : '' /* elsewhere the deck can give the answer away */}
+      ${showsDecks(collectionOf(q)) ? `<div class="deck">${esc(q.deck)}</div>` : '' /* elsewhere the deck can give the answer away */}
       ${questionImage(q.image)}
       <div class="question rich">${renderRich(q.question)}</div>
     </article>
@@ -504,7 +520,7 @@ function openChest() {
   if (slot) slot.innerHTML = chestReveal(end.chest);
 }
 
-const sameScope = (a, b) => a?.kind === b.kind && (a.id ?? null) === (b.id ?? null);
+const sameScope = (a, b) => a?.kind === b.kind && (a.id ?? null) === (b.id ?? null) && (a.collection ?? null) === (b.collection ?? null);
 
 // Start a round from a tap on Today, Decks or a collection page without ever
 // silently replacing a round in progress: the same scope (and practice flag)
@@ -526,7 +542,8 @@ function startFromTap(scope, { practice = false } = {}) {
 // finalized there, so this never needs to ask.
 function again(practice) {
   stopCelebrations();
-  const scope = end?.scope ?? { kind: 'collection', id: mainCollection() };
+  const scope = end?.scope;
+  if (!scope) return go('today', { dir: 'pop' });
   if (startRound(scope, { practice })) return;
   end = { kind: 'empty', scope };
   showRoundEnd();
