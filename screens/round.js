@@ -504,6 +504,26 @@ function openChest() {
   if (slot) slot.innerHTML = chestReveal(end.chest);
 }
 
+const sameScope = (a, b) => a?.kind === b.kind && (a.id ?? null) === (b.id ?? null);
+
+// Start a round from a tap on Today, Decks or a collection page without ever
+// silently replacing a round in progress: the same scope (and practice flag)
+// continues it; another scope asks first, and Cancel keeps it. True when handled
+// (started, continued or cancelled); false only when there is nothing to start.
+function startFromTap(scope, { practice = false } = {}) {
+  const saved = getRound({ quiet: true });
+  if (saved) {
+    if (sameScope(saved.scope, scope) && !!saved.practice === practice) {
+      go('round', { dir: 'push' });
+      return true;
+    }
+    if (!confirm(`A round is in progress (${saved.cleared} / ${saved.total} answered). Discard it and start a new one?`)) return true;
+  }
+  return startRound(scope, { practice });
+}
+
+// Another round / Practice anyway on the end screen: the last round is already
+// finalized there, so this never needs to ask.
 function again(practice) {
   stopCelebrations();
   const scope = end?.scope ?? { kind: 'collection', id: mainCollection() };
@@ -517,11 +537,11 @@ function again(practice) {
 export const actions = {
   'round-start': (el) => {
     const scope = scopeFrom(el);
-    if (!startRound(scope)) doneForToday(scope);
+    if (!startFromTap(scope)) doneForToday(scope);
   },
   'round-practice-anyway': (el) => {
     closeDoneSheet();
-    if (!startRound(scopeFrom(el), { practice: true })) toast('Nothing to practise yet.');
+    if (!startFromTap(scopeFrom(el), { practice: true })) toast('Nothing to practise yet.');
   },
   'round-sheet-close': () => closeDoneSheet(),
   'round-answer': (el) => answer(Number(el.dataset.pos)),
