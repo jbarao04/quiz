@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyAnswer, isDue, buildTest, shuffle, maxWrongFor } from '../scheduler.js';
+import { applyAnswer, isDue, buildTest, buildRound, shuffle, maxWrongFor } from '../scheduler.js';
 import { applyTestResult, emptyStats, currentDayStreak, masteryOf } from '../stats.js';
 import { daysBetween, addDays } from '../dates.js';
 import { CONFIG } from '../config.js';
@@ -221,4 +221,44 @@ test('buildTest: group rule gives way when the pool is too small', () => {
   const pool = Array.from({ length: 12 }, (_, i) => ({ id: 'q' + String(i + 1).padStart(4, '0'), deck: 'd', group: 'g' + (i % 2) }));
   const ids = buildTest({ questions: pool, today: T, rng: seeded() });
   assert.equal(ids.length, 12);
+});
+
+const deckQs = (n, start = 1) => qs(n, start).map((q, i) => ({ ...q, deck: 'd' + (i % 3) }));
+
+test('buildRound: skips questions answered today', () => {
+  const questions = deckQs(20);
+  const progress = {};
+  for (const q of questions.slice(0, 10)) progress[q.id] = entry(2, T);
+  const done = new Set(questions.slice(0, 10).map((q) => q.id));
+  const ids = buildRound({ questions, progress, today: T, newLeft: 20, rng: seeded(3) });
+  assert.ok(ids.length > 0);
+  assert.ok(ids.every((id) => !done.has(id)));
+});
+
+test('buildRound: new questions capped by newLeft', () => {
+  const questions = deckQs(30);
+  const ids = buildRound({ questions, progress: {}, today: T, newLeft: 3, rng: seeded(4) });
+  assert.equal(ids.length, 3);
+});
+
+test('buildRound: at most newPerRound new', () => {
+  const questions = deckQs(30);
+  const ids = buildRound({ questions, progress: {}, today: T, newLeft: 20, rng: seeded(5) });
+  assert.equal(ids.length, CONFIG.newPerRound);
+});
+
+test("buildRound: practice only uses today's questions", () => {
+  const questions = deckQs(40);
+  const progress = {};
+  for (const q of questions.slice(0, 20)) progress[q.id] = entry(2, T);
+  const todayIds = new Set(questions.slice(0, 20).map((q) => q.id));
+  const ids = buildRound({ questions, progress, today: T, newLeft: 20, practice: true, rng: seeded(6) });
+  assert.ok(ids.length > 0 && ids.length <= CONFIG.roundSize);
+  assert.ok(ids.every((id) => todayIds.has(id)));
+});
+
+test('buildRound: empty when everything was answered today and not practice', () => {
+  const questions = deckQs(10);
+  const progress = Object.fromEntries(questions.map((q) => [q.id, entry(2, T)]));
+  assert.deepEqual(buildRound({ questions, progress, today: T, newLeft: 20, rng: seeded(7) }), []);
 });

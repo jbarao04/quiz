@@ -143,6 +143,29 @@ export function buildTest({ questions, progress = {}, hidden = [], today, rng = 
   return shuffle([...picked], rng);
 }
 
+// Picks the question ids for one round (a short, instant-feedback session).
+//
+// Normal: questions already answered today are left out (once a day), and at most
+// min(config.newPerRound, newLeft) new questions join, chosen deck-mixed.
+// Practice: only today's questions, never new ones.
+// Returns [] when nothing is left ("Done for today").
+export function buildRound({ questions, progress = {}, hidden = [], today, newLeft, practice = false, rng = Math.random, config = CONFIG }) {
+  const hiddenSet = new Set(hidden);
+  const visible = questions.filter((q) => !hiddenSet.has(q.id));
+  const answeredToday = (q) => progress[q.id]?.lastSeen === today;
+  let pool, allowed = 0;
+  if (practice) {
+    pool = visible.filter(answeredToday);
+  } else {
+    const fresh = visible.filter((q) => !progress[q.id]);
+    allowed = Math.max(0, Math.min(config.newPerRound, newLeft));
+    const chosen = new Set(mixDecks(fresh, rng).slice(0, allowed).map((q) => q.id));
+    pool = visible.filter((q) => (progress[q.id] ? !answeredToday(q) : chosen.has(q.id)));
+  }
+  if (!pool.length) return [];
+  return buildTest({ questions: pool, progress, today, rng, config: { ...config, testSize: config.roundSize, newPerTest: allowed } });
+}
+
 // Allowed wrong answers for a test of `total` questions.
 export function maxWrongFor(total, config = CONFIG) {
   return Math.floor((total * config.passMaxWrong) / config.testSize);
