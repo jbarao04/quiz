@@ -17,3 +17,6 @@ desktop.ini
 .idea/
 node_modules/
 .claude/
+
+# Brainstorm mockups
+.superpowers/
