@@ -5,7 +5,7 @@
 
 import { CONFIG, MAX_BOX } from '../config.js';
 import { todayKey } from '../dates.js';
-import { applyAnswer, buildRound, mistakeIds } from '../scheduler.js';
+import { applyAnswer, buildRound, mistakeIds, countsFor } from '../scheduler.js';
 import { emptyStats, applyRoundDone, masteryOf } from '../stats.js';
 import {
   createRound, currentId, answerRound, advance, addXp, isDone, dropId, pruneRound, summary,
@@ -29,6 +29,7 @@ let cur = null; // the round on screen (also saved under KEYS.currentRound)
 let advanceTimer = null;
 let closeSheet = null;
 let end = null; // { kind: 'end', … } after a round, or { kind: 'empty', scope } for "Done for today"
+let celebrationTimers = [];
 
 // ---------------------------------------------------------------- scopes
 
@@ -53,7 +54,7 @@ export function startRound(scope, { practice = false } = {}) {
   let game = loadGame(load(KEYS.game), progress);
   const collection = scopeCollection(scope);
   const ids = scope.kind === 'mistakes'
-    ? mistakeIds({ questions, progress, hidden, today })
+    ? mistakeIds({ questions, progress, hidden, today, practice })
     : buildRound({
       questions: scopeQuestions(scope), progress, hidden, today, practice,
       newLeft: collection && !practice ? newLeft(game, today, collection) : 0,
@@ -66,7 +67,9 @@ export function startRound(scope, { practice = false } = {}) {
     save(KEYS.game, game);
   }
   const optionCounts = Object.fromEntries(ids.map((id) => [id, byId.get(id).options.length]));
-  cur = createRound({ ids, optionCounts, scope, practice, startedAt: new Date().toISOString() });
+  // Extra fields kept on the round: answers that counted (once-a-day rule), questions
+  // that reached the top box, and whether any first try was wrong (removal can't undo it).
+  cur = { ...createRound({ ids, optionCounts, scope, practice, startedAt: new Date().toISOString() }), counted: 0, reachedTop: 0, missed: false };
   save(KEYS.currentRound, cur);
   prefetchImages(ids.map((id) => byId.get(id).image));
   end = null;
@@ -76,16 +79,24 @@ export function startRound(scope, { practice = false } = {}) {
 
 // The saved round, with questions deleted or hidden since dropped. An answer
 // whose feedback was showing when the app closed is already recorded, so it
-// moves on. A round that turns out finished is credited here (end screen data
-// kept for showRoundEnd) and null is returned.
-export function getRound() {
+// moves on. A round that turns out finished is credited here and null is
+// returned: the round screen then shows its end screen; other callers (Home)
+// get a toast instead.
+export function getRound({ quiet = true } = {}) {
   const saved = load(KEYS.currentRound, null);
   if (!saved || !Array.isArray(saved.queue) || !saved.items || typeof saved.items !== 'object') return null;
   const hidden = hiddenSet();
   let round = pruneRound(saved, (id) => byId.has(id) && !hidden.has(id));
   if (!round) { remove(KEYS.currentRound); return null; }
   if (round.feedback) round = advance(round);
-  if (isDone(round)) { finishRound(round); return null; }
+  if (isDone(round)) {
+    finishRound(round);
+    if (quiet) {
+      toast(`Round saved · +${end.summary.xp + end.bonus} XP`);
+      end = null;
+    }
+    return null;
+  }
   if (round !== saved) save(KEYS.currentRound, round);
   return round;
 }
@@ -94,8 +105,8 @@ export function getRound() {
 
 export function showRound(enter = false) {
   stopTimer();
-  cur = getRound();
-  if (!cur) return end ? showRoundEnd() : go('home');
+  cur = getRound({ quiet: false });
+  if (!cur) return end?.fresh ? showRoundEnd() : go('home');
   const id = currentId(cur);
   const q = byId.get(id);
   const order = cur.items[id].order;
@@ -138,14 +149,22 @@ function answer(pos) {
   const progress = load(KEYS.progress, {});
   const prev = progress[id];
   let game = loadGame(load(KEYS.game), progress); // before progress changes (first-run migration reads it)
-  const counts = !cur.practice && prev?.lastSeen !== today && res.firstTry;
+  const counts = countsFor({ practice: cur.practice, prev, today, firstTry: res.firstTry });
+  let reached = false;
   if (counts) {
     progress[id] = applyAnswer(prev, correct, today);
+    reached = (prev?.box ?? 0) < MAX_BOX && progress[id].box === MAX_BOX;
     save(KEYS.progress, progress);
     if (correct && prev?.timesWrong >= 3) game.comebacks += 1;
   }
   const { xp, critical } = answerXp({ counts, correct, hard: !prev || prev.box === 1, comboBefore: res.comboBefore, rng: Math.random });
   cur = addXp(res.round, xp, critical);
+  cur = {
+    ...cur,
+    counted: (cur.counted ?? 0) + (counts ? 1 : 0),
+    reachedTop: (cur.reachedTop ?? 0) + (reached ? 1 : 0),
+    missed: !!cur.missed || (res.firstTry && !correct),
+  };
   const act = recordActivity(game, { today, xp, answers: 1, correct: correct ? 1 : 0 });
   game = act.game;
   if (critical) game.criticals += 1;
@@ -226,7 +245,7 @@ function celebrate({ levelUp, goalJustHit, freezeEarned, unlocked = [] }) {
     banner(`<span class="banner-emoji">${a.emoji}</span><span><b>${esc(a.title)}</b><br><small class="muted">Achievement unlocked</small></span>`);
   }]);
   let at = 350; // after the answer sound
-  for (const [ms, fn] of steps) { setTimeout(fn, at); at += ms; }
+  for (const [ms, fn] of steps) { celebrationTimers.push(setTimeout(fn, at)); at += ms; }
 }
 
 function openWrongSheet(q) {
@@ -279,8 +298,14 @@ function stopTimer() {
   advanceTimer = null;
 }
 
+function stopCelebrations() {
+  celebrationTimers.forEach(clearTimeout);
+  celebrationTimers = [];
+}
+
 function leave() {
   stopTimer();
+  stopCelebrations();
   if (closeSheet) { closeSheet(); closeSheet = null; }
   go('home', { dir: 'pop' });
 }
@@ -310,18 +335,24 @@ function removeCurrent() {
 
 // ---------------------------------------------------------------- end of round
 
-// Credits a finished round: bonus XP, counters, day streak (spending freezes),
-// chest; then clears the saved round and keeps what the end screen shows.
+// Credits a finished round: counters and day streak (spending freezes) always;
+// bonus XP, perfect round and chest only when some answer counted outside
+// practice. Then clears the saved round and keeps what the end screen shows.
 function finishRound(round) {
   const today = todayKey();
   const s = summary(round);
   const progress = load(KEYS.progress, {});
   let game = loadGame(load(KEYS.game), progress);
-  const bonus = roundBonus(s.perfect);
-  let act = recordActivity(game, { today, xp: bonus });
-  game = act.game;
-  let levelUp = act.levelUp;
-  if (s.perfect) game.perfectRounds += 1;
+  const rewarded = !round.practice && (round.counted ?? 0) > 0;
+  const perfect = rewarded && s.perfect && !round.missed;
+  const bonus = rewarded ? roundBonus(perfect) : 0;
+  let levelUp = null;
+  if (bonus) {
+    const act = recordActivity(game, { today, xp: bonus });
+    game = act.game;
+    levelUp = act.levelUp;
+  }
+  if (perfect) game.perfectRounds += 1;
   game.roundsDone += 1;
   game.bestCombo = Math.max(game.bestCombo, round.bestCombo);
 
@@ -330,9 +361,9 @@ function finishRound(round) {
   save(KEYS.stats, done.stats);
 
   // The chest is credited now (so it is never lost) and revealed on tap.
-  const chest = rollChest(Math.random, game.freezes);
+  const chest = rewarded ? rollChest(Math.random, game.freezes) : null;
   if (chest?.kind === 'xp') {
-    act = recordActivity(game, { today, xp: chest.xp });
+    const act = recordActivity(game, { today, xp: chest.xp });
     game = act.game;
     levelUp = act.levelUp || levelUp;
   } else if (chest?.kind === 'freeze') game.freezes += 1;
@@ -342,10 +373,8 @@ function finishRound(round) {
   save(KEYS.game, game);
   remove(KEYS.currentRound);
 
-  const reachedTop = Object.entries(round.items)
-    .filter(([id, it]) => it.firstCorrect === true && progress[id]?.box === MAX_BOX && progress[id]?.lastSeen === today).length;
   end = {
-    kind: 'end', scope: round.scope, practice: round.practice, summary: s, bonus, reachedTop,
+    kind: 'end', scope: round.scope, practice: round.practice, summary: s, perfect, bonus, reachedTop: round.reachedTop ?? 0,
     chest, chestOpen: false, levelUp, unlocked: ach.unlocked, records: done.records, fresh: true,
   };
 }
@@ -363,12 +392,13 @@ export function showRoundEnd() {
     </div>`;
 
   if (end.kind === 'empty') {
-    const canPractice = end.scope.kind !== 'mistakes';
+    const canPractice = end.scope.kind !== 'mistakes'
+      || mistakeIds({ questions, progress: load(KEYS.progress, {}), hidden: [...hiddenSet()], today, practice: true }).length > 0;
     render(`
       <section class="round-done">
         <div class="medal calm" aria-hidden="true">✓</div>
         <h1>Done for today</h1>
-        <p class="muted">${end.scope.kind === 'mistakes' ? 'No recent mistakes to review.' : `You've answered everything in ${esc(scopeTitle(end.scope))} for today. Come back tomorrow.`}</p>
+        <p class="muted">${end.scope.kind === 'mistakes' ? (canPractice ? 'No mistakes left to review today. Come back tomorrow.' : 'No recent mistakes to review.') : `You've answered everything in ${esc(scopeTitle(end.scope))} for today. Come back tomorrow.`}</p>
       </section>
       ${goal}
       <div class="end-actions">
@@ -379,11 +409,11 @@ export function showRoundEnd() {
     return;
   }
 
-  const { summary: s, bonus, chest } = end;
+  const { summary: s, perfect, bonus, chest } = end;
   render(`
     <section class="round-done">
-      <div class="medal${s.perfect ? ' perfect' : ''}" aria-hidden="true">${s.perfect ? '🏆' : '⭐'}</div>
-      <h1>${s.perfect ? 'Perfect round' : 'Round complete'}</h1>
+      <div class="medal" aria-hidden="true">${perfect ? '🏆' : '⭐'}</div>
+      <h1>${perfect ? 'Perfect round' : 'Round complete'}</h1>
       <p class="xp-line"><b>+${s.xp + bonus} XP</b>${s.criticals ? ` · ${s.criticals} critical${s.criticals > 1 ? 's' : ''}` : ''}${end.practice ? ' · practice' : ''}</p>
     </section>
     <div class="tiles">
@@ -404,7 +434,7 @@ export function showRoundEnd() {
     end.fresh = false;
     play('round');
     haptic('success');
-    if (s.perfect) confetti(30);
+    if (perfect) confetti(30);
     celebrate({ levelUp: end.levelUp, unlocked: end.unlocked });
   }
 }
@@ -445,7 +475,11 @@ export const actions = {
   'round-leave': () => leave(),
   'round-again': () => again(end?.practice ?? false),
   'round-practice': () => again(true),
-  'round-done': () => go('home', { dir: 'pop' }),
+  'round-done': () => {
+    stopCelebrations();
+    end = null;
+    go('home', { dir: 'pop' });
+  },
   'chest-open': () => openChest(),
 };
 

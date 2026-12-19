@@ -87,7 +87,7 @@ async function boot() {
     // on the next launch. Skipped mid-test, mid-round or while adding (the test is saved either way).
     const hadController = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
-      if (hadController && !['test', 'add', 'round'].includes(current())) location.reload();
+      if (hadController && !['test', 'add', 'round', 'round-end'].includes(current())) location.reload();
     });
     navigator.serviceWorker.register('sw.js').catch(() => {});
   }
