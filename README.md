@@ -59,13 +59,13 @@ revoke one without touching the other.
 - **Once a day:** a question's box only changes the first time you answer it each
   day. Answer it again (Practice anyway) and you get a little practice XP, no box change.
 - **XP and levels:** every correct answer earns XP (more for hard ones, combos and
-  criticals). The **daily goal** is 100 answers; hitting it keeps your day streak
-  and 7 goal days in a row earn a **streak freeze**, which covers a missed day.
+  criticals). The **daily goal** is 100 answers; finishing a round or submitting an exam keeps your day
+  streak, and 7 goal days in a row earn a **streak freeze**, which covers a missed day.
 - **Decks** lists every deck; **More decks** holds the other collections (now:
   **Paintings**, 13 movements × 3 painters × 3 paintings). Painting images load
   from Wikimedia and are cached on the device after the first view. Tap an image
   to see it full screen.
-- **Exam mode** (Start test, 30 questions): no feedback while answering, go back
+- **Exam mode** (the **Exam** row, 30 questions): no feedback while answering, go back
   and change answers freely, then **Submit**. A test in progress is saved after
   every answer. **Passed** means at most 3 wrong (scaled down for smaller tests).
   The once-a-day rule applies, and an exam earns XP too.

@@ -27,7 +27,7 @@ register('collection', decks.showCollection);
 register('test', exam.showTest);
 register('round', round.showRound);
 register('round-end', round.showRoundEnd, { leave: round.stopCelebrations });
-register('results', exam.showResults);
+register('results', exam.showResults, { leave: round.stopCelebrations });
 register('progress', progress.showProgress);
 register('add', add.showAdd);
 register('settings', settings.showSettings);
@@ -88,6 +88,10 @@ export function migrateGame() {
   if (load(KEYS.game) !== undefined) return;
   const progress = load(KEYS.progress, {});
   const game = loadGame(undefined, progress);
+  const stats = load(KEYS.stats, {});
+  game.examsPassed = stats.testsPassed || 0;
+  game.perfectExams = stats.perfectTests || 0;
+  game.answersTotal = Object.values(progress).reduce((n, e) => n + (Number(e?.timesSeen) || 0), 0);
   save(KEYS.game, checkAchievements(game, round.achContext(game, progress), todayKey()).game);
 }
 

@@ -131,11 +131,12 @@ export function submitTest() {
   const perfect = total > 0 && correct === total;
   const { stats, records, freezesUsed } = applyTestResult(load(KEYS.stats, emptyStats()), { correct, total, passed, today, freezes: game.freezes });
   const xp = examXp({ countingCorrect, practiceCorrect, passed, perfect });
-  const act = recordActivity(game, { today, xp, answers: total, correct });
+  const act = recordActivity(game, { today, xp, answers: items.filter((i) => i.chosen != null).length, correct });
   game = act.game;
   if (passed) game.examsPassed += 1;
   if (perfect) game.perfectExams += 1;
   game.freezes = Math.max(0, game.freezes - freezesUsed);
+  save(KEYS.stats, stats); // before achContext reads it
   const ach = checkAchievements(game, achContext(game, progress), today);
   game = ach.game;
 
