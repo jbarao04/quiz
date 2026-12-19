@@ -17,27 +17,28 @@ export function emptyStats() {
   };
 }
 
-// The day streak shown today: it is still alive if the last test was today or yesterday.
-export function currentDayStreak(stats, today) {
+// The day streak shown today: alive if the last test was today or yesterday,
+// or if the missed days can be covered by streak freezes.
+export function currentDayStreak(stats, today, freezes = 0) {
   if (!stats.lastTestDay) return 0;
-  return daysBetween(stats.lastTestDay, today) <= 1 ? stats.dayStreak : 0;
+  const gap = daysBetween(stats.lastTestDay, today);
+  return gap <= 1 || gap - 1 <= freezes ? stats.dayStreak : 0;
 }
 
-// Applies one submitted test. Returns { stats, records } where records lists
-// the records this test broke, e.g. { kind: 'dayStreak', value: 12, label }.
-export function applyTestResult(prevStats, { correct, total, passed, today }) {
+// Extends the day streak for activity on `today`. Missed days are covered by
+// freezes when possible. Returns { stats, freezesUsed, records }.
+export function extendDayStreak(prevStats, today, freezes = 0) {
   const s = { ...emptyStats(), ...prevStats };
   const records = [];
-
-  s.testsTaken += 1;
-  if (passed) s.testsPassed += 1;
-
-  // Day streak
+  let freezesUsed = 0;
   if (!s.lastTestDay) s.dayStreak = 1;
   else {
     const gap = daysBetween(s.lastTestDay, today);
     if (gap === 1) s.dayStreak += 1;
-    else if (gap > 1 || gap < 0) s.dayStreak = 1;
+    else if (gap > 1 && gap - 1 <= freezes) {
+      s.dayStreak += 1;
+      freezesUsed = gap - 1;
+    } else if (gap > 1 || gap < 0) s.dayStreak = 1;
     // gap === 0: same day, unchanged
   }
   s.lastTestDay = today;
@@ -45,6 +46,23 @@ export function applyTestResult(prevStats, { correct, total, passed, today }) {
     s.bestDayStreak = s.dayStreak;
     if (s.dayStreak > 1) records.push({ kind: 'dayStreak', value: s.dayStreak, label: `New best day streak: ${s.dayStreak} days 🔥` });
   }
+  return { stats: s, freezesUsed, records };
+}
+
+// Finishing a round only counts toward the day streak (no pass streak, no testsTaken).
+export function applyRoundDone(prevStats, { today, freezes = 0 }) {
+  return extendDayStreak(prevStats, today, freezes);
+}
+
+// Applies one submitted test. Returns { stats, records, freezesUsed } where records
+// lists the records this test broke, e.g. { kind: 'dayStreak', value: 12, label }.
+export function applyTestResult(prevStats, { correct, total, passed, today, freezes = 0 }) {
+  const ext = extendDayStreak(prevStats, today, freezes);
+  const s = ext.stats;
+  const records = [...ext.records];
+
+  s.testsTaken += 1;
+  if (passed) s.testsPassed += 1;
 
   // Pass streak
   s.passStreak = passed ? s.passStreak + 1 : 0;
@@ -70,7 +88,7 @@ export function applyTestResult(prevStats, { correct, total, passed, today }) {
     });
   }
 
-  return { stats: s, records };
+  return { stats: s, records, freezesUsed: ext.freezesUsed };
 }
 
 // Box distribution and mastery over the given (visible) questions.
