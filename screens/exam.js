@@ -32,12 +32,12 @@ export function startTest(collection = mainCollection()) {
 
 // Load a test's images up front, so the service worker caches them and the
 // test still works if the connection drops halfway.
-function prefetchImages(urls) {
+export function prefetchImages(urls) {
   for (const url of new Set(urls.filter(Boolean))) fetch(url, { mode: 'cors' }).catch(() => {});
 }
 
 // Painting (or any) image for a question. Tap to view it full screen.
-const questionImage = (src) => src
+export const questionImage = (src) => src
   ? `<button class="q-image" data-action="zoom" aria-label="Show image full screen"><img src="${esc(src)}" alt="" crossorigin="anonymous" decoding="async"></button>`
   : '';
 

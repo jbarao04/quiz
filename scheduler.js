@@ -166,6 +166,21 @@ export function buildRound({ questions, progress = {}, hidden = [], today, newLe
   return buildTest({ questions: pool, progress, today, rng, config: { ...config, testSize: config.roundSize, newPerTest: allowed } });
 }
 
+// Recent mistakes: visible questions whose last answer was wrong within the last
+// `days` days (today included), most recent first, at most `limit`.
+export function mistakeIds({ questions, progress = {}, hidden = [], today, days = 7, limit = CONFIG.roundSize }) {
+  const hiddenSet = new Set(hidden);
+  const recent = (p) => {
+    const d = daysBetween(p.lastSeen, today);
+    return d >= 0 && d < days;
+  };
+  return questions
+    .filter((q) => !hiddenSet.has(q.id) && progress[q.id]?.lastResult === 'wrong' && recent(progress[q.id]))
+    .sort((a, b) => (progress[a.id].lastSeen < progress[b.id].lastSeen ? 1 : progress[a.id].lastSeen > progress[b.id].lastSeen ? -1 : 0))
+    .slice(0, limit)
+    .map((q) => q.id);
+}
+
 // Allowed wrong answers for a test of `total` questions.
 export function maxWrongFor(total, config = CONFIG) {
   return Math.floor((total * config.passMaxWrong) / config.testSize);

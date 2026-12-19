@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyAnswer, isDue, buildTest, buildRound, shuffle, maxWrongFor } from '../scheduler.js';
+import { applyAnswer, isDue, buildTest, buildRound, mistakeIds, shuffle, maxWrongFor } from '../scheduler.js';
 import { applyTestResult, emptyStats, currentDayStreak, masteryOf } from '../stats.js';
 import { daysBetween, addDays } from '../dates.js';
 import { CONFIG } from '../config.js';
@@ -261,4 +261,21 @@ test('buildRound: empty when everything was answered today and not practice', ()
   const questions = deckQs(10);
   const progress = Object.fromEntries(questions.map((q) => [q.id, entry(2, T)]));
   assert.deepEqual(buildRound({ questions, progress, today: T, newLeft: 20, rng: seeded(7) }), []);
+});
+
+test('mistakeIds: wrong in the last 7 days, visible only, most recent first, capped', () => {
+  const questions = qs(8);
+  const wrong = (lastSeen) => ({ ...entry(1, lastSeen), lastResult: 'wrong' });
+  const progress = {
+    q0001: wrong(addDays(T, -2)),
+    q0002: wrong(T),
+    q0003: wrong(addDays(T, -6)),
+    q0004: wrong(addDays(T, -7)), // too old
+    q0005: entry(2, T), // last answer correct
+    q0006: wrong(addDays(T, -1)), // hidden
+    q0007: wrong(addDays(T, -1)),
+  };
+  assert.deepEqual(mistakeIds({ questions, progress, hidden: ['q0006'], today: T }), ['q0002', 'q0007', 'q0001', 'q0003']);
+  assert.deepEqual(mistakeIds({ questions, progress, today: T, limit: 2 }), ['q0002', 'q0006']);
+  assert.deepEqual(mistakeIds({ questions, progress: {}, today: T }), []);
 });

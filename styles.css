@@ -458,6 +458,116 @@ button.row:active, label.row:active { background: var(--line); }
 .desktop-only { display: none; }
 @media (hover: hover) and (pointer: fine) { .desktop-only { display: block; } }
 
+/* ---------- round ---------- */
+
+.round-bar {
+  display: grid; grid-template-columns: 44px 1fr auto; align-items: center; gap: 10px;
+  min-height: 44px; margin: 0 -8px 0 -10px;
+}
+.round-bar .icon-btn { color: var(--muted); }
+.combo {
+  min-width: 48px; text-align: right; padding-right: 4px;
+  font-weight: 700; font-size: 16px; color: #e0701b; font-variant-numeric: tabular-nums;
+}
+.combo.zero { color: var(--muted); opacity: 0.6; }
+.combo.bump { animation: bump 0.4s cubic-bezier(0.2, 1.6, 0.4, 1); }
+@keyframes bump { 40% { transform: scale(1.3); } }
+
+/* Holds the critical pill over the card's top edge without moving the layout. */
+.crit-slot { position: relative; z-index: 2; height: 12px; }
+.crit-pill {
+  position: absolute; top: -2px; left: 50%; translate: -50% 0; padding: 5px 12px; border-radius: 99px; white-space: nowrap;
+  background: linear-gradient(90deg, var(--gold), #e0701b); color: #fff;
+  font-weight: 800; font-size: 13px; letter-spacing: 0.03em;
+  animation: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+
+.round-card { margin-top: 6px; min-height: 140px; cursor: default; }
+.round-card.enter, .options.enter { animation: slide-in 0.34s var(--spring) both; }
+.options.enter { animation-delay: 0.04s; }
+@keyframes slide-in { from { transform: translateX(28px); opacity: 0; } }
+
+.option .mark { flex: none; font-weight: 800; }
+.option.right { border-color: var(--good); background: var(--good-soft); color: var(--good); font-weight: 600; animation: pop-in 0.35s cubic-bezier(0.2, 1.6, 0.4, 1); }
+.option.wrong { border-color: var(--bad); background: var(--bad-soft); color: var(--bad); font-weight: 600; animation: shake 0.35s ease; }
+.option.right .key { background: var(--good); color: var(--card); }
+.option.wrong .key { background: var(--bad); color: var(--card); }
+.option.dim { opacity: 0.45; }
+.option[aria-disabled="true"] { cursor: default; }
+.option[aria-disabled="true"]:active { transform: none; }
+@keyframes pop-in { 45% { transform: scale(1.03); } }
+@keyframes shake { 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+.xp-float {
+  flex: none; font-weight: 800; font-size: 15px; color: var(--good); font-variant-numeric: tabular-nums;
+  animation: float-up 0.6s var(--spring) both;
+}
+@keyframes float-up { from { transform: translateY(10px); opacity: 0; } }
+
+.reveal {
+  margin-top: 14px; padding: 16px 18px;
+  background: var(--card); border-radius: 18px; box-shadow: var(--shadow);
+  animation: float-up 0.3s var(--spring) both;
+}
+
+.sheet-title { font-size: 20px; font-weight: 700; letter-spacing: -0.015em; margin-bottom: 6px; }
+.sheet-title.bad { color: var(--bad); }
+.sheet .ans { margin: 4px 0 12px; }
+.sheet .explanation { margin-bottom: 8px; }
+.sheet-actions { display: grid; gap: 4px; margin-top: 16px; }
+.link-btn.danger { color: var(--bad); font-size: 14px; }
+
+/* End of round. */
+.round-done { text-align: center; padding: 28px 0 6px; }
+.medal {
+  width: 96px; height: 96px; margin: 0 auto 16px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 46px;
+  background: radial-gradient(circle at 35% 30%, #ffe3a3, #f3b33d 60%, #d98a12);
+  box-shadow: 0 10px 30px rgb(217 138 18 / 35%);
+  animation: pop 0.6s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.medal.calm { background: var(--good-soft); color: var(--good); box-shadow: none; font-weight: 700; }
+.round-done h1 { font-size: 28px; font-weight: 700; letter-spacing: -0.02em; }
+.round-done p { margin: 6px 0 0; }
+.xp-line { font-size: 16px; color: var(--muted); }
+.xp-line b { color: var(--accent); }
+
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 22px 0 10px; }
+.tile {
+  background: var(--card); border-radius: 14px; box-shadow: var(--shadow);
+  padding: 12px 6px; text-align: center; display: flex; flex-direction: column;
+}
+.tile b { font-size: 21px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.tile i { font-style: normal; font-size: 12px; color: var(--muted); }
+
+.goal-line {
+  display: flex; align-items: center; gap: 12px; margin-bottom: 10px;
+  background: var(--card); border-radius: 14px; box-shadow: var(--shadow); padding: 12px 14px;
+}
+.goal-line .bar { flex: 1; height: 10px; }
+.goal-num { font-size: 14px; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.goal-note { font-size: 13px; white-space: nowrap; }
+
+.chest {
+  display: flex; align-items: center; gap: 14px; width: 100%;
+  padding: 14px 16px; margin-bottom: 10px; text-align: left;
+  border: 0; border-radius: 14px; cursor: pointer;
+  background: color-mix(in srgb, var(--gold) 16%, var(--card)); box-shadow: var(--shadow);
+}
+button.chest { animation: wiggle 1.6s ease-in-out 0.6s infinite; }
+button.chest:active { transform: scale(0.97); }
+.chest.open { animation: pop 0.5s cubic-bezier(0.2, 1.6, 0.4, 1) both; cursor: default; }
+.chest-emoji { font-size: 30px; line-height: 1; }
+.chest b { display: block; font-size: 17px; }
+.chest small { color: var(--muted); font-size: 13px; }
+@keyframes wiggle { 0%, 70%, 100% { transform: none; } 78% { transform: rotate(-4deg); } 86% { transform: rotate(4deg); } 94% { transform: rotate(-2deg); } }
+
+.end-actions { display: grid; gap: 10px; margin-top: auto; padding-top: 18px; }
+
+.big-emoji { font-size: 54px; line-height: 1.1; margin-bottom: 6px; }
+.overlay-card h2 { font-size: 26px; letter-spacing: -0.02em; }
+.overlay-card p { margin: 4px 0 0; }
+.banner-emoji { font-size: 28px; line-height: 1; }
+
 /* ---------- results ---------- */
 
 .score { text-align: center; padding: 8px 0 16px; }

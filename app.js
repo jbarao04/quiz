@@ -11,6 +11,7 @@ import { unlockAudio, audioRunning } from './sound.js';
 import * as home from './screens/home.js';
 import * as more from './screens/more.js';
 import * as exam from './screens/exam.js';
+import * as round from './screens/round.js';
 import * as stats from './screens/stats.js';
 import * as add from './screens/add.js';
 import * as settings from './screens/settings.js';
@@ -20,19 +21,21 @@ const app = document.getElementById('app');
 register('home', home.showHome);
 register('more', more.showMore);
 register('test', exam.showTest);
+register('round', round.showRound);
+register('round-end', round.showRoundEnd);
 register('results', exam.showResults);
 register('stats', stats.showStats);
 register('add', add.showAdd);
 register('settings', settings.showSettings);
 
 // Per-screen key handlers (called after the global checks below).
-const keyHandlers = { test: exam.keys };
+const keyHandlers = { test: exam.keys, round: round.keys };
 
 // ---------------------------------------------------------------- routing & events
 
 const actions = {
   go: (el) => go(el.dataset.to, { dir: el.dataset.dir }),
-  ...home.actions, ...more.actions, ...exam.actions, ...stats.actions, ...add.actions, ...settings.actions,
+  ...home.actions, ...more.actions, ...exam.actions, ...round.actions, ...stats.actions, ...add.actions, ...settings.actions,
 };
 
 document.addEventListener('click', async (e) => {

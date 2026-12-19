@@ -7,6 +7,7 @@ import { load, remove, KEYS } from '../storage.js';
 import * as gh from '../github.js';
 import { collections, loadProblem, mainCollection, collectionTitle, visibleQuestions, getTest } from '../data.js';
 import { esc, render, icon, largeTitle, tabbar } from '../ui.js';
+import { getRound } from './round.js';
 
 function outboxNote() {
   const n = gh.outbox().length;
@@ -18,6 +19,7 @@ function outboxNote() {
 
 export function showHome() {
   const t = getTest();
+  const r = getRound();
   const stats = { ...emptyStats(), ...load(KEYS.stats, {}) };
   const today = todayKey();
   const main = mainCollection();
@@ -33,6 +35,9 @@ export function showHome() {
     ${outboxNote()}
     ${loadProblem ? `<p class="notice">${esc(loadProblem)}</p>` : ''}
     <div class="home-main">
+      ${r /* temporary entry until Today is rebuilt */
+        ? `<button class="btn primary huge" data-action="go" data-to="round" data-dir="push">Continue round<small>${r.cleared} / ${r.total} cleared</small></button>`
+        : `<button class="btn primary huge" data-action="round-start" data-kind="collection" data-id="${esc(main)}" ${pool.length ? '' : 'disabled'}>Start round<small>${Math.min(CONFIG.roundSize, pool.length)} questions</small></button>`}
       ${t
         ? `<button class="btn primary huge" data-action="continue">Continue test<small>${otherTest ? esc(collectionTitle(t.collection)) + ' · ' : ''}${answered} / ${t.items.length} answered</small></button>
            <button class="link-btn" data-action="abandon">Discard and start a new test</button>`
