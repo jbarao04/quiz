@@ -12,7 +12,7 @@ import * as today from './screens/today.js';
 import * as decks from './screens/decks.js';
 import * as exam from './screens/exam.js';
 import * as round from './screens/round.js';
-import * as stats from './screens/stats.js';
+import * as progress from './screens/progress.js';
 import * as add from './screens/add.js';
 import * as settings from './screens/settings.js';
 
@@ -25,7 +25,7 @@ register('test', exam.showTest);
 register('round', round.showRound);
 register('round-end', round.showRoundEnd, { leave: round.stopCelebrations });
 register('results', exam.showResults);
-register('stats', stats.showStats);
+register('progress', progress.showProgress);
 register('add', add.showAdd);
 register('settings', settings.showSettings);
 
@@ -36,7 +36,7 @@ const keyHandlers = { test: exam.keys, round: round.keys };
 
 const actions = {
   go: (el) => go(el.dataset.to, { dir: el.dataset.dir }),
-  ...today.actions, ...decks.actions, ...exam.actions, ...round.actions, ...stats.actions, ...add.actions, ...settings.actions,
+  ...today.actions, ...decks.actions, ...exam.actions, ...round.actions, ...progress.actions, ...add.actions, ...settings.actions,
 };
 
 document.addEventListener('click', async (e) => {

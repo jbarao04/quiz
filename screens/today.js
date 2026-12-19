@@ -91,7 +91,7 @@ export function showToday() {
   const streak = currentDayStreak(stats, today, game.freezes);
   const frozen = streak > 0 && stats.lastTestDay && daysBetween(stats.lastTestDay, today) > 1;
   const { level } = levelFor(game.xp);
-  const chip = `<button class="chip" data-action="go" data-to="stats" data-dir="tab" aria-label="${streak} day streak${frozen ? ', kept by a streak freeze' : ''}, level ${level}">
+  const chip = `<button class="chip" data-action="go" data-to="progress" data-dir="tab" aria-label="${streak} day streak${frozen ? ', kept by a streak freeze' : ''}, level ${level}">
     <span class="${streak ? 'flame' : 'flame off'}">🔥 ${streak}${frozen ? ' ❄️' : ''}</span><span class="dot" aria-hidden="true">·</span><span class="lv">Lv ${level}</span></button>`;
   const plus = `<button class="plus-btn" data-action="go" data-to="add" data-dir="push" aria-label="Add question">${icon.plus}</button>`;
 

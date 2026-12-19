@@ -678,19 +678,106 @@ button.chest:active { transform: scale(0.97); }
 .coll-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 24px; }
 .coll-actions .btn { min-height: 64px; }
 
-/* ---------- stats ---------- */
+/* ---------- progress ---------- */
 
-.stat b { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-.stat i { font-style: normal; font-size: 13px; color: var(--muted); }
+/* Level card: level, XP bar, then streak · freezes · mastered. */
+.lvl-card {
+  background: var(--card); border-radius: 22px; box-shadow: var(--shadow);
+  padding: 18px; margin-bottom: 26px;
+}
+.lvl-top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.lvl-top b { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; }
+.lvl-top span { color: var(--muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+.lvl-bar { height: 10px; margin-top: 12px; border-radius: 99px; background: var(--accent-soft); overflow: hidden; }
+.lvl-bar > div {
+  height: 100%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent), white 28%));
+  transform-origin: left; animation: grow-x 0.9s var(--spring) both;
+}
+.lvl-note { margin: 8px 0 0; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lvl-stats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  margin-top: 16px; padding-top: 14px; border-top: 0.5px solid var(--line);
+}
+.lvl-stats > div { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+.lvl-stats > div + div { border-left: 0.5px solid var(--line); }
+.lvl-stats b { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.lvl-stats span { font-size: 12px; color: var(--muted); }
+@keyframes grow-x { from { transform: scaleX(0); } }
+@keyframes grow-y { from { transform: scaleY(0); } }
+
+/* Heatmap: 20 week columns × 7 day rows (Mon → Sun), accent at stepped opacity. */
+.heat-card, .week-card, .badges { background: var(--card); border-radius: 18px; box-shadow: var(--shadow); }
+.heat-card { padding: 14px; }
+.heat {
+  display: grid; grid-template-rows: repeat(7, auto); grid-template-columns: repeat(20, 1fr);
+  grid-auto-flow: column; gap: 3px;
+}
+.heat i, .heat-legend i { display: block; aspect-ratio: 1; border-radius: 3px; }
+.heat .l0, .heat-legend .l0 { background: color-mix(in srgb, var(--ink) 7%, transparent); }
+.heat .l1, .heat-legend .l1 { background: color-mix(in srgb, var(--accent) 32%, transparent); }
+.heat .l2, .heat-legend .l2 { background: color-mix(in srgb, var(--accent) 64%, transparent); }
+.heat .l3, .heat-legend .l3 { background: var(--accent); }
+.heat .future { visibility: hidden; }
+.heat .today { outline: 1.5px solid color-mix(in srgb, var(--ink) 55%, transparent); outline-offset: 1px; }
+.heat-legend {
+  display: flex; justify-content: flex-end; align-items: center; gap: 3px;
+  margin-top: 10px; font-size: 11px; color: var(--muted);
+}
+.heat-legend i { width: 10px; }
+.heat-legend i:first-of-type { margin-left: 3px; }
+.heat-legend i:last-of-type { margin-right: 3px; }
+
+/* Last 7 days: one bar per day, today in full accent. */
+.week-card { display: grid; grid-template-columns: repeat(7, 1fr); gap: 8px; padding: 14px 14px 10px; }
+.week-col { display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0; }
+.week-val { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; min-height: 14px; line-height: 14px; white-space: nowrap; }
+.week-bar {
+  width: 100%; max-width: 30px; height: 76px; border-radius: 7px;
+  background: color-mix(in srgb, var(--ink) 5%, transparent);
+  display: flex; align-items: flex-end; overflow: hidden;
+}
+.week-bar > div {
+  width: 100%; border-radius: 7px;
+  background: color-mix(in srgb, var(--accent) 38%, transparent);
+  transform-origin: bottom; animation: grow-y 0.7s var(--spring) both;
+}
+.week-day { font-size: 12px; font-weight: 600; color: var(--muted); }
+.week-col.today .week-bar > div { background: var(--accent); }
+.week-col.today .week-val { color: var(--accent); font-weight: 700; }
+.week-col.today .week-day { color: var(--ink); }
+
+/* Achievements: gold medals; locked ones grey with a progress ring and "N left". */
+.badges { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px 6px; padding: 16px 8px; }
+.badge { display: flex; flex-direction: column; align-items: center; text-align: center; min-width: 0; }
+.badge-medal {
+  position: relative; width: 54px; height: 54px; margin-bottom: 6px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 25px; line-height: 1;
+}
+.badge.unlocked .badge-medal {
+  background: linear-gradient(150deg, color-mix(in srgb, var(--gold) 18%, var(--card)), color-mix(in srgb, var(--gold) 58%, var(--card)));
+  box-shadow: 0 4px 12px color-mix(in srgb, var(--gold) 28%, transparent), inset 0 0 0 1px color-mix(in srgb, var(--gold) 35%, transparent);
+}
+.badge.locked .badge-medal { background: color-mix(in srgb, var(--ink) 5%, var(--card)); }
+.badge.locked .badge-medal::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: conic-gradient(var(--accent) calc(var(--p) * 1%), color-mix(in srgb, var(--ink) 10%, transparent) 0);
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+}
+.badge.locked .badge-em { filter: grayscale(1); opacity: 0.45; }
+.badge-title {
+  font-size: 11.5px; line-height: 1.25; font-weight: 500;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.badge.locked .badge-title { color: var(--muted); }
+.badge em { font-style: normal; font-size: 11.5px; font-weight: 600; color: var(--accent); margin-top: 1px; font-variant-numeric: tabular-nums; }
+
+/* Records rows and mastery boxes. */
+.row .val { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .mastery { margin-bottom: 10px; }
 .mastery-title { font-size: 17px; margin-bottom: 8px; }
-
-.stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.stat {
-  background: var(--card); border-radius: 14px; box-shadow: var(--shadow);
-  padding: 12px 14px; display: flex; flex-direction: column;
-}
 .mastery-head { margin-bottom: 12px; }
 .mastery-head .pct { float: right; font-weight: 700; color: var(--accent); }
 .boxes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 8px; align-items: end; }

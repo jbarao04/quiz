@@ -58,12 +58,11 @@ export const largeTitle = (text, right = '') => `
     <h1 class="big">${esc(text)}</h1>
   </header>`;
 
-// Bottom tab bar. `to` is the screen each tab opens (Progress is still the
-// old Stats screen).
+// Bottom tab bar. `to` is the screen each tab opens.
 const TABS = [
   { id: 'today', label: 'Today', to: 'today' },
   { id: 'decks', label: 'Decks', to: 'decks' },
-  { id: 'progress', label: 'Progress', to: 'stats' },
+  { id: 'progress', label: 'Progress', to: 'progress' },
   { id: 'settings', label: 'Settings', to: 'settings' },
 ];
 export const tabbar = (active) => `
