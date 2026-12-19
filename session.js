@@ -2,9 +2,13 @@
 // Pure: every function returns a new round and never mutates its input.
 import { shuffle } from './scheduler.js';
 
-export function createRound({ ids, optionCounts, scope, practice, startedAt, rng = Math.random }) {
+export function createRound({ ids: rawIds, optionCounts, scope, practice, startedAt, rng = Math.random }) {
+  const ids = [...new Set(rawIds)];
   const items = {};
   for (const id of ids) {
+    if (!Number.isInteger(optionCounts[id]) || optionCounts[id] < 1) {
+      throw new Error(`createRound: invalid option count for ${id}`);
+    }
     const order = shuffle(Array.from({ length: optionCounts[id] }, (_, i) => i), rng);
     items[id] = { order, attempts: 0, firstCorrect: null };
   }
@@ -76,7 +80,7 @@ export function pruneRound(round, existsFn) {
   for (const id of Object.keys(round.items)) {
     if (!existsFn(id)) r = dropId(r, id);
   }
-  return r.total > 0 && !isDone(r) ? r : null;
+  return r.total > 0 ? r : null;
 }
 
 export function summary(round) {
