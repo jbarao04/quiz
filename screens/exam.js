@@ -43,7 +43,7 @@ export const questionImage = (src) => src
 
 export function showTest() {
   const t = getTest();
-  if (!t) return go('home');
+  if (!t) return go('today');
   const it = t.items[t.index];
   const q = byId.get(it.id);
   const n = t.items.length;
@@ -52,7 +52,7 @@ export function showTest() {
 
   render(`
     <header class="topbar test-bar">
-      <button class="icon-btn" data-action="go" data-to="home" aria-label="Leave test (it is saved)">${icon.close}</button>
+      <button class="icon-btn" data-action="go" data-to="today" aria-label="Leave test (it is saved)">${icon.close}</button>
       <div class="progress" aria-label="Question ${t.index + 1} of ${n}">
         <span class="progress-text">${t.index + 1} / ${n}</span>
         <div class="bar"><div style="width:${(answered / n) * 100}%"></div></div>
@@ -155,7 +155,7 @@ function reviewItem(it, hidden, open) {
 
 export function showResults() {
   const r = load(KEYS.lastResult, null);
-  if (!r) return go('home');
+  if (!r) return go('today');
   const hidden = hiddenSet();
   const wrong = r.items.filter((i) => !i.correct);
   const right = r.items.filter((i) => i.correct);

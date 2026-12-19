@@ -8,8 +8,8 @@ import { loadQuestions } from './data.js';
 import { register, go, current } from './router.js';
 import { closeZoom } from './ui.js';
 import { unlockAudio, audioRunning } from './sound.js';
-import * as home from './screens/home.js';
-import * as more from './screens/more.js';
+import * as today from './screens/today.js';
+import * as decks from './screens/decks.js';
 import * as exam from './screens/exam.js';
 import * as round from './screens/round.js';
 import * as stats from './screens/stats.js';
@@ -18,11 +18,12 @@ import * as settings from './screens/settings.js';
 
 const app = document.getElementById('app');
 
-register('home', home.showHome);
-register('more', more.showMore);
+register('today', today.showToday);
+register('decks', decks.showDecks);
+register('collection', decks.showCollection);
 register('test', exam.showTest);
 register('round', round.showRound);
-register('round-end', round.showRoundEnd);
+register('round-end', round.showRoundEnd, { leave: round.stopCelebrations });
 register('results', exam.showResults);
 register('stats', stats.showStats);
 register('add', add.showAdd);
@@ -35,7 +36,7 @@ const keyHandlers = { test: exam.keys, round: round.keys };
 
 const actions = {
   go: (el) => go(el.dataset.to, { dir: el.dataset.dir }),
-  ...home.actions, ...more.actions, ...exam.actions, ...round.actions, ...stats.actions, ...add.actions, ...settings.actions,
+  ...today.actions, ...decks.actions, ...exam.actions, ...round.actions, ...stats.actions, ...add.actions, ...settings.actions,
 };
 
 document.addEventListener('click', async (e) => {
@@ -74,14 +75,14 @@ function unlock() {
 }
 UNLOCK_EVENTS.forEach((t) => document.addEventListener(t, unlock, true));
 
-window.addEventListener('online', () => gh.flush().then(() => current() === 'home' && home.showHome()));
+window.addEventListener('online', () => gh.flush().then(() => current() === 'today' && today.showToday()));
 
 // ---------------------------------------------------------------- boot
 
 async function boot() {
   await loadQuestions();
-  home.showHome();
-  if (gh.outbox().length) gh.flush().then((r) => { if (r.sent && current() === 'home') home.showHome(); });
+  today.showToday();
+  if (gh.outbox().length) gh.flush().then((r) => { if (r.sent && current() === 'today') today.showToday(); });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     // When a new version takes over, reload once so its code runs now instead of
     // on the next launch. Skipped mid-test, mid-round or while adding (the test is saved either way).

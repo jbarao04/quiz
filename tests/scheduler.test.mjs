@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyAnswer, isDue, buildTest, buildRound, mistakeIds, countsFor, shuffle, maxWrongFor } from '../scheduler.js';
+import { applyAnswer, isDue, buildTest, buildRound, mistakeIds, countsFor, deckCounts, shuffle, maxWrongFor } from '../scheduler.js';
 import { applyTestResult, emptyStats, currentDayStreak, masteryOf } from '../stats.js';
 import { daysBetween, addDays } from '../dates.js';
 import { CONFIG } from '../config.js';
@@ -289,4 +289,29 @@ test('countsFor: only the first try of the first answer of the day, outside prac
   assert.equal(countsFor({ practice: true, prev: y, today: T, firstTry: true }), false); // practice
   assert.equal(countsFor({ practice: false, prev: y, today: T, firstTry: false }), false); // in-round retry
   assert.equal(countsFor({ practice: false, prev: entry(2, T), today: T, firstTry: true }), false); // answered today
+});
+
+test("deckCounts: splits fresh, again and due and ignores today's answers", () => {
+  const q = (id, deck) => ({ id, deck });
+  const questions = [
+    q('q0001', 'ml'), q('q0002', 'ml'), q('q0003', 'ml'), q('q0004', 'ml'), q('q0005', 'ml'),
+    q('q0006', 'math'), q('q0007', 'math'), q('q0008', 'facts'),
+  ];
+  const wrong = (box, lastSeen) => ({ ...entry(box, lastSeen), lastResult: 'wrong' });
+  const progress = {
+    // q0001: no entry -> fresh
+    q0002: wrong(1, addDays(T, -1)), // due, last wrong -> again
+    q0003: entry(2, addDays(T, -1)), // box 2 (1 day), seen yesterday -> due
+    q0004: entry(1, T), // answered today -> not counted
+    q0005: wrong(1, T), // wrong today -> not counted (once a day)
+    q0006: entry(3, addDays(T, -1)), // box 3 (3 days), not due yet
+    q0007: wrong(2, addDays(T, -2)), // due, last wrong -> again
+    q0008: entry(5, addDays(T, -2)), // not due -> deck still listed with zeros
+  };
+  assert.deepEqual(deckCounts(questions, progress, T), {
+    ml: { fresh: 1, again: 1, due: 1 },
+    math: { fresh: 0, again: 1, due: 0 },
+    facts: { fresh: 0, again: 0, due: 0 },
+  });
+  assert.deepEqual(deckCounts([], {}, T), {});
 });

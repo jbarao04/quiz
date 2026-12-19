@@ -30,6 +30,7 @@ let advanceTimer = null;
 let closeSheet = null;
 let end = null; // { kind: 'end', … } after a round, or { kind: 'empty', scope } for "Done for today"
 let celebrationTimers = [];
+let closeDone = null; // closes the open "Done for today" sheet
 
 // ---------------------------------------------------------------- scopes
 
@@ -43,6 +44,58 @@ function scopeQuestions(scope) {
 }
 
 const scopeTitle = (scope) => (scope.kind === 'mistakes' ? 'Mistakes' : scope.kind === 'deck' ? scope.id : collectionTitle(scope.id));
+
+const scopeFrom = (el) => (el.dataset.kind === 'mistakes' ? { kind: 'mistakes' } : { kind: el.dataset.kind, id: el.dataset.id });
+const scopeAttrs = (scope) => `data-kind="${esc(scope.kind)}"${scope.id ? ` data-id="${esc(scope.id)}"` : ''}`;
+
+// Size of a new (non-practice) round of a collection or deck right now; 0 means
+// "Done for today". Mirrors buildRound: every visible question not answered
+// today, plus up to newPerRound new ones within today's allowance.
+export function roundSizeFor(scope) {
+  const today = todayKey();
+  const progress = load(KEYS.progress, {});
+  const hidden = hiddenSet();
+  const pool = scopeQuestions(scope).filter((q) => !hidden.has(q.id));
+  const fresh = pool.filter((q) => !progress[q.id]).length;
+  const left = pool.filter((q) => progress[q.id] && progress[q.id].lastSeen !== today).length;
+  const allowed = Math.min(CONFIG.newPerRound, newLeft(loadGame(load(KEYS.game), progress), today, scopeCollection(scope)));
+  return Math.min(CONFIG.roundSize, left + Math.min(fresh, allowed));
+}
+
+// Whether Practice anyway has anything to offer: visible questions of the scope
+// answered today (for mistakes: recent mistakes, today's included).
+export function canPractice(scope) {
+  const today = todayKey();
+  const progress = load(KEYS.progress, {});
+  const hidden = hiddenSet();
+  if (scope.kind === 'mistakes') return mistakeIds({ questions, progress, hidden: [...hidden], today, practice: true }).length > 0;
+  return scopeQuestions(scope).some((q) => !hidden.has(q.id) && progress[q.id]?.lastSeen === today);
+}
+
+// "Done for today" sheet (Anki's "Congratulations! You have finished this deck
+// for now."), with Practice anyway when the scope has anything to practise.
+export function doneForToday(scope) {
+  closeDoneSheet();
+  const practice = canPractice(scope);
+  const what = scope.kind === 'mistakes'
+    ? 'No mistakes left to review today.'
+    : `Congratulations! You've finished ${scope.kind === 'deck' ? `the <b>${esc(scope.id)}</b> deck` : `<b>${esc(scopeTitle(scope))}</b>`} for now.`;
+  closeDone = sheet(`
+    <div class="done-sheet">
+      <div class="medal calm" aria-hidden="true">✓</div>
+      <h2 class="sheet-title">Done for today</h2>
+      <p class="muted">${what} Come back tomorrow for more.</p>
+    </div>
+    <div class="sheet-actions">
+      ${practice ? `<button class="btn primary" data-action="round-practice-anyway" ${scopeAttrs(scope)}>Practice anyway<small>No box changes, practice XP only</small></button>` : ''}
+      <button class="btn ghost" data-action="round-sheet-close">OK</button>
+    </div>`);
+}
+
+function closeDoneSheet() {
+  closeDone?.();
+  closeDone = null;
+}
 
 // ---------------------------------------------------------------- start / load
 
@@ -80,7 +133,7 @@ export function startRound(scope, { practice = false } = {}) {
 // The saved round, with questions deleted or hidden since dropped. An answer
 // whose feedback was showing when the app closed is already recorded, so it
 // moves on. A round that turns out finished is credited here and null is
-// returned: the round screen then shows its end screen; other callers (Home)
+// returned: the round screen then shows its end screen; other callers (Today)
 // get a toast instead.
 export function getRound({ quiet = true } = {}) {
   const saved = load(KEYS.currentRound, null);
@@ -106,7 +159,7 @@ export function getRound({ quiet = true } = {}) {
 export function showRound(enter = false) {
   stopTimer();
   cur = getRound({ quiet: false });
-  if (!cur) return end?.fresh ? showRoundEnd() : go('home');
+  if (!cur) return end?.fresh ? showRoundEnd() : go('today');
   const id = currentId(cur);
   const q = byId.get(id);
   const order = cur.items[id].order;
@@ -298,7 +351,7 @@ function stopTimer() {
   advanceTimer = null;
 }
 
-function stopCelebrations() {
+export function stopCelebrations() {
   celebrationTimers.forEach(clearTimeout);
   celebrationTimers = [];
 }
@@ -307,7 +360,7 @@ function leave() {
   stopTimer();
   stopCelebrations();
   if (closeSheet) { closeSheet(); closeSheet = null; }
-  go('home', { dir: 'pop' });
+  go('today', { dir: 'pop' });
 }
 
 // Same as removing from exam results: hidden here at once, removal issue queued.
@@ -327,7 +380,7 @@ function removeCurrent() {
     if (closeSheet) { closeSheet(); closeSheet = null; }
     remove(KEYS.currentRound);
     cur = null;
-    return go('home', { dir: 'pop' });
+    return go('today', { dir: 'pop' });
   }
   save(KEYS.currentRound, cur);
   next();
@@ -380,7 +433,7 @@ function finishRound(round) {
 }
 
 export function showRoundEnd() {
-  if (!end) return go('home');
+  if (!end) return go('today');
   const today = todayKey();
   const game = loadGame(load(KEYS.game), load(KEYS.progress, {}));
   const answers = game.days[today]?.answers ?? 0;
@@ -392,18 +445,17 @@ export function showRoundEnd() {
     </div>`;
 
   if (end.kind === 'empty') {
-    const canPractice = end.scope.kind !== 'mistakes'
-      || mistakeIds({ questions, progress: load(KEYS.progress, {}), hidden: [...hiddenSet()], today, practice: true }).length > 0;
+    const practice = canPractice(end.scope);
     render(`
       <section class="round-done">
         <div class="medal calm" aria-hidden="true">✓</div>
         <h1>Done for today</h1>
-        <p class="muted">${end.scope.kind === 'mistakes' ? (canPractice ? 'No mistakes left to review today. Come back tomorrow.' : 'No recent mistakes to review.') : `You've answered everything in ${esc(scopeTitle(end.scope))} for today. Come back tomorrow.`}</p>
+        <p class="muted">${end.scope.kind === 'mistakes' ? (practice ? 'No mistakes left to review today. Come back tomorrow.' : 'No recent mistakes to review.') : `You've answered everything in ${esc(scopeTitle(end.scope))} for today. Come back tomorrow.`}</p>
       </section>
       ${goal}
       <div class="end-actions">
-        ${canPractice ? `<button class="btn primary" data-action="round-practice">Practice anyway<small>No box changes, practice XP only</small></button>` : ''}
-        <button class="btn ${canPractice ? 'ghost' : 'primary'}" data-action="round-done">Done</button>
+        ${practice ? `<button class="btn primary" data-action="round-practice">Practice anyway<small>No box changes, practice XP only</small></button>` : ''}
+        <button class="btn ${practice ? 'ghost' : 'primary'}" data-action="round-done">Done</button>
       </div>
     `, 'round-end');
     return;
@@ -453,6 +505,7 @@ function openChest() {
 }
 
 function again(practice) {
+  stopCelebrations();
   const scope = end?.scope ?? { kind: 'collection', id: mainCollection() };
   if (startRound(scope, { practice })) return;
   end = { kind: 'empty', scope };
@@ -463,11 +516,14 @@ function again(practice) {
 
 export const actions = {
   'round-start': (el) => {
-    const scope = el.dataset.kind === 'mistakes' ? { kind: 'mistakes' } : { kind: el.dataset.kind, id: el.dataset.id };
-    if (startRound(scope)) return;
-    end = { kind: 'empty', scope };
-    go('round-end', { dir: 'push' });
+    const scope = scopeFrom(el);
+    if (!startRound(scope)) doneForToday(scope);
   },
+  'round-practice-anyway': (el) => {
+    closeDoneSheet();
+    if (!startRound(scopeFrom(el), { practice: true })) toast('Nothing to practise yet.');
+  },
+  'round-sheet-close': () => closeDoneSheet(),
   'round-answer': (el) => answer(Number(el.dataset.pos)),
   'round-hold': () => hold(),
   'round-continue': () => next(),
@@ -478,7 +534,7 @@ export const actions = {
   'round-done': () => {
     stopCelebrations();
     end = null;
-    go('home', { dir: 'pop' });
+    go('today', { dir: 'pop' });
   },
   'chest-open': () => openChest(),
 };

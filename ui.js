@@ -39,10 +39,12 @@ export const icon = {
   today: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
   decks: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 3h8"/></svg>',
   progress: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>',
+  exam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>',
+  mistakes: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>',
   settings: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>',
 };
 
-export const topbar = (title, { backTo = 'home', right = '' } = {}) => `
+export const topbar = (title, { backTo = 'today', right = '' } = {}) => `
   <header class="topbar">
     <button class="icon-btn" data-action="go" data-to="${backTo}" data-dir="pop" aria-label="Back">${icon.back}</button>
     <h1>${esc(title)}</h1>
@@ -56,11 +58,11 @@ export const largeTitle = (text, right = '') => `
     <h1 class="big">${esc(text)}</h1>
   </header>`;
 
-// Bottom tab bar. `to` is the screen each tab opens (renamed when the new
-// Today/Decks/Progress screens land).
+// Bottom tab bar. `to` is the screen each tab opens (Progress is still the
+// old Stats screen).
 const TABS = [
-  { id: 'today', label: 'Today', to: 'home' },
-  { id: 'decks', label: 'Decks', to: 'more' },
+  { id: 'today', label: 'Today', to: 'today' },
+  { id: 'decks', label: 'Decks', to: 'decks' },
   { id: 'progress', label: 'Progress', to: 'stats' },
   { id: 'settings', label: 'Settings', to: 'settings' },
 ];
@@ -70,10 +72,11 @@ export const tabbar = (active) => `
   </nav>`;
 
 // Grouped inset list. rows: array of row() strings. Optional section title above
-// and footnote below (foot is HTML; escape any user text in it).
-export const group = (rows, { title = '', foot = '' } = {}) => `
+// (with `aside` HTML at its right, e.g. a legend) and footnote below (foot is
+// HTML; escape any user text in it).
+export const group = (rows, { title = '', aside = '', foot = '' } = {}) => `
   <section class="group-wrap">
-    ${title ? `<h2 class="group-title">${esc(title)}</h2>` : ''}
+    ${title ? `<h2 class="group-title${aside ? ' has-aside' : ''}"><span>${esc(title)}</span>${aside}</h2>` : ''}
     <div class="group">${[].concat(rows).join('')}</div>
     ${foot ? `<p class="group-foot">${foot}</p>` : ''}
   </section>`;
@@ -174,5 +177,5 @@ export async function sendQueued(okMsg, queuedMsg) {
   if (!gh.getToken() || !navigator.onLine) { toast(queuedMsg); return; }
   const r = await gh.flush();
   toast(r.remaining === 0 ? okMsg : r.error ? `${queuedMsg} · ${r.error}` : queuedMsg);
-  if (current() === 'home' || current() === 'settings') rerender();
+  if (current() === 'today' || current() === 'settings') rerender();
 }

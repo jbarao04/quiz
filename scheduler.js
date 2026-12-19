@@ -188,6 +188,20 @@ export function mistakeIds({ questions, progress = {}, hidden = [], today, days 
     .map((q) => q.id);
 }
 
+// Anki-style counts per deck: `fresh` = never answered, `again` = due and last
+// answered wrong, `due` = other due. Questions answered today are left out of
+// again/due (once a day). Pass visible questions only.
+export function deckCounts(questions, progress, today, config = CONFIG) {
+  const out = {};
+  for (const q of questions) {
+    const c = (out[q.deck] ||= { fresh: 0, again: 0, due: 0 });
+    const p = progress?.[q.id];
+    if (!p) c.fresh += 1;
+    else if (p.lastSeen !== today && isDue(p, today, config)) c[p.lastResult === 'wrong' ? 'again' : 'due'] += 1;
+  }
+  return out;
+}
+
 // Allowed wrong answers for a test of `total` questions.
 export function maxWrongFor(total, config = CONFIG) {
   return Math.floor((total * config.passMaxWrong) / config.testSize);

@@ -11,7 +11,7 @@ export function showAdd() {
   const decks = [...new Set(questions.map((q) => q.deck))].sort();
   render(`
     <header class="sheet-head">
-      <button class="nav-btn" data-action="go" data-to="home" data-dir="pop">Cancel</button>
+      <button class="nav-btn" data-action="go" data-to="today" data-dir="pop">Cancel</button>
       <h1>Add question</h1>
       <span></span>
     </header>
@@ -33,7 +33,7 @@ export function submitAdd() {
   if (!note) return toast('Write a note first.');
   save(KEYS.lastDeck, deck);
   gh.enqueue(gh.questionRequest(note, deck, todayKey()));
-  go('home', { dir: 'pop' });
+  go('today', { dir: 'pop' });
   sendQueued('Sent ✓', 'Saved · will send when possible');
 }
 

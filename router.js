@@ -3,9 +3,14 @@
 // Must not import screens (they import this).
 
 const screens = {};
-let screen = 'home';
+const leaveHooks = {};
+let screen = 'today';
 
-export const register = (name, showFn) => { screens[name] = showFn; };
+// leave: optional cleanup run when go() moves away from this screen.
+export const register = (name, showFn, { leave } = {}) => {
+  screens[name] = showFn;
+  if (leave) leaveHooks[name] = leave;
+};
 export const current = () => screen;
 // Called by ui.render() so `current()` always names the screen on display.
 export const setCurrent = (name) => { screen = name; };
@@ -14,7 +19,8 @@ export const setCurrent = (name) => { screen = name; };
 // for the length of the transition only (later direct renders must not inherit it).
 let navSeq = 0;
 export function go(name, { dir } = {}) {
-  const show = screens[name] || screens.home;
+  const show = screens[name] || screens.today;
+  if (name !== screen) leaveHooks[screen]?.();
   const root = document.documentElement;
   const seq = ++navSeq;
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -29,4 +35,4 @@ export function go(name, { dir } = {}) {
   }
 }
 
-export const rerender = () => (screens[screen] || screens.home)();
+export const rerender = () => (screens[screen] || screens.today)();
