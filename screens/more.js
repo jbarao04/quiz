@@ -4,13 +4,13 @@ import { CONFIG } from '../config.js';
 import { masteryOf } from '../stats.js';
 import { load, KEYS } from '../storage.js';
 import { collections, visibleQuestions, getTest } from '../data.js';
-import { esc, render, topbar } from '../ui.js';
+import { esc, render, largeTitle, tabbar } from '../ui.js';
 
 export function showMore() {
   const t = getTest();
   const progress = load(KEYS.progress, {});
   render(`
-    ${topbar('More decks')}
+    ${largeTitle('Decks')}
     <div class="deck-list">
       ${collections.slice(1).map((c) => {
         const pool = visibleQuestions(c.id);
@@ -29,6 +29,7 @@ export function showMore() {
           </section>`;
       }).join('')}
     </div>
+    ${tabbar('decks')}
   `, 'more');
 }
 

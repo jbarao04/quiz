@@ -5,7 +5,7 @@ import { todayKey } from '../dates.js';
 import { emptyStats, currentDayStreak, masteryOf } from '../stats.js';
 import { load, KEYS } from '../storage.js';
 import { collections, visibleQuestions } from '../data.js';
-import { esc, render, topbar } from '../ui.js';
+import { esc, render, largeTitle, tabbar } from '../ui.js';
 
 function masteryCard(m, title) {
   const maxBox = Math.max(1, ...m.boxes, m.fresh);
@@ -30,7 +30,7 @@ export function showStats() {
   const titled = collections.length > 1;
   const cell = (v, label) => `<div class="stat"><b>${v}</b><i>${label}</i></div>`;
   render(`
-    ${topbar('Stats')}
+    ${largeTitle('Progress')}
     <section class="stat-grid">
       ${cell('🔥 ' + currentDayStreak(s, todayKey()), 'day streak')}
       ${cell(s.bestDayStreak, 'best day streak')}
@@ -44,6 +44,7 @@ export function showStats() {
     <h2 class="section-title">Mastery</h2>
     ${collections.map((c) => masteryCard(masteryOf(visibleQuestions(c.id), progress), titled ? c.title : '')).join('')}
     <p class="muted small">Box intervals: ${CONFIG.intervals.map((d, i) => `${i + 1}→${d}d`).join(' · ')}</p>
+    ${tabbar('progress')}
   `, 'stats');
 }
 

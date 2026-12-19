@@ -10,16 +10,21 @@ export const current = () => screen;
 // Called by ui.render() so `current()` always names the screen on display.
 export const setCurrent = (name) => { screen = name; };
 
-// dir: 'push' | 'pop' | 'tab' | undefined, exposed to CSS as html[data-nav].
+// dir: 'push' | 'pop' | 'tab' | undefined, exposed to CSS as html[data-nav]
+// for the length of the transition only (later direct renders must not inherit it).
+let navSeq = 0;
 export function go(name, { dir } = {}) {
   const show = screens[name] || screens.home;
-  document.documentElement.dataset.nav = dir || '';
+  const root = document.documentElement;
+  const seq = ++navSeq;
   if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (dir) root.dataset.nav = dir; else delete root.dataset.nav;
     const vt = document.startViewTransition(() => show());
     // A newer navigation skips this transition; that is not an error.
     vt.ready.catch(() => {});
-    vt.finished.catch(() => {});
+    vt.finished.catch(() => {}).finally(() => { if (seq === navSeq) delete root.dataset.nav; });
   } else {
+    delete root.dataset.nav;
     show();
   }
 }

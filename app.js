@@ -1,11 +1,13 @@
 // App controller: boot, screen registration, and event dispatch.
 // Screens live in screens/*.js; clicks are handled by one delegated listener
-// that dispatches on data-action attributes to the screens' `actions` maps.
+// (on document, so sheets outside #app work too) that dispatches on
+// data-action attributes to the screens' `actions` maps.
 
 import * as gh from './github.js';
 import { loadQuestions } from './data.js';
 import { register, go, current } from './router.js';
 import { closeZoom } from './ui.js';
+import { unlockAudio } from './sound.js';
 import * as home from './screens/home.js';
 import * as more from './screens/more.js';
 import * as exam from './screens/exam.js';
@@ -29,11 +31,11 @@ const keyHandlers = { test: exam.keys };
 // ---------------------------------------------------------------- routing & events
 
 const actions = {
-  go: (el) => go(el.dataset.to),
+  go: (el) => go(el.dataset.to, { dir: el.dataset.dir }),
   ...home.actions, ...more.actions, ...exam.actions, ...stats.actions, ...add.actions, ...settings.actions,
 };
 
-app.addEventListener('click', async (e) => {
+document.addEventListener('click', async (e) => {
   const el = e.target.closest('[data-action]');
   if (!el || el.disabled) return;
   if (el.tagName === 'A') e.preventDefault();
@@ -42,6 +44,7 @@ app.addEventListener('click', async (e) => {
 
 app.addEventListener('change', (e) => {
   if (e.target.id === 'import-file' && e.target.files[0]) settings.importProgress(e.target.files[0]);
+  if (e.target.id === 'sound') settings.setSound(e.target.checked);
 });
 
 app.addEventListener('submit', (e) => {
@@ -57,6 +60,9 @@ document.addEventListener('keydown', (e) => {
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
   keyHandlers[current()]?.(e);
 });
+
+// Browsers only allow audio after a user gesture: unlock it on the first tap.
+document.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
 
 window.addEventListener('online', () => gh.flush().then(() => current() === 'home' && home.showHome()));
 

@@ -1,5 +1,6 @@
 // Shared UI helpers: HTML escaping, render into #app, toast, icons, top bar,
-// confetti, full-screen image viewer, and the outbox flush used by several screens.
+// large title, tab bar, grouped lists, sheet/overlay/banner layers, confetti,
+// full-screen image viewer, and the outbox flush used by several screens.
 
 import { setCurrent, current, rerender } from './router.js';
 import * as gh from './github.js';
@@ -31,14 +32,112 @@ export const icon = {
   gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>',
   back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
+  sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+  outbox: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z"/></svg>',
+  upload: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7 8l5-5 5 5M5 14v5h14v-5"/></svg>',
+  download: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 14v5h14v-5"/></svg>',
+  plus: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>',
+  today: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg>',
+  decks: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="14" rx="3"/><path d="M8 3h8"/></svg>',
+  progress: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19V11M12 19V5M19 19v-6"/></svg>',
+  settings: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/></svg>',
 };
 
 export const topbar = (title, { backTo = 'home', right = '' } = {}) => `
   <header class="topbar">
-    <button class="icon-btn" data-action="go" data-to="${backTo}" aria-label="Back">${icon.back}</button>
+    <button class="icon-btn" data-action="go" data-to="${backTo}" data-dir="pop" aria-label="Back">${icon.back}</button>
     <h1>${esc(title)}</h1>
     <div class="topbar-right">${right}</div>
   </header>`;
+
+// iOS large title with an optional control row above it (e.g. a + button).
+export const largeTitle = (text, right = '') => `
+  <header class="large-title">
+    <div class="navrow">${right}</div>
+    <h1 class="big">${esc(text)}</h1>
+  </header>`;
+
+// Bottom tab bar. `to` is the screen each tab opens (renamed when the new
+// Today/Decks/Progress screens land).
+const TABS = [
+  { id: 'today', label: 'Today', to: 'home' },
+  { id: 'decks', label: 'Decks', to: 'more' },
+  { id: 'progress', label: 'Progress', to: 'stats' },
+  { id: 'settings', label: 'Settings', to: 'settings' },
+];
+export const tabbar = (active) => `
+  <nav class="tabbar" aria-label="Main">
+    ${TABS.map((t) => `<button class="tab" data-action="go" data-to="${t.to}" data-dir="tab"${t.id === active ? ' aria-current="page"' : ''}>${icon[t.id]}<span>${t.label}</span></button>`).join('')}
+  </nav>`;
+
+// Grouped inset list. rows: array of row() strings. Optional section title above
+// and footnote below (foot is HTML; escape any user text in it).
+export const group = (rows, { title = '', foot = '' } = {}) => `
+  <section class="group-wrap">
+    ${title ? `<h2 class="group-title">${esc(title)}</h2>` : ''}
+    <div class="group">${[].concat(rows).join('')}</div>
+    ${foot ? `<p class="group-foot">${foot}</p>` : ''}
+  </section>`;
+
+// One row of a grouped list. With `action` it is a button (chevron unless
+// `right` is given); otherwise a plain div. icon/right are HTML; title/sub are
+// text. attrs: extra raw attributes (data-*, aria-*). tone: 'accent' | 'danger'.
+export function row({ icon: ico = '', iconBg = 'var(--accent)', title = '', sub = '', right, action, attrs = '', tone = '' }) {
+  const cls = ['row', ico ? 'has-ico' : '', tone ? `tone-${tone}` : ''].filter(Boolean).join(' ');
+  const inner = `
+    ${ico ? `<span class="ico" style="background:${iconBg}" aria-hidden="true">${ico}</span>` : ''}
+    <span class="row-text"><span class="row-title">${esc(title)}</span>${sub ? `<small class="row-sub">${esc(sub)}</small>` : ''}</span>
+    ${right ?? (action && !tone ? '<span class="chev" aria-hidden="true">›</span>' : '')}`;
+  return action
+    ? `<button class="${cls}" data-action="${esc(action)}" ${attrs}>${inner}</button>`
+    : `<div class="${cls}" ${attrs}>${inner}</div>`;
+}
+
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// Mount a layer outside #app (re-renders don't touch it) and animate it in by
+// adding .open after a style flush. Returns close(), which animates out and removes.
+function layer(className, html, { label, backdropCloses = false } = {}) {
+  const el = document.createElement('div');
+  el.className = className;
+  el.innerHTML = html;
+  if (label) { el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', label); }
+  document.body.append(el);
+  void el.offsetHeight; // flush styles so adding .open transitions from the closed state
+  el.classList.add('open');
+  let closed = false;
+  const close = () => {
+    if (closed) return;
+    closed = true;
+    el.classList.remove('open');
+    setTimeout(() => el.remove(), reducedMotion() ? 0 : 320);
+  };
+  if (backdropCloses) el.addEventListener('click', (e) => { if (e.target === el) close(); });
+  return { el, close };
+}
+
+// Bottom sheet that slides up. Tapping the backdrop closes it unless modal.
+export function sheet(html, { modal = false } = {}) {
+  const { close } = layer('sheet-layer', `<div class="sheet"><div class="grab" aria-hidden="true"></div>${html}</div>`, { label: 'Sheet', backdropCloses: !modal });
+  return close;
+}
+
+// Full-screen moment (level up, chest…) on a blurred backdrop. Closes on tap or after ms.
+export function overlay(html, ms = 2400) {
+  const { el, close } = layer('overlay', `<div class="overlay-card">${html}</div>`, { label: 'Notice' });
+  el.addEventListener('click', close);
+  if (ms) setTimeout(close, ms);
+  return close;
+}
+
+// Drop-down banner from the top (achievement unlocked…). Hides itself.
+export function banner(html, ms = 3200) {
+  const { el, close } = layer('banner', html);
+  el.setAttribute('role', 'status');
+  el.addEventListener('click', close);
+  setTimeout(close, ms);
+  return close;
+}
 
 export function confetti(n) {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
