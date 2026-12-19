@@ -5,6 +5,9 @@
 
 import * as gh from './github.js';
 import { loadQuestions } from './data.js';
+import { load, save, KEYS } from './storage.js';
+import { todayKey } from './dates.js';
+import { loadGame, checkAchievements } from './game.js';
 import { register, go, current } from './router.js';
 import { closeZoom } from './ui.js';
 import { unlockAudio, audioRunning } from './sound.js';
@@ -47,7 +50,7 @@ document.addEventListener('click', async (e) => {
 });
 
 app.addEventListener('change', (e) => {
-  if (e.target.id === 'import-file' && e.target.files[0]) settings.importProgress(e.target.files[0]);
+  if (e.target.id === 'import-file' && e.target.files[0]) settings.importProgress(e.target.files[0]).then(migrateGame);
   if (e.target.id === 'sound') settings.setSound(e.target.checked);
 });
 
@@ -79,8 +82,18 @@ window.addEventListener('online', () => gh.flush().then(() => current() === 'tod
 
 // ---------------------------------------------------------------- boot
 
+// First run with the game layer: XP comes from past correct answers, and achievements
+// already earned unlock silently (no banners).
+export function migrateGame() {
+  if (load(KEYS.game) !== undefined) return;
+  const progress = load(KEYS.progress, {});
+  const game = loadGame(undefined, progress);
+  save(KEYS.game, checkAchievements(game, round.achContext(game, progress), todayKey()).game);
+}
+
 async function boot() {
   await loadQuestions();
+  migrateGame();
   today.showToday();
   if (gh.outbox().length) gh.flush().then((r) => { if (r.sent && current() === 'today') today.showToday(); });
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
