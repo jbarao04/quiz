@@ -8,18 +8,22 @@ import { load, KEYS } from './storage.js';
 let ctx = null;
 
 // Create or resume the AudioContext. Call from a user gesture. Resolves once
-// the context is running (or immediately if audio is unavailable).
+// the resume attempt settles (or immediately if audio is unavailable). Any
+// non-running state is resumed: 'suspended', and iOS's 'interrupted' (after
+// backgrounding or a phone call).
 export function unlockAudio() {
   try {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return Promise.resolve();
     if (!ctx) ctx = new AC();
-    if (ctx.state === 'suspended') return ctx.resume().catch(() => {});
+    if (ctx.state !== 'running') return ctx.resume().catch(() => {});
   } catch {
     ctx = null;
   }
   return Promise.resolve();
 }
+
+export const audioRunning = () => ctx?.state === 'running';
 
 export const soundOn = () => load(KEYS.settings, null)?.sound !== false;
 
@@ -61,8 +65,11 @@ const SOUNDS = {
 };
 
 // name: 'correct' | 'wrong' | 'critical' | 'levelup' | 'goal' | 'round' | 'achievement' | 'chest'
+// play() is always reached from a tap, so a stalled context gets another
+// resume attempt here (this sound is skipped; the next one plays).
 export function play(name) {
-  if (!ctx || ctx.state !== 'running' || !soundOn()) return;
+  if (!ctx || !soundOn()) return;
+  if (ctx.state !== 'running') { ctx.resume().catch(() => {}); return; }
   try {
     SOUNDS[name]?.();
   } catch {

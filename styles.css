@@ -233,8 +233,8 @@ button, .tabbar, .topbar, .large-title, .sheet-head, .group-title, .stats-strip,
   background: none; border: 0; border-radius: 0;
   text-align: left; font-size: 17px;
 }
-button.row { cursor: pointer; }
-button.row:active { background: var(--line); }
+button.row, label.row { cursor: pointer; -webkit-user-select: none; user-select: none; }
+button.row:active, label.row:active { background: var(--line); }
 /* Hairline between rows, inset past the icon like iOS. */
 .row + .row::before {
   content: ""; position: absolute; top: 0; left: 16px; right: 0;

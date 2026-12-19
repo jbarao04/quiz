@@ -16,7 +16,7 @@ export function showSettings() {
   render(`
     ${largeTitle('Settings')}
     ${group(row({
-      icon: icon.sound, iconBg: '#e0701b', title: 'Sound', sub: 'Chimes and effects',
+      icon: icon.sound, iconBg: '#e0701b', title: 'Sound', sub: 'Chimes and effects', label: true,
       right: `<input id="sound" class="switch" type="checkbox" role="switch" aria-label="Sound" ${soundOn() ? 'checked' : ''}>`,
     }))}
     ${group([

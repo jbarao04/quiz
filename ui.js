@@ -29,7 +29,6 @@ export function toast(msg) {
 }
 
 export const icon = {
-  gear: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg>',
   back: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>',
   close: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>',
   sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
@@ -80,9 +79,10 @@ export const group = (rows, { title = '', foot = '' } = {}) => `
   </section>`;
 
 // One row of a grouped list. With `action` it is a button (chevron unless
-// `right` is given); otherwise a plain div. icon/right are HTML; title/sub are
+// `right` is given); with `label` a <label> (tapping the row toggles the
+// control in `right`); otherwise a plain div. icon/right are HTML; title/sub are
 // text. attrs: extra raw attributes (data-*, aria-*). tone: 'accent' | 'danger'.
-export function row({ icon: ico = '', iconBg = 'var(--accent)', title = '', sub = '', right, action, attrs = '', tone = '' }) {
+export function row({ icon: ico = '', iconBg = 'var(--accent)', title = '', sub = '', right, action, attrs = '', tone = '', label = false }) {
   const cls = ['row', ico ? 'has-ico' : '', tone ? `tone-${tone}` : ''].filter(Boolean).join(' ');
   const inner = `
     ${ico ? `<span class="ico" style="background:${iconBg}" aria-hidden="true">${ico}</span>` : ''}
@@ -90,7 +90,7 @@ export function row({ icon: ico = '', iconBg = 'var(--accent)', title = '', sub 
     ${right ?? (action && !tone ? '<span class="chev" aria-hidden="true">›</span>' : '')}`;
   return action
     ? `<button class="${cls}" data-action="${esc(action)}" ${attrs}>${inner}</button>`
-    : `<div class="${cls}" ${attrs}>${inner}</div>`;
+    : label ? `<label class="${cls}" ${attrs}>${inner}</label>` : `<div class="${cls}" ${attrs}>${inner}</div>`;
 }
 
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;

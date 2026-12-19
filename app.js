@@ -7,7 +7,7 @@ import * as gh from './github.js';
 import { loadQuestions } from './data.js';
 import { register, go, current } from './router.js';
 import { closeZoom } from './ui.js';
-import { unlockAudio } from './sound.js';
+import { unlockAudio, audioRunning } from './sound.js';
 import * as home from './screens/home.js';
 import * as more from './screens/more.js';
 import * as exam from './screens/exam.js';
@@ -61,8 +61,15 @@ document.addEventListener('keydown', (e) => {
   keyHandlers[current()]?.(e);
 });
 
-// Browsers only allow audio after a user gesture: unlock it on the first tap.
-document.addEventListener('pointerdown', () => unlockAudio(), { once: true, capture: true });
+// Browsers only allow audio after a user gesture. iOS has accepted different
+// events over the years, so try on each of these until the context runs.
+const UNLOCK_EVENTS = ['pointerdown', 'touchend', 'click'];
+function unlock() {
+  unlockAudio().then(() => {
+    if (audioRunning()) UNLOCK_EVENTS.forEach((t) => document.removeEventListener(t, unlock, true));
+  });
+}
+UNLOCK_EVENTS.forEach((t) => document.addEventListener(t, unlock, true));
 
 window.addEventListener('online', () => gh.flush().then(() => current() === 'home' && home.showHome()));
 
