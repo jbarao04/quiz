@@ -139,3 +139,41 @@ test('summary: perfect only when every first try was correct', () => {
   assert.equal(summary({ ...make([]), total: 0 }).accuracy, 0);
   assert.equal(summary(make([])).perfect, false);
 });
+
+test('pruneRound keeps a finished round so the caller can finalize it', () => {
+  let r = make(['a', 'b']);
+  r = step(r, true);
+  r = step(r, true);
+  assert.equal(isDone(r), true);
+  const p = pruneRound(r, () => true);
+  assert.notEqual(p, null);
+  assert.equal(p.total, 2);
+});
+
+test('dropId on a retried-correct question keeps total', () => {
+  let r = make(['a', 'b']);
+  r = step(r, false); // a wrong -> a b a
+  r = step(r, true); // b ok
+  r = step(r, true); // a retry ok, advanced
+  assert.equal(isDone(r), true);
+  const d = dropId(r, 'a');
+  assert.equal(d.total, 2);
+  assert.ok(d.items.a);
+});
+
+test('dropId on a missed question before retry lowers total, items survive via earlier occurrence', () => {
+  let r = make(['a', 'b']);
+  r = step(r, false); // a wrong -> a b a, pos 1
+  const d = dropId(r, 'a');
+  assert.equal(d.total, 1);
+  assert.deepEqual(d.queue, ['a', 'b']);
+  assert.ok(d.items.a);
+});
+
+test('createRound dedupes ids and rejects bad option counts', () => {
+  const r = createRound({ ids: ['a', 'a', 'b'], optionCounts: { a: 2, b: 3 }, scope: { kind: 'deck', id: 'x' }, practice: false, startedAt: 't', rng });
+  assert.deepEqual(r.queue, ['a', 'b']);
+  assert.equal(r.total, 2);
+  assert.throws(() => createRound({ ids: ['a', 'z'], optionCounts: { a: 2 }, scope: {}, practice: false, startedAt: 't', rng }), /z/);
+  assert.throws(() => createRound({ ids: ['a'], optionCounts: { a: 0 }, scope: {}, practice: false, startedAt: 't', rng }), /a/);
+});
