@@ -92,7 +92,12 @@ gh label create remove-question --color c93a3a --description "Delete this questi
 | File | What it does |
 |---|---|
 | `index.html` | Shell: meta tags (PWA/iOS), loads KaTeX and `app.js` |
-| `app.js` | Screens (home, test, results, stats, add, settings), test flow, events |
+| `app.js` | Boot (first-run XP migration), screen registration, event dispatch |
+| `router.js`, `ui.js`, `data.js` | Screen switching, shared UI helpers (tabs, sheets, confetti), loaded questions and saved test |
+| `screens/` | `today`, `decks` (+ collections), `round`, `exam` (test + results), `progress`, `add`, `settings` |
+| `game.js` | XP, levels, daily goal, streak freezes, chests, achievements (pure, unit-tested) |
+| `session.js` | Round state: queue, combo, re-queued misses (pure, unit-tested) |
+| `sound.js` | Synthesized sounds and haptics |
 | `scheduler.js` | Leitner boxes and test composition (pure, unit-tested) |
 | `stats.js` | Streaks, records, mastery (pure, unit-tested) |
 | `dates.js` | Local-timezone day keys (`YYYY-MM-DD`) |

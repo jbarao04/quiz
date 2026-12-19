@@ -143,6 +143,65 @@ export function buildTest({ questions, progress = {}, hidden = [], today, rng = 
   return shuffle([...picked], rng);
 }
 
+// Picks the question ids for one round (a short, instant-feedback session).
+//
+// Normal: questions already answered today are left out (once a day), and at most
+// min(config.newPerRound, newLeft) new questions join, chosen deck-mixed.
+// Practice: only today's questions, never new ones.
+// Returns [] when nothing is left ("Done for today").
+export function buildRound({ questions, progress = {}, hidden = [], today, newLeft, practice = false, rng = Math.random, config = CONFIG }) {
+  const hiddenSet = new Set(hidden);
+  const visible = questions.filter((q) => !hiddenSet.has(q.id));
+  const answeredToday = (q) => progress[q.id]?.lastSeen === today;
+  let pool, allowed = 0;
+  if (practice) {
+    pool = visible.filter(answeredToday);
+  } else {
+    const fresh = visible.filter((q) => !progress[q.id]);
+    allowed = Math.max(0, Math.min(config.newPerRound, newLeft));
+    const chosen = new Set(mixDecks(fresh, rng).slice(0, allowed).map((q) => q.id));
+    pool = visible.filter((q) => (progress[q.id] ? !answeredToday(q) : chosen.has(q.id)));
+  }
+  if (!pool.length) return [];
+  return buildTest({ questions: pool, progress, today, rng, config: { ...config, testSize: config.roundSize, newPerTest: allowed } });
+}
+
+// Once-a-day rule: an answer moves the box and earns full XP only when it is the
+// first try in the round, outside practice, and the question wasn't answered today.
+export function countsFor({ practice, prev, today, firstTry }) {
+  return !practice && firstTry && prev?.lastSeen !== today;
+}
+
+// Recent mistakes: visible questions whose last answer was wrong within the last
+// `days` days, most recent first, at most `limit`. Questions already answered
+// today are left out (once a day) unless practising.
+export function mistakeIds({ questions, progress = {}, hidden = [], today, days = 7, limit = CONFIG.roundSize, practice = false }) {
+  const hiddenSet = new Set(hidden);
+  const recent = (p) => {
+    const d = daysBetween(p.lastSeen, today);
+    return (practice ? d >= 0 : d > 0) && d < days;
+  };
+  return questions
+    .filter((q) => !hiddenSet.has(q.id) && progress[q.id]?.lastResult === 'wrong' && recent(progress[q.id]))
+    .sort((a, b) => (progress[a.id].lastSeen < progress[b.id].lastSeen ? 1 : progress[a.id].lastSeen > progress[b.id].lastSeen ? -1 : 0))
+    .slice(0, limit)
+    .map((q) => q.id);
+}
+
+// Anki-style counts per deck: `fresh` = never answered, `again` = due and last
+// answered wrong, `due` = other due. Questions answered today are left out of
+// again/due (once a day). Pass visible questions only.
+export function deckCounts(questions, progress, today, config = CONFIG) {
+  const out = {};
+  for (const q of questions) {
+    const c = (out[q.deck] ||= { fresh: 0, again: 0, due: 0 });
+    const p = progress?.[q.id];
+    if (!p) c.fresh += 1;
+    else if (p.lastSeen !== today && isDue(p, today, config)) c[p.lastResult === 'wrong' ? 'again' : 'due'] += 1;
+  }
+  return out;
+}
+
 // Allowed wrong answers for a test of `total` questions.
 export function maxWrongFor(total, config = CONFIG) {
   return Math.floor((total * config.passMaxWrong) / config.testSize);

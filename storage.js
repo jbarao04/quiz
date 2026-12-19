@@ -13,6 +13,9 @@ export const KEYS = {
   token: 'githubToken', // fine-grained PAT, never leaves this device except to api.github.com
   lastDeck: 'lastDeck',
   lastSendError: 'lastSendError',
+  game: 'game', // XP, level, freezes, daily history
+  currentRound: 'currentRound', // round in progress
+  settings: 'settings', // user preferences
 };
 
 export function load(key, fallback) {
@@ -42,7 +45,7 @@ export function remove(key) {
 }
 
 // Keys included in Export / Import. The token is deliberately excluded.
-const BACKUP_KEYS = [KEYS.progress, KEYS.stats, KEYS.hidden, KEYS.outbox, KEYS.lastDeck, KEYS.currentTest];
+const BACKUP_KEYS = [KEYS.progress, KEYS.stats, KEYS.hidden, KEYS.outbox, KEYS.lastDeck, KEYS.currentTest, KEYS.game, KEYS.currentRound, KEYS.settings];
 
 export function exportData() {
   const data = {};

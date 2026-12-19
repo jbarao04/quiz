@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { applyAnswer, isDue, buildTest, shuffle, maxWrongFor } from '../scheduler.js';
+import { applyAnswer, isDue, buildTest, buildRound, mistakeIds, countsFor, deckCounts, shuffle, maxWrongFor } from '../scheduler.js';
 import { applyTestResult, emptyStats, currentDayStreak, masteryOf } from '../stats.js';
 import { daysBetween, addDays } from '../dates.js';
 import { CONFIG } from '../config.js';
@@ -221,4 +221,97 @@ test('buildTest: group rule gives way when the pool is too small', () => {
   const pool = Array.from({ length: 12 }, (_, i) => ({ id: 'q' + String(i + 1).padStart(4, '0'), deck: 'd', group: 'g' + (i % 2) }));
   const ids = buildTest({ questions: pool, today: T, rng: seeded() });
   assert.equal(ids.length, 12);
+});
+
+const deckQs = (n, start = 1) => qs(n, start).map((q, i) => ({ ...q, deck: 'd' + (i % 3) }));
+
+test('buildRound: skips questions answered today', () => {
+  const questions = deckQs(20);
+  const progress = {};
+  for (const q of questions.slice(0, 10)) progress[q.id] = entry(2, T);
+  const done = new Set(questions.slice(0, 10).map((q) => q.id));
+  const ids = buildRound({ questions, progress, today: T, newLeft: 20, rng: seeded(3) });
+  assert.ok(ids.length > 0);
+  assert.ok(ids.every((id) => !done.has(id)));
+});
+
+test('buildRound: new questions capped by newLeft', () => {
+  const questions = deckQs(30);
+  const ids = buildRound({ questions, progress: {}, today: T, newLeft: 3, rng: seeded(4) });
+  assert.equal(ids.length, 3);
+});
+
+test('buildRound: at most newPerRound new', () => {
+  const questions = deckQs(30);
+  const ids = buildRound({ questions, progress: {}, today: T, newLeft: 20, rng: seeded(5) });
+  assert.equal(ids.length, CONFIG.newPerRound);
+});
+
+test("buildRound: practice only uses today's questions", () => {
+  const questions = deckQs(40);
+  const progress = {};
+  for (const q of questions.slice(0, 20)) progress[q.id] = entry(2, T);
+  const todayIds = new Set(questions.slice(0, 20).map((q) => q.id));
+  const ids = buildRound({ questions, progress, today: T, newLeft: 20, practice: true, rng: seeded(6) });
+  assert.ok(ids.length > 0 && ids.length <= CONFIG.roundSize);
+  assert.ok(ids.every((id) => todayIds.has(id)));
+});
+
+test('buildRound: empty when everything was answered today and not practice', () => {
+  const questions = deckQs(10);
+  const progress = Object.fromEntries(questions.map((q) => [q.id, entry(2, T)]));
+  assert.deepEqual(buildRound({ questions, progress, today: T, newLeft: 20, rng: seeded(7) }), []);
+});
+
+test('mistakeIds: wrong in the last 7 days, visible only, most recent first, capped', () => {
+  const questions = qs(8);
+  const wrong = (lastSeen) => ({ ...entry(1, lastSeen), lastResult: 'wrong' });
+  const progress = {
+    q0001: wrong(addDays(T, -2)),
+    q0002: wrong(T),
+    q0003: wrong(addDays(T, -6)),
+    q0004: wrong(addDays(T, -7)), // too old
+    q0005: entry(2, T), // last answer correct
+    q0006: wrong(addDays(T, -1)), // hidden
+    q0007: wrong(addDays(T, -1)),
+  };
+  // Answered today: left out (once a day) unless practising.
+  assert.deepEqual(mistakeIds({ questions, progress, hidden: ['q0006'], today: T }), ['q0007', 'q0001', 'q0003']);
+  assert.deepEqual(mistakeIds({ questions, progress, hidden: ['q0006'], today: T, practice: true }), ['q0002', 'q0007', 'q0001', 'q0003']);
+  assert.deepEqual(mistakeIds({ questions, progress, today: T, limit: 2 }), ['q0006', 'q0007']);
+  assert.deepEqual(mistakeIds({ questions, progress: {}, today: T }), []);
+});
+
+test('countsFor: only the first try of the first answer of the day, outside practice', () => {
+  const y = entry(2, addDays(T, -1));
+  assert.equal(countsFor({ practice: false, prev: y, today: T, firstTry: true }), true);
+  assert.equal(countsFor({ practice: false, prev: undefined, today: T, firstTry: true }), true); // new question
+  assert.equal(countsFor({ practice: true, prev: y, today: T, firstTry: true }), false); // practice
+  assert.equal(countsFor({ practice: false, prev: y, today: T, firstTry: false }), false); // in-round retry
+  assert.equal(countsFor({ practice: false, prev: entry(2, T), today: T, firstTry: true }), false); // answered today
+});
+
+test("deckCounts: splits fresh, again and due and ignores today's answers", () => {
+  const q = (id, deck) => ({ id, deck });
+  const questions = [
+    q('q0001', 'ml'), q('q0002', 'ml'), q('q0003', 'ml'), q('q0004', 'ml'), q('q0005', 'ml'),
+    q('q0006', 'math'), q('q0007', 'math'), q('q0008', 'facts'),
+  ];
+  const wrong = (box, lastSeen) => ({ ...entry(box, lastSeen), lastResult: 'wrong' });
+  const progress = {
+    // q0001: no entry -> fresh
+    q0002: wrong(1, addDays(T, -1)), // due, last wrong -> again
+    q0003: entry(2, addDays(T, -1)), // box 2 (1 day), seen yesterday -> due
+    q0004: entry(1, T), // answered today -> not counted
+    q0005: wrong(1, T), // wrong today -> not counted (once a day)
+    q0006: entry(3, addDays(T, -1)), // box 3 (3 days), not due yet
+    q0007: wrong(2, addDays(T, -2)), // due, last wrong -> again
+    q0008: entry(5, addDays(T, -2)), // not due -> deck still listed with zeros
+  };
+  assert.deepEqual(deckCounts(questions, progress, T), {
+    ml: { fresh: 1, again: 1, due: 1 },
+    math: { fresh: 0, again: 1, due: 0 },
+    facts: { fresh: 0, again: 0, due: 0 },
+  });
+  assert.deepEqual(deckCounts([], {}, T), {});
 });

@@ -7,7 +7,7 @@
 //   VERSION bumps, so a painting downloads once and then works offline.
 // Bump VERSION when you add or rename shell files.
 
-const VERSION = 'v4';
+const VERSION = 'v5';
 const CACHE = `quiz-${VERSION}`;
 const IMG_CACHE = 'images-v1';
 const IMG_HOSTS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];
@@ -22,6 +22,8 @@ const FONTS = [
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'app.js', 'config.js', 'dates.js', 'scheduler.js', 'stats.js', 'storage.js', 'github.js', 'render.js',
+  'data.js', 'router.js', 'ui.js', 'sound.js', 'game.js', 'session.js',
+  'screens/today.js', 'screens/decks.js', 'screens/exam.js', 'screens/round.js', 'screens/progress.js', 'screens/add.js', 'screens/settings.js',
   'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   ...FONTS,

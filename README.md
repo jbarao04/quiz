@@ -53,24 +53,29 @@ revoke one without touching the other.
 
 ## Using it
 
-- **Start test**: 30 questions from every deck (at most about 5 per deck). Within
-  each deck, failed and due questions come first, then new ones, then the
-  least-known of the rest. Questions you already answered today only come back
-  when nothing else is left.
-- **More decks** holds the other collections (now: **Paintings**, 13 movements ×
-  3 painters × 3 paintings). Each collection has its own tests. Painting images
-  load from Wikimedia and are cached on the device after the first view. Tap an
-  image to see it full screen.
-- No feedback while answering. Go back and change answers freely, then **Submit**.
-  A test in progress is saved after every answer.
-- **Passed** means at most 3 wrong (scaled down for smaller tests).
+- **Today** is the home tab. **Start round** gives a short round with instant
+  feedback: right answers move on by themselves, misses come back at the end of
+  the round. Tabs: **Today**, **Decks**, **Progress**, **Settings**.
+- **Once a day:** a question's box only changes the first time you answer it each
+  day. Answer it again (Practice anyway) and you get a little practice XP, no box change.
+- **XP and levels:** every correct answer earns XP (more for hard ones, combos and
+  criticals). The **daily goal** is 100 answers; finishing a round or submitting an exam keeps your day
+  streak, and 7 goal days in a row earn a **streak freeze**, which covers a missed day.
+- **Decks** lists every deck; **More decks** holds the other collections (now:
+  **Paintings**, 13 movements × 3 painters × 3 paintings). Painting images load
+  from Wikimedia and are cached on the device after the first view. Tap an image
+  to see it full screen.
+- **Exam mode** (the **Exam** row, 30 questions): no feedback while answering, go back
+  and change answers freely, then **Submit**. A test in progress is saved after
+  every answer. **Passed** means at most 3 wrong (scaled down for smaller tests).
+  The once-a-day rule applies, and an exam earns XP too.
 - Right answer: the question moves up one box. Wrong: back to box 1. Box intervals
   are 0, 1, 3, 7 and 21 days. Box 5 counts as *mastered*.
 - **Remove question** on the results screen hides it on this device and files a
   `remove-question` issue so it gets deleted from `questions.json`.
 - **Settings → Export / Import progress** makes a JSON backup. Progress is
   per device on purpose; it isn't synced.
-- Desktop keys: `1`–`4` answer, `Enter` next/submit, `←` `→` move.
+- Desktop keys: `1`–`4` answer, `Enter` continue/next/submit, `←` `→` move in an exam.
 
 ## Adding questions
 
