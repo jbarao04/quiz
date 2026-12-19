@@ -1,7 +1,10 @@
 // Exam flow: starting a test, answering questions, submitting, and the results review.
 
 import { todayKey } from '../dates.js';
-import { applyAnswer, buildTest, shuffle, maxWrongFor } from '../scheduler.js';
+import { applyAnswer, buildTest, shuffle, maxWrongFor, countsFor } from '../scheduler.js';
+import { loadGame, examXp, recordActivity, checkAchievements } from '../game.js';
+import { achContext, celebrate, stopCelebrations } from './round.js';
+import { play, haptic } from '../sound.js';
 import { emptyStats, applyTestResult } from '../stats.js';
 import { load, save, remove, KEYS } from '../storage.js';
 import * as gh from '../github.js';
@@ -51,15 +54,12 @@ export function showTest() {
   const answered = t.items.filter((i) => i.chosen != null).length;
 
   render(`
-    <header class="topbar test-bar">
+    <header class="round-bar">
       <button class="icon-btn" data-action="go" data-to="today" aria-label="Leave test (it is saved)">${icon.close}</button>
-      <div class="progress" aria-label="Question ${t.index + 1} of ${n}">
-        <span class="progress-text">${t.index + 1} / ${n}</span>
-        <div class="bar"><div style="width:${(answered / n) * 100}%"></div></div>
-      </div>
-      <div class="topbar-right"></div>
+      <div class="bar" role="progressbar" aria-label="Question ${t.index + 1} of ${n}" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${answered}"><div style="width:${(answered / n) * 100}%"></div></div>
+      <span class="combo zero" aria-label="Question number">${t.index + 1}/${n}</span>
     </header>
-    <article class="card">
+    <article class="card round-card">
       ${collectionOf(q) === mainCollection() ? `<div class="deck">${esc(q.deck)}</div>` : '' /* in other collections the deck (e.g. a movement) can give the answer away */}
       ${questionImage(q.image)}
       <div class="question rich">${renderRich(q.question)}</div>
@@ -110,10 +110,17 @@ export function submitTest() {
 
   const today = todayKey();
   const progress = load(KEYS.progress, {});
+  let game = loadGame(load(KEYS.game), progress); // before progress changes (first-run migration reads it)
+  let countingCorrect = 0;
+  let practiceCorrect = 0;
   const items = t.items.map((it) => {
     const q = byId.get(it.id);
     const correct = it.chosen === q.answer;
-    progress[q.id] = applyAnswer(progress[q.id], correct, today);
+    // Once-a-day rule: only the first answer of the day to a question moves its box.
+    if (countsFor({ practice: false, prev: progress[q.id], today, firstTry: true })) {
+      progress[q.id] = applyAnswer(progress[q.id], correct, today);
+      if (correct) countingCorrect += 1;
+    } else if (correct) practiceCorrect += 1;
     // Snapshot the question so the review still works if it is later deleted.
     return { id: q.id, deck: q.deck, question: q.question, image: q.image, options: q.options, answer: q.answer, explanation: q.explanation, chosen: it.chosen, correct };
   });
@@ -121,11 +128,24 @@ export function submitTest() {
   const correct = items.filter((i) => i.correct).length;
   const maxWrong = maxWrongFor(total);
   const passed = total - correct <= maxWrong;
-  const { stats, records } = applyTestResult(load(KEYS.stats, emptyStats()), { correct, total, passed, today });
+  const perfect = total > 0 && correct === total;
+  const { stats, records, freezesUsed } = applyTestResult(load(KEYS.stats, emptyStats()), { correct, total, passed, today, freezes: game.freezes });
+  const xp = examXp({ countingCorrect, practiceCorrect, passed, perfect });
+  const act = recordActivity(game, { today, xp, answers: total, correct });
+  game = act.game;
+  if (passed) game.examsPassed += 1;
+  if (perfect) game.perfectExams += 1;
+  game.freezes = Math.max(0, game.freezes - freezesUsed);
+  const ach = checkAchievements(game, achContext(game, progress), today);
+  game = ach.game;
 
   save(KEYS.progress, progress);
   save(KEYS.stats, stats);
-  save(KEYS.lastResult, { date: today, collection: t.collection, correct, total, passed, maxWrong, records, items, fresh: true });
+  save(KEYS.game, game);
+  save(KEYS.lastResult, {
+    date: today, collection: t.collection, correct, total, passed, maxWrong, records, items, xp, fresh: true,
+    levelUp: act.levelUp, goalJustHit: act.goalJustHit, freezeEarned: act.freezeEarned, unlocked: ach.unlocked,
+  });
   remove(KEYS.currentTest);
   showResults();
 }
@@ -159,7 +179,7 @@ export function showResults() {
   const hidden = hiddenSet();
   const wrong = r.items.filter((i) => !i.correct);
   const right = r.items.filter((i) => i.correct);
-  const celebrate = r.fresh && (r.records.length || r.passed);
+  const burst = r.fresh && (r.records.length || r.passed);
 
   render(`
     ${topbar(r.collection && r.collection !== mainCollection() ? `Results · ${collectionTitle(r.collection)}` : 'Results')}
@@ -167,6 +187,7 @@ export function showResults() {
       <div class="score-num">${r.correct}<span>/ ${r.total}</span></div>
       <div class="verdict">${r.passed ? 'Passed' : 'Failed'}</div>
       <div class="muted">${r.total - r.correct} wrong · pass allows up to ${r.maxWrong}</div>
+      ${r.xp != null ? `<p class="xp-line"><b>+${r.xp} XP</b></p>` : ''}
     </section>
     ${r.records.length ? `<section class="records">${r.records.map((x) => `<div class="record">${esc(x.label)}</div>`).join('')}</section>` : ''}
     <div class="results-actions">
@@ -177,8 +198,18 @@ export function showResults() {
     <div class="results-actions"><button class="btn primary" data-action="start" data-collection="${esc(r.collection || mainCollection())}">New test</button></div>
   `, 'results');
 
-  if (celebrate) confetti(r.records.length ? 40 : 18);
+  if (burst) confetti(r.records.length ? 40 : 18);
+  if (r.fresh) {
+    play(r.passed ? 'round' : 'wrong');
+    haptic(r.passed ? 'success' : 'error');
+    celebrateResult(r);
+  }
   if (r.fresh) save(KEYS.lastResult, { ...r, fresh: false });
+}
+
+function celebrateResult(r) {
+  stopCelebrations();
+  celebrate({ levelUp: r.levelUp, goalJustHit: r.goalJustHit, freezeEarned: r.freezeEarned, unlocked: r.unlocked });
 }
 
 function removeQuestion(id) {

@@ -234,7 +234,7 @@ function answer(pos) {
   else openWrongSheet(q);
 }
 
-function achContext(game, progress) {
+export function achContext(game, progress) {
   const visible = visibleQuestions();
   const stats = { ...emptyStats(), ...load(KEYS.stats, {}) };
   return achievementContext(game, {
@@ -281,7 +281,7 @@ function showFeedback(pos, correct, xp, critical, q) {
 }
 
 // Level-up overlay, then goal confetti, then achievement banners, one after another.
-function celebrate({ levelUp, goalJustHit, freezeEarned, unlocked = [] }) {
+export function celebrate({ levelUp, goalJustHit, freezeEarned, unlocked = [] }) {
   const steps = [];
   if (levelUp) steps.push([2600, () => {
     play('levelup');
