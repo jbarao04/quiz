@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {
   emptyGame, loadGame, levelFor, answerXp, roundBonus, examXp, rollChest,
   recordActivity, newLeft, addNew, xpVsYesterday, heatmap,
+  ACHIEVEMENTS, achievementContext, checkAchievements, achievementProgress, deckMastersOf,
 } from '../game.js';
 import { addDays } from '../dates.js';
-import { CONFIG } from '../config.js';
+import { CONFIG, MAX_BOX } from '../config.js';
 
 const T = '2026-12-14'; // a Monday
 const fixed = (...vals) => { let i = 0; return () => vals[Math.min(i++, vals.length - 1)]; };
@@ -159,4 +160,46 @@ test('heatmap: 2 weeks has 14 cells, first is a Monday, cells after today are fu
   assert.equal(h[idx].level, 3);
   assert.equal(h.find((c) => c.day === T).level, 1);
   assert.equal(h[0].level, 0);
+});
+
+test('ACHIEVEMENTS has 24 unique ids', () => {
+  assert.equal(ACHIEVEMENTS.length, 24);
+  assert.equal(new Set(ACHIEVEMENTS.map((a) => a.id)).size, 24);
+  assert.ok(ACHIEVEMENTS.every((a) => a.emoji && a.title && a.target > 0 && a.stat));
+});
+
+test('checkAchievements unlocks streak7 once and reports it only the first time', () => {
+  const g = emptyGame();
+  const ctx = achievementContext(g, { bestDayStreak: 7, mastered: 0, deckMasters: 0 });
+  const first = checkAchievements(g, ctx, T);
+  assert.deepEqual(first.unlocked.map((a) => a.id).sort(), ['streak3', 'streak7']);
+  assert.equal(first.game.achievements.streak7, T);
+  const second = checkAchievements(first.game, ctx, addDays(T, 1));
+  assert.deepEqual(second.unlocked, []);
+  assert.equal(second.game.achievements.streak7, T);
+});
+
+test('deckMastersOf counts only fully mastered decks', () => {
+  const qs = [
+    { id: 'a', deck: 'x' }, { id: 'b', deck: 'x' },
+    { id: 'c', deck: 'y' }, { id: 'd', deck: 'z' },
+  ];
+  const progress = { a: { box: MAX_BOX }, b: { box: MAX_BOX }, c: { box: MAX_BOX }, d: { box: MAX_BOX - 1 } };
+  assert.equal(deckMastersOf(qs, progress), 2);
+  assert.equal(deckMastersOf(qs, { ...progress, b: { box: 1 } }), 1);
+  assert.equal(deckMastersOf([], progress), 0);
+});
+
+test('achievementProgress caps at target', () => {
+  const a = ACHIEVEMENTS.find((x) => x.id === 'mastered50');
+  assert.deepEqual(achievementProgress(a, { mastered: 20 }), [20, 50]);
+  assert.deepEqual(achievementProgress(a, { mastered: 80 }), [50, 50]);
+});
+
+test('loadGame repairs corrupt days and achievements', () => {
+  const g = loadGame({ xp: 5, days: [], achievements: 'x' }, {});
+  assert.deepEqual(g.days, {});
+  assert.deepEqual(g.achievements, {});
+  assert.equal(g.xp, 5);
+  assert.deepEqual(addNew({ ...emptyGame(), days: { [T]: { xp: 0, answers: 0, correct: 0 } } }, T, 'main', 2).days[T].newBy, { main: 2 });
 });

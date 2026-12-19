@@ -22,7 +22,7 @@ export const CONFIG = {
   // Most new questions introduced per day across all rounds.
   newPerDay: 20,
 
-  // XP needed in a day to reach the daily goal.
+  // Answers needed in a day to reach the daily goal (answers, not XP).
   dailyGoal: 100,
 
   // Streak freezes: most you can hold, and one is earned every N-day streak.

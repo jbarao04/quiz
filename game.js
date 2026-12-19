@@ -1,7 +1,7 @@
 // Game layer: XP, levels, daily goal, streak freezes, chests, history. Pure: no storage, no DOM,
 // no clock (`today` is passed in) and randomness only through an injected `rng`.
 
-import { CONFIG } from './config.js';
+import { CONFIG, MAX_BOX } from './config.js';
 import { addDays, daysBetween } from './dates.js';
 
 export function emptyGame() {
@@ -20,7 +20,10 @@ export function loadGame(saved, progress) {
     const correct = Object.values(progress || {}).reduce((n, e) => n + (Number(e?.timesCorrect) || 0), 0);
     return { ...emptyGame(), xp: CONFIG.xp.base * correct };
   }
-  return { ...emptyGame(), ...saved };
+  const game = { ...emptyGame(), ...saved };
+  if (!isPlainObject(game.days)) game.days = {};
+  if (!isPlainObject(game.achievements)) game.achievements = {};
+  return game;
 }
 
 // Reaching level L takes 100·L·(L−1) XP in total.
@@ -93,7 +96,8 @@ export function newLeft(game, today, collection, config = CONFIG) {
 
 export function addNew(game, today, collection, n) {
   const day = game.days[today] || { xp: 0, answers: 0, correct: 0, newBy: {} };
-  const newBy = { ...day.newBy, [collection]: (day.newBy[collection] ?? 0) + n };
+  const prev = day.newBy || {};
+  const newBy = { ...prev, [collection]: (prev[collection] ?? 0) + n };
   return { ...game, days: { ...game.days, [today]: { ...day, newBy } } };
 }
 
@@ -114,4 +118,64 @@ export function heatmap(game, today, weeks) {
     cells.push({ day, xp, level, future });
   }
   return cells;
+}
+
+const A = (id, emoji, title, target, stat) => ({ id, emoji, title, target, stat });
+export const ACHIEVEMENTS = [
+  A('streak3', '🔥', '3-day streak', 3, 'bestDayStreak'),
+  A('streak7', '🔥', '7-day streak', 7, 'bestDayStreak'),
+  A('streak30', '🔥', '30-day streak', 30, 'bestDayStreak'),
+  A('streak100', '🔥', '100-day streak', 100, 'bestDayStreak'),
+  A('combo10', '⚡', 'Combo ×10', 10, 'bestCombo'),
+  A('combo25', '⚡', 'Combo ×25', 25, 'bestCombo'),
+  A('perfect1', '💯', 'Perfect round', 1, 'perfectRounds'),
+  A('perfect10', '💯', 'Perfect round ×10', 10, 'perfectRounds'),
+  A('goal1', '🎯', 'Daily goal hit', 1, 'goalDays'),
+  A('goal7', '🎯', '7 goal days in a row', 7, 'bestGoalStreak'),
+  A('level5', '⭐', 'Level 5', 5, 'level'),
+  A('level10', '🌟', 'Level 10', 10, 'level'),
+  A('level25', '👑', 'Level 25', 25, 'level'),
+  A('mastered50', '🧠', '50 questions mastered', 50, 'mastered'),
+  A('mastered250', '🧠', '250 questions mastered', 250, 'mastered'),
+  A('mastered500', '🧠', '500 questions mastered', 500, 'mastered'),
+  A('answers100', '✅', '100 answers', 100, 'answersTotal'),
+  A('answers1000', '✅', '1,000 answers', 1000, 'answersTotal'),
+  A('answers5000', '✅', '5,000 answers', 5000, 'answersTotal'),
+  A('crit25', '💥', '25 critical hits', 25, 'criticals'),
+  A('exam1', '🎓', 'Exam passed', 1, 'examsPassed'),
+  A('examPerfect', '🏆', 'Perfect exam', 1, 'perfectExams'),
+  A('deckMaster', '📚', 'Deck mastered', 1, 'deckMasters'),
+  A('comeback', '🌱', 'Comeback', 1, 'comebacks'),
+];
+
+export function achievementContext(game, { bestDayStreak, mastered, deckMasters }) {
+  return {
+    bestDayStreak, mastered, deckMasters, level: levelFor(game.xp).level,
+    bestCombo: game.bestCombo, perfectRounds: game.perfectRounds, goalDays: game.goalDays,
+    bestGoalStreak: game.bestGoalStreak, answersTotal: game.answersTotal, criticals: game.criticals,
+    examsPassed: game.examsPassed, perfectExams: game.perfectExams, comebacks: game.comebacks,
+  };
+}
+
+// Records today's date for each newly met achievement; never re-reports one already unlocked.
+export function checkAchievements(game, ctx, today) {
+  const unlocked = ACHIEVEMENTS.filter((a) => !game.achievements[a.id] && (ctx[a.stat] ?? 0) >= a.target);
+  if (!unlocked.length) return { game, unlocked };
+  const achievements = { ...game.achievements };
+  for (const a of unlocked) achievements[a.id] = today;
+  return { game: { ...game, achievements }, unlocked };
+}
+
+export function achievementProgress(a, ctx) {
+  return [Math.min(ctx[a.stat] ?? 0, a.target), a.target];
+}
+
+// Decks (by `deck`) in which every question is in the top box. Empty decks never exist here.
+export function deckMastersOf(questions, progress) {
+  const decks = new Map();
+  for (const q of questions) {
+    const done = progress?.[q.id]?.box === MAX_BOX;
+    decks.set(q.deck, (decks.get(q.deck) ?? true) && done);
+  }
+  return [...decks.values()].filter(Boolean).length;
 }
