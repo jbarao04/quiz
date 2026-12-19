@@ -22,6 +22,8 @@ const FONTS = [
 const SHELL = [
   './', 'index.html', 'styles.css', 'manifest.webmanifest',
   'app.js', 'config.js', 'dates.js', 'scheduler.js', 'stats.js', 'storage.js', 'github.js', 'render.js',
+  'data.js', 'router.js', 'ui.js',
+  'screens/home.js', 'screens/more.js', 'screens/exam.js', 'screens/stats.js', 'screens/add.js', 'screens/settings.js',
   'vendor/katex/katex.min.js', 'vendor/katex/katex.min.css',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png',
   ...FONTS,
