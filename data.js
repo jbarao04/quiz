@@ -5,10 +5,12 @@ import { load, save, remove, KEYS } from './storage.js';
 
 export let questions = []; // visible + hidden; filter with visibleQuestions()
 export let byId = new Map();
-// Collections are separate question sets with their own tests ("Main", "Paintings", …).
-// The first one is the main collection, shown on the home screen; questions
-// without a "collection" field belong to it. The others live behind "More".
-export let collections = [{ id: 'main', title: 'Main' }];
+// Collections are separate question sets with their own rounds and tests
+// ("Transformers & LLMs", "Paintings", …). None is the default: every question
+// names its collection, and the home screen asks which one to study.
+// `showDecks`: deck names are safe to show (on cards, and as decks to study
+// alone); off where a deck name, such as an art movement, gives the answer away.
+export let collections = [];
 export let loadProblem = null;
 
 export async function loadQuestions() {
@@ -45,16 +47,24 @@ function cleanUpRemovedIds(lastId) {
 }
 
 export const hiddenSet = () => new Set(load(KEYS.hidden, []));
-export const mainCollection = () => collections[0].id;
-export const collectionOf = (q) => q.collection || mainCollection();
-export const collectionTitle = (id) => collections.find((c) => c.id === id)?.title || id;
+export const collectionOf = (q) => q?.collection ?? null;
+export const collectionById = (id) => collections.find((c) => c.id === id) ?? null;
+export const collectionTitle = (id) => collectionById(id)?.title || id;
+export const showsDecks = (id) => !!collectionById(id)?.showDecks;
+// The collection a saved test, result or round belongs to. Ones saved before the
+// old "main" collection was split up name a collection that no longer exists:
+// those take the collection of their first question that still has one.
+export function resolveCollection(id, ids = []) {
+  if (collectionById(id)) return id;
+  for (const qid of ids) { const c = collectionOf(byId.get(qid)); if (collectionById(c)) return c; }
+  return collections[0]?.id ?? null;
+}
 export const visibleQuestions = (collection) => {
   const h = hiddenSet();
   return questions.filter((q) => !h.has(q.id) && (!collection || collectionOf(q) === collection));
 };
 
 // Current test: { v, collection, startedAt, index, items: [{ id, order: [optionIdx...], chosen: optionIdx|null }] }
-// Tests saved before collections existed have no `collection`: they are main-collection tests.
 // Bump TEST_FORMAT when test composition changes: saved tests from an older
 // version are discarded if nothing in them has been answered yet.
 export const TEST_FORMAT = 2;
@@ -69,7 +79,7 @@ export function getTest() {
   t.items = t.items.filter((it) => byId.has(it.id));
   if (!t.items.length) return null;
   t.index = Math.min(Math.max(t.index || 0, 0), t.items.length - 1);
-  t.collection ||= mainCollection();
+  t.collection = resolveCollection(t.collection, t.items.map((it) => it.id));
   return t;
 }
 export const saveTest = (t) => save(KEYS.currentTest, t);

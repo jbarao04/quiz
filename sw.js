@@ -7,7 +7,7 @@
 //   VERSION bumps, so a painting downloads once and then works offline.
 // Bump VERSION when you add or rename shell files.
 
-const VERSION = 'v5';
+const VERSION = 'v6';
 const CACHE = `quiz-${VERSION}`;
 const IMG_CACHE = 'images-v1';
 const IMG_HOSTS = ['upload.wikimedia.org', 'thumb.wikimedia.org'];

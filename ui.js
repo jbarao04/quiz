@@ -119,8 +119,11 @@ function layer(className, html, { label, backdropCloses = false } = {}) {
 }
 
 // Bottom sheet that slides up. Tapping the backdrop closes it unless modal.
-export function sheet(html, { modal = false } = {}) {
-  const { close } = layer('sheet-layer', `<div class="sheet"><div class="grab" aria-hidden="true"></div>${html}</div>`, { label: 'Sheet', backdropCloses: !modal });
+// closeOnAction: any [data-action] tap inside closes it first (a picker); the
+// action itself still runs through the document-level dispatcher afterwards.
+export function sheet(html, { modal = false, closeOnAction = false, label = 'Sheet' } = {}) {
+  const { el, close } = layer('sheet-layer', `<div class="sheet"><div class="grab" aria-hidden="true"></div>${html}</div>`, { label, backdropCloses: !modal });
+  if (closeOnAction) el.addEventListener('click', (e) => { const a = e.target.closest('[data-action]'); if (a && !a.disabled) close(); });
   return close;
 }
 

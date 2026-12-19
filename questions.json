@@ -3,22 +3,29 @@
   "lastId": "q0914",
   "collections": [
     {
-      "id": "main",
-      "title": "Main"
+      "id": "llm",
+      "title": "Transformers & LLMs",
+      "showDecks": true
+    },
+    {
+      "id": "quotes",
+      "title": "Quotes"
     },
     {
       "id": "paintings",
       "title": "Paintings"
     },
     {
-      "id": "quotes",
-      "title": "Quotes"
+      "id": "unsorted",
+      "title": "Unsorted",
+      "showDecks": true
     }
   ],
   "questions": [
     {
       "id": "q0009",
       "deck": "transformers",
+      "collection": "llm",
       "question": "In scaled dot-product attention, what does $\\text{softmax}(QK^\\top / \\sqrt{d_k})$ produce?",
       "options": [
         "Normalized attention weights over the keys",
@@ -33,6 +40,7 @@
     {
       "id": "q0010",
       "deck": "transformers",
+      "collection": "llm",
       "question": "In attention $\\text{softmax}(QK^\\top / \\sqrt{d_k})V$, why is $V$ multiplied *outside* the softmax?",
       "options": [
         "Softmax turns scores into weights that average $V$",
@@ -47,6 +55,7 @@
     {
       "id": "q0011",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why do we divide attention scores by $\\sqrt{d_k}$?",
       "options": [
         "To keep dot-product variance near 1 so softmax stays out of saturation",
@@ -61,6 +70,7 @@
     {
       "id": "q0012",
       "deck": "transformers",
+      "collection": "llm",
       "question": "If $q, k$ have independent unit-variance entries and $d_k = 64$, what is the std dev of $q \\cdot k$ before scaling?",
       "options": [
         "64",
@@ -75,6 +85,7 @@
     {
       "id": "q0013",
       "deck": "transformers",
+      "collection": "llm",
       "question": "How does a causal mask block future tokens in decoder self-attention?",
       "options": [
         "Adds $-\\infty$ to future scores before softmax",
@@ -89,6 +100,7 @@
     {
       "id": "q0014",
       "deck": "transformers",
+      "collection": "llm",
       "question": "With $d_{model} = 512$ and $h = 8$ heads ($d_k = d_{model}/h$), what is each head's key dimension $d_k$?",
       "options": [
         "8",
@@ -103,6 +115,7 @@
     {
       "id": "q0015",
       "deck": "transformers",
+      "collection": "llm",
       "question": "After all heads finish attending in multi-head attention, how are their outputs combined?",
       "options": [
         "Concatenated and multiplied by $W^O$",
@@ -117,6 +130,7 @@
     {
       "id": "q0016",
       "deck": "transformers",
+      "collection": "llm",
       "question": "At fixed $d_{model}$ with $d_k = d_{model}/h$, how does doubling the number of heads $h$ affect $QK^\\top$ FLOPs?",
       "options": [
         "Unchanged, because each head is half as wide",
@@ -131,6 +145,7 @@
     {
       "id": "q0017",
       "deck": "transformers",
+      "collection": "llm",
       "question": "How does RoPE (Rotary Position Embedding) encode token position?",
       "options": [
         "Rotates $q$ and $k$ pairs by position-dependent angles",
@@ -145,6 +160,7 @@
     {
       "id": "q0018",
       "deck": "transformers",
+      "collection": "llm",
       "question": "In RoPE, why does $\\langle R_m q, R_n k \\rangle$ depend only on the relative offset $n - m$?",
       "options": [
         "Rotations compose: $R_m^\\top R_n = R_{n-m}$",
@@ -159,6 +175,7 @@
     {
       "id": "q0019",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Which formula shows a pre-norm transformer sublayer (block $F$)?",
       "options": [
         "$x + F(\\text{LN}(x))$",
@@ -173,6 +190,7 @@
     {
       "id": "q0020",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why does pre-norm train more stably than post-norm in deep transformers?",
       "options": [
         "The residual stream stays an unnormalized identity path for gradients",
@@ -187,6 +205,7 @@
     {
       "id": "q0021",
       "deck": "transformers",
+      "collection": "llm",
       "question": "What does RMSNorm remove compared with LayerNorm?",
       "options": [
         "Mean-centering (and usually the bias)",
@@ -201,6 +220,7 @@
     {
       "id": "q0022",
       "deck": "transformers",
+      "collection": "llm",
       "question": "In RMSNorm, what statistic divides the vector $x$?",
       "options": [
         "Root mean square: $\\sqrt{\\frac{1}{d}\\sum x_i^2 + \\epsilon}$",
@@ -215,6 +235,7 @@
     {
       "id": "q0023",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Which expression is a SwiGLU feed-forward block?",
       "options": [
         "$(\\text{Swish}(xW_1) \\odot xV)\\,W_2$",
@@ -229,6 +250,7 @@
     {
       "id": "q0024",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why do SwiGLU FFNs use hidden width $\\approx \\frac{8}{3}d$ instead of $4d$?",
       "options": [
         "SwiGLU has 3 weight matrices instead of 2, keeping params at $8d^2$",
@@ -243,6 +265,7 @@
     {
       "id": "q0025",
       "deck": "transformers",
+      "collection": "llm",
       "question": "How many weight matrices does a SwiGLU FFN have compared with a standard ReLU FFN?",
       "options": [
         "3 instead of 2 (adds a gating projection)",
@@ -257,6 +280,7 @@
     {
       "id": "q0026",
       "deck": "transformers",
+      "collection": "llm",
       "question": "A model uses GQA with 32 query heads and 8 KV heads. How many query heads share each KV head?",
       "options": [
         "2",
@@ -271,6 +295,7 @@
     {
       "id": "q0027",
       "deck": "transformers",
+      "collection": "llm",
       "question": "What is the main advantage of Grouped-Query Attention (GQA) over standard MHA?",
       "options": [
         "Shrinks the KV cache and memory bandwidth",
@@ -285,6 +310,7 @@
     {
       "id": "q0028",
       "deck": "transformers",
+      "collection": "llm",
       "question": "What is weight tying in a language model?",
       "options": [
         "Reusing the input embedding matrix as the output vocab projection",
@@ -299,6 +325,7 @@
     {
       "id": "q0029",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why do streaming LLMs keep the first few 'attention sink' tokens in the KV cache?",
       "options": [
         "Models dump excess softmax mass on initial tokens; evicting them breaks generation",
@@ -313,6 +340,7 @@
     {
       "id": "q0030",
       "deck": "transformers",
+      "collection": "llm",
       "question": "What does an induction-head circuit do in a transformer?",
       "options": [
         "On seeing $A$ after earlier $A\\,B$, attends to $B$ and copies it",
@@ -327,6 +355,7 @@
     {
       "id": "q0031",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why can't a 1-layer attention-only transformer form an induction head?",
       "options": [
         "The induction head needs keys written by an earlier previous-token head",
@@ -341,6 +370,7 @@
     {
       "id": "q0032",
       "deck": "transformers",
+      "collection": "llm",
       "question": "How does Byte-Pair Encoding (BPE) build its vocabulary?",
       "options": [
         "Repeatedly merges the most frequent adjacent pair of tokens",
@@ -355,6 +385,7 @@
     {
       "id": "q0033",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why do numbers often tokenize awkwardly under BPE?",
       "options": [
         "Frequency-based merges split digit strings inconsistently",
@@ -369,6 +400,7 @@
     {
       "id": "q0034",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "What is the standard training compute estimate for a dense transformer ($N$ params, $D$ tokens)?",
       "options": [
         "$6ND$ FLOPs",
@@ -383,6 +415,7 @@
     {
       "id": "q0035",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "Where does the factor 6 in $C \\approx 6ND$ come from?",
       "options": [
         "~2N FLOPs forward + ~4N FLOPs backward per token",
@@ -397,6 +430,7 @@
     {
       "id": "q0036",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "Roughly how many FLOPs does it take to train a 7B model on 1T tokens?",
       "options": [
         "$4.2 \\times 10^{22}$",
@@ -411,6 +445,7 @@
     {
       "id": "q0037",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "Ignoring attention, roughly how many FLOPs does a 13B model use to generate 1 token?",
       "options": [
         "$2.6 \\times 10^{10}$",
@@ -425,6 +460,7 @@
     {
       "id": "q0038",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "About how many parameters are in one standard transformer layer (4× FFN)?",
       "options": [
         "$12\\,d_{model}^2$",
@@ -439,6 +475,7 @@
     {
       "id": "q0039",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "A model has 32 layers and $d_{model} = 4096$. Using $12d^2$ per layer, roughly how many parameters is that?",
       "options": [
         "~6.4B",
@@ -453,6 +490,7 @@
     {
       "id": "q0040",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "In the KV-cache size formula $2 \\times n_{layers} \\times n_{kv} \\times d_{head} \\times \\text{seq\\_len} \\times \\text{bytes}$, what is the 2 for?",
       "options": [
         "Storing both Keys and Values",
@@ -467,6 +505,7 @@
     {
       "id": "q0041",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "32 layers, 8 KV heads, $d_{head}=128$, fp16 (2 bytes): what is the KV cache for an 8192-token sequence?",
       "options": [
         "1 GiB",
@@ -481,6 +520,7 @@
     {
       "id": "q0042",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "How does attention-score compute ($QK^\\top$) scale with sequence length $n$?",
       "options": [
         "$O(n^2 d)$",
@@ -495,6 +535,7 @@
     {
       "id": "q0043",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "If you double context length $n$, how do attention-score FLOPs and FFN FLOPs change?",
       "options": [
         "Scores 4×, FFN 2×",
@@ -509,6 +550,7 @@
     {
       "id": "q0044",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "What is Chinchilla's compute-optimal ratio of training tokens to parameters?",
       "options": [
         "~20 tokens per parameter",
@@ -523,6 +565,7 @@
     {
       "id": "q0045",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "By the Chinchilla rule of thumb, how many tokens is compute-optimal for a 10B model?",
       "options": [
         "~200B tokens",
@@ -537,6 +580,7 @@
     {
       "id": "q0046",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "Why do modern LLMs often train far beyond Chinchilla's 20 tokens/parameter?",
       "options": [
         "A smaller, over-trained model is much cheaper at inference",
@@ -551,6 +595,7 @@
     {
       "id": "q0047",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "Full fine-tuning with mixed-precision Adam uses roughly how many bytes per parameter (excluding activations)?",
       "options": [
         "16 bytes",
@@ -565,6 +610,7 @@
     {
       "id": "q0048",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "In mixed-precision Adam (16 bytes/param), what takes up the largest share (12 bytes)?",
       "options": [
         "fp32 master weights (4B) + Adam moments $m, v$ (4B + 4B)",
@@ -579,6 +625,7 @@
     {
       "id": "q0049",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "Roughly how much memory does full mixed-precision Adam fine-tuning of a 7B model need (before activations)?",
       "options": [
         "~112 GB",
@@ -593,6 +640,7 @@
     {
       "id": "q0050",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "LoRA replaces $\\Delta W$ on a $d \\times k$ matrix with $BA$ of rank $r$. How many trainable parameters is that?",
       "options": [
         "$r(d + k)$",
@@ -607,6 +655,7 @@
     {
       "id": "q0051",
       "deck": "llm-numbers",
+      "collection": "llm",
       "question": "LoRA with rank $r = 8$ on a $4096 \\times 4096$ matrix trains how many parameters?",
       "options": [
         "65,536",
@@ -621,6 +670,7 @@
     {
       "id": "q0052",
       "deck": "optimization",
+      "collection": "llm",
       "question": "In Adam, what do the first moment $m_t$ and second moment $v_t$ track?",
       "options": [
         "Running mean of gradients ($g_t$) and squared gradients ($g_t^2$)",
@@ -635,6 +685,7 @@
     {
       "id": "q0053",
       "deck": "optimization",
+      "collection": "llm",
       "question": "How does Adam correct the zero-initialization bias of $m_t$ at step $t$?",
       "options": [
         "$\\hat m_t = m_t / (1 - \\beta_1^t)$",
@@ -649,6 +700,7 @@
     {
       "id": "q0054",
       "deck": "optimization",
+      "collection": "llm",
       "question": "Why does Adam need bias correction in early steps?",
       "options": [
         "$m$ and $v$ start at zero, biasing early estimates toward zero",
@@ -663,6 +715,7 @@
     {
       "id": "q0055",
       "deck": "optimization",
+      "collection": "llm",
       "question": "With $\\beta_2 = 0.999$, by what factor does bias correction scale $v_1$ at step 1?",
       "options": [
         "1000",
@@ -677,6 +730,7 @@
     {
       "id": "q0056",
       "deck": "optimization",
+      "collection": "llm",
       "question": "With $\\beta_1=0.9, \\beta_2=0.999$ and *no* bias correction, how big is Adam's first step vs $\\eta$?",
       "options": [
         "~3.2× too large",
@@ -691,6 +745,7 @@
     {
       "id": "q0057",
       "deck": "optimization",
+      "collection": "llm",
       "question": "How does AdamW differ from Adam with L2 regularization?",
       "options": [
         "AdamW decays weights directly, outside the adaptive $1/\\sqrt{\\hat v_t}$ scaling",
@@ -705,6 +760,7 @@
     {
       "id": "q0058",
       "deck": "optimization",
+      "collection": "llm",
       "question": "In AdamW, what is subtracted from $\\theta_{t-1}$ in addition to the adaptive gradient step?",
       "options": [
         "$\\eta \\lambda \\theta_{t-1}$",
@@ -719,6 +775,7 @@
     {
       "id": "q0059",
       "deck": "optimization",
+      "collection": "llm",
       "question": "Why do LLMs use learning-rate warmup at the start of training?",
       "options": [
         "Early gradients and Adam's $v_t$ are unstable, so a high LR can cause divergence",
@@ -733,6 +790,7 @@
     {
       "id": "q0060",
       "deck": "optimization",
+      "collection": "llm",
       "question": "What does gradient clipping by global norm ($\\|g\\| > c$) do?",
       "options": [
         "Scales the whole gradient vector by $c / \\|g\\|$",
@@ -747,6 +805,7 @@
     {
       "id": "q0061",
       "deck": "optimization",
+      "collection": "llm",
       "question": "Why clip gradients by global norm instead of per-coordinate?",
       "options": [
         "Caps huge loss-spike steps while preserving the update direction",
@@ -761,6 +820,7 @@
     {
       "id": "q0062",
       "deck": "optimization",
+      "collection": "llm",
       "question": "How do bf16 and fp16 split their 15 non-sign bits (exponent / mantissa)?",
       "options": [
         "bf16: 8 exp, 7 mantissa; fp16: 5 exp, 10 mantissa",
@@ -775,6 +835,7 @@
     {
       "id": "q0063",
       "deck": "optimization",
+      "collection": "llm",
       "question": "Why does fp16 training need loss scaling while bf16 does not?",
       "options": [
         "fp16's 5-bit exponent underflows small gradients to zero; bf16 matches fp32's range",
@@ -789,6 +850,7 @@
     {
       "id": "q0064",
       "deck": "optimization",
+      "collection": "llm",
       "question": "Between bf16 and fp16, which one has *higher numerical precision* (more mantissa bits)?",
       "options": [
         "fp16 (10 mantissa bits vs 7)",
@@ -803,6 +865,7 @@
     {
       "id": "q0065",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "In SGD with momentum ($v_t = \\beta v_{t-1} + g_t$), what does the velocity $v_t$ do?",
       "options": [
         "Accumulates consistent gradient directions and cancels oscillations",
@@ -817,6 +880,7 @@
     {
       "id": "q0066",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "For an $L$-smooth function, what is the maximum step size $\\eta$ guaranteed to decrease the loss?",
       "options": [
         "$\\eta < 2/L$",
@@ -831,6 +895,7 @@
     {
       "id": "q0067",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "What does it mean for a function $f$ to be $L$-smooth?",
       "options": [
         "Its gradient is $L$-Lipschitz: $\\|\\nabla f(x) - \\nabla f(y)\\| \\le L\\|x - y\\|$",
@@ -845,6 +910,7 @@
     {
       "id": "q0068",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "Geometrically, what defines a convex function $f$?",
       "options": [
         "The chord between any two points lies on or above the graph",
@@ -859,6 +925,7 @@
     {
       "id": "q0069",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "For a differentiable convex function, where do tangent planes lie relative to the graph?",
       "options": [
         "Everywhere on or below the graph",
@@ -873,6 +940,7 @@
     {
       "id": "q0070",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "What bug did Reddi et al. find in Adam, and how did AMSGrad fix it?",
       "options": [
         "Adam can diverge when $v_t$ shrinks; AMSGrad takes $\\max(\\hat v_{t-1}, v_t)$",
@@ -887,6 +955,7 @@
     {
       "id": "q0071",
       "deck": "optimization",
+      "collection": "llm",
       "question": "What does μP (Maximal Update Parametrization) enable?",
       "options": [
         "Hyperparameters tuned on a small model transfer directly to wide models",
@@ -901,6 +970,7 @@
     {
       "id": "q0072",
       "deck": "optimization",
+      "collection": "llm",
       "question": "What does the Muon optimizer do to 2D weight-matrix updates?",
       "options": [
         "Orthogonalizes the momentum update via Newton–Schulz iterations",
@@ -915,6 +985,7 @@
     {
       "id": "q0073",
       "deck": "optimization",
+      "collection": "llm",
       "question": "Which parameters is Muon typically applied to (vs AdamW)?",
       "options": [
         "2D hidden weight matrices (while embeddings, heads, norms use AdamW)",
@@ -929,6 +1000,7 @@
     {
       "id": "q0074",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "Which variance is used by He initialization (for ReLU) vs Xavier (for tanh)?",
       "options": [
         "He: $2/\\text{fan\\_in}$; Xavier: $2/(\\text{fan\\_in}+\\text{fan\\_out})$",
@@ -943,6 +1015,7 @@
     {
       "id": "q0075",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "Why does He initialization use $2/\\text{fan\\_in}$ instead of $1/\\text{fan\\_in}$?",
       "options": [
         "ReLU zeroes half of its inputs, halving the variance",
@@ -957,6 +1030,7 @@
     {
       "id": "q0076",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "Sigmoid's max derivative is $0.25$. Through 10 sigmoid layers (ignoring weights), at most how much does a gradient shrink?",
       "options": [
         "~$10^{-6}$",
@@ -971,6 +1045,7 @@
     {
       "id": "q0077",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "Why do gradients vanish or explode exponentially with depth?",
       "options": [
         "Backprop multiplies one Jacobian per layer along the chain rule",
@@ -985,6 +1060,7 @@
     {
       "id": "q0078",
       "deck": "optimization",
+      "collection": "unsorted",
       "question": "What is a 'dead ReLU'?",
       "options": [
         "A unit whose input is always $\\le 0$, outputting 0 with zero gradient forever",
@@ -999,6 +1075,7 @@
     {
       "id": "q0079",
       "deck": "post-training",
+      "collection": "llm",
       "question": "In the KL-regularized RLHF objective, what two terms are balanced?",
       "options": [
         "Maximize expected reward minus $\\beta\\,\\mathrm{KL}(\\pi \\|\\, \\pi_{ref})$",
@@ -1013,6 +1090,7 @@
     {
       "id": "q0080",
       "deck": "post-training",
+      "collection": "llm",
       "question": "Under the Bradley–Terry preference model, what is $P(a \\succ b)$ given rewards $r_a, r_b$?",
       "options": [
         "$\\sigma(r_a - r_b)$",
@@ -1027,6 +1105,7 @@
     {
       "id": "q0081",
       "deck": "post-training",
+      "collection": "llm",
       "question": "What is the standard reward-model loss on a chosen/rejected pair?",
       "options": [
         "$-\\log \\sigma(r_{chosen} - r_{rejected})$",
@@ -1041,6 +1120,7 @@
     {
       "id": "q0082",
       "deck": "post-training",
+      "collection": "llm",
       "question": "What does the DPO loss optimize without training a separate reward model?",
       "options": [
         "Increases $\\log(\\pi/\\pi_{ref})$ for chosen responses over rejected ones",
@@ -1055,6 +1135,7 @@
     {
       "id": "q0083",
       "deck": "post-training",
+      "collection": "llm",
       "question": "In DPO, what acts as the model's implicit reward for response $y$?",
       "options": [
         "$\\beta \\log \\dfrac{\\pi(y|x)}{\\pi_{ref}(y|x)}$ (up to a prompt constant)",
@@ -1069,6 +1150,7 @@
     {
       "id": "q0084",
       "deck": "post-training",
+      "collection": "llm",
       "question": "Why does the intractable partition function $Z(x)$ disappear in DPO?",
       "options": [
         "Both responses share prompt $x$, so $\\beta\\log Z(x)$ cancels in $r_w - r_l$",
@@ -1082,7 +1164,8 @@
     },
     {
       "id": "q0085",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "In PPO's clipped objective $\\min(\\rho_t A_t,\\ \\text{clip}(\\rho_t, 1-\\epsilon, 1+\\epsilon) A_t)$, what is $\\rho_t$?",
       "options": [
         "Probability ratio $\\pi_\\theta(a_t|s_t) / \\pi_{\\theta_{old}}(a_t|s_t)$",
@@ -1096,7 +1179,8 @@
     },
     {
       "id": "q0086",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "Why does PPO take the `min` of the unclipped and clipped surrogate terms?",
       "options": [
         "Stops rewarding moves past $1 \\pm \\epsilon$, while still penalizing harmful moves",
@@ -1110,7 +1194,8 @@
     },
     {
       "id": "q0087",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "In PPO ($\\epsilon = 0.2$), a token has $A_t > 0$ and $\\rho_t = 1.5$. What is its policy gradient?",
       "options": [
         "Zero, because `min` picks the constant clipped term $1.2 A_t$",
@@ -1124,7 +1209,8 @@
     },
     {
       "id": "q0088",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "In PPO, when does a token *still* get a nonzero gradient even if $\\rho_t > 1 + \\epsilon$?",
       "options": [
         "When $A_t < 0$ (the move was harmful, so `min` keeps the unclipped penalty)",
@@ -1139,6 +1225,7 @@
     {
       "id": "q0089",
       "deck": "post-training",
+      "collection": "llm",
       "question": "How does GRPO compute advantages without a critic network?",
       "options": [
         "Samples a group of outputs per prompt and normalizes each reward within the group",
@@ -1153,6 +1240,7 @@
     {
       "id": "q0090",
       "deck": "post-training",
+      "collection": "llm",
       "question": "What is the main memory/compute advantage of GRPO over PPO for LLMs?",
       "options": [
         "Eliminates the value (critic) network",
@@ -1167,6 +1255,7 @@
     {
       "id": "q0091",
       "deck": "post-training",
+      "collection": "llm",
       "question": "What is 'reward hacking' in RLHF, and how does the KL penalty help?",
       "options": [
         "Policy exploits flaws in the reward model; KL keeps it near $\\pi_{ref}$",
@@ -1180,7 +1269,8 @@
     },
     {
       "id": "q0092",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "Which expression is the REINFORCE policy-gradient estimator?",
       "options": [
         "$\\mathbb{E}[\\nabla_\\theta \\log \\pi_\\theta(a|s)\\, R]$",
@@ -1194,7 +1284,8 @@
     },
     {
       "id": "q0093",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "What is the log-derivative trick used in policy gradients?",
       "options": [
         "$\\nabla_\\theta p_\\theta(x) = p_\\theta(x)\\, \\nabla_\\theta \\log p_\\theta(x)$",
@@ -1208,7 +1299,8 @@
     },
     {
       "id": "q0094",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "Why does subtracting a state-dependent baseline $b(s)$ keep REINFORCE unbiased?",
       "options": [
         "$\\mathbb{E}_{a \\sim \\pi}[\\nabla_\\theta \\log \\pi_\\theta(a|s)] = 0$",
@@ -1222,7 +1314,8 @@
     },
     {
       "id": "q0095",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "When does a baseline $b$ in policy gradients remain unbiased?",
       "options": [
         "When $b(s)$ depends only on state $s$, not on the sampled action $a$",
@@ -1236,7 +1329,8 @@
     },
     {
       "id": "q0096",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "What does the Bellman equation for $V^\\pi(s)$ express?",
       "options": [
         "Expected immediate reward plus discounted $\\gamma V^\\pi(s')$ under $\\pi$",
@@ -1250,7 +1344,8 @@
     },
     {
       "id": "q0097",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "How does the Bellman equation for $Q^\\pi(s,a)$ differ from $Q^*(s,a)$?",
       "options": [
         "$Q^\\pi$ takes expectation over $a' \\sim \\pi$; $Q^*$ takes $\\max_{a'}$",
@@ -1264,7 +1359,8 @@
     },
     {
       "id": "q0098",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "How is the advantage function $A^\\pi(s,a)$ defined, and what is its mean under $\\pi$?",
       "options": [
         "$Q^\\pi(s,a) - V^\\pi(s)$, with mean 0 under $a \\sim \\pi$",
@@ -1278,7 +1374,8 @@
     },
     {
       "id": "q0099",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "In GAE (Generalized Advantage Estimation), what does $\\lambda \\in [0, 1]$ trade off?",
       "options": [
         "$\\lambda=0$ is 1-step TD (low variance, higher bias); $\\lambda=1$ is Monte Carlo (unbiased, high variance)",
@@ -1292,7 +1389,8 @@
     },
     {
       "id": "q0100",
-      "deck": "post-training",
+      "deck": "rl",
+      "collection": "unsorted",
       "question": "In GAE, what is the one-step TD error $\\delta_t$?",
       "options": [
         "$r_t + \\gamma V(s_{t+1}) - V(s_t)$",
@@ -1307,6 +1405,7 @@
     {
       "id": "q0101",
       "deck": "post-training",
+      "collection": "llm",
       "question": "With $r = p(x)/q(x)$ and $x \\sim q$, which Schulman KL estimator is both unbiased and always $\\ge 0$?",
       "options": [
         "$k_3 = (r - 1) - \\log r$",
@@ -1321,6 +1420,7 @@
     {
       "id": "q0102",
       "deck": "post-training",
+      "collection": "llm",
       "question": "Why is Schulman's KL estimator $k_3 = (r - 1) - \\log r$ always $\\ge 0$?",
       "options": [
         "Because $\\log r \\le r - 1$ for all $r > 0$",
@@ -1335,6 +1435,7 @@
     {
       "id": "q0103",
       "deck": "post-training",
+      "collection": "llm",
       "question": "Why does adding $(r - 1)$ to $k_1 = -\\log r$ in $k_3$ leave the expectation unbiased?",
       "options": [
         "$\\mathbb{E}_q[r - 1] = 0$, because $\\mathbb{E}_q[p/q] = 1$",
@@ -1349,6 +1450,7 @@
     {
       "id": "q0104",
       "deck": "inference",
+      "collection": "llm",
       "question": "How does sampling temperature $T$ affect logits before softmax?",
       "options": [
         "Divides logits by $T$: $T < 1$ sharpens, $T > 1$ flattens",
@@ -1363,6 +1465,7 @@
     {
       "id": "q0105",
       "deck": "inference",
+      "collection": "llm",
       "question": "Two tokens have logits 2 and 0. At temperature $T = 2$, what is the probability of the first?",
       "options": [
         "~0.73",
@@ -1377,6 +1480,7 @@
     {
       "id": "q0106",
       "deck": "inference",
+      "collection": "llm",
       "question": "What does top-$k$ sampling do?",
       "options": [
         "Keeps the $k$ most probable tokens, renormalizes, and samples",
@@ -1391,6 +1495,7 @@
     {
       "id": "q0107",
       "deck": "inference",
+      "collection": "llm",
       "question": "What does top-$p$ (nucleus) sampling do?",
       "options": [
         "Keeps the smallest top-token set whose sum is $\\ge p$, renormalizes, and samples",
@@ -1405,6 +1510,7 @@
     {
       "id": "q0108",
       "deck": "inference",
+      "collection": "llm",
       "question": "Sorted probabilities are `0.5, 0.2, 0.15, 0.1, 0.05`. With top-$p = 0.8$, how many tokens are kept?",
       "options": [
         "1",
@@ -1419,6 +1525,7 @@
     {
       "id": "q0109",
       "deck": "inference",
+      "collection": "llm",
       "question": "How is perplexity defined from average per-token cross-entropy $H$ (in nats)?",
       "options": [
         "$\\exp(H)$",
@@ -1433,6 +1540,7 @@
     {
       "id": "q0110",
       "deck": "inference",
+      "collection": "llm",
       "question": "A model predicts uniformly over a 50,000-token vocabulary. What is its perplexity?",
       "options": [
         "50,000",
@@ -1447,6 +1555,7 @@
     {
       "id": "q0111",
       "deck": "inference",
+      "collection": "llm",
       "question": "A model's average cross-entropy is $\\ln 4$ nats/token. What is its perplexity?",
       "options": [
         "4",
@@ -1461,6 +1570,7 @@
     {
       "id": "q0112",
       "deck": "inference",
+      "collection": "llm",
       "question": "In speculative decoding (target $p$, draft $q$), when is a drafted token $x$ accepted?",
       "options": [
         "With probability $\\min(1, p(x)/q(x))$",
@@ -1475,6 +1585,7 @@
     {
       "id": "q0113",
       "deck": "inference",
+      "collection": "llm",
       "question": "In speculative decoding, if a drafted token is rejected, where is the replacement sampled from?",
       "options": [
         "Renormalized residual $\\max(0, p - q)$",
@@ -1489,6 +1600,7 @@
     {
       "id": "q0114",
       "deck": "inference",
+      "collection": "llm",
       "question": "Does speculative decoding approximate the target model $p$ or match its distribution exactly?",
       "options": [
         "Matches $p$ exactly (lossless speedup)",
@@ -1503,6 +1615,7 @@
     {
       "id": "q0115",
       "deck": "inference",
+      "collection": "llm",
       "question": "Where does FlashAttention's speedup come from?",
       "options": [
         "Tiling in fast on-chip SRAM to avoid $O(n^2)$ HBM reads/writes",
@@ -1517,6 +1630,7 @@
     {
       "id": "q0116",
       "deck": "inference",
+      "collection": "llm",
       "question": "How does FlashAttention compute an exact softmax block-by-block?",
       "options": [
         "Tracks running max and sum per row, rescaling earlier blocks via $e^{m - m'}$",
@@ -1531,6 +1645,7 @@
     {
       "id": "q0117",
       "deck": "inference",
+      "collection": "llm",
       "question": "Why does a Mixture-of-Experts (MoE) model need a load-balancing auxiliary loss?",
       "options": [
         "Prevents the router from sending most tokens to a few 'rich-get-richer' experts",
@@ -1545,6 +1660,7 @@
     {
       "id": "q0118",
       "deck": "inference",
+      "collection": "llm",
       "question": "An MoE layer has 8 experts and routes each token to the top 2. What fraction of expert params are active per token?",
       "options": [
         "25%",
@@ -1559,6 +1675,7 @@
     {
       "id": "q0119",
       "deck": "inference",
+      "collection": "llm",
       "question": "How does top-$k$ token-choice routing work in an MoE layer?",
       "options": [
         "Router scores experts per token, runs top-$k$, and sums outputs by gate weights",
@@ -1573,6 +1690,7 @@
     {
       "id": "q0120",
       "deck": "inference",
+      "collection": "llm",
       "question": "Why is quantizing LLM activations harder than quantizing weights?",
       "options": [
         "A few activation channels have huge outliers that crush resolution for normal values",
@@ -1587,6 +1705,7 @@
     {
       "id": "q0121",
       "deck": "inference",
+      "collection": "llm",
       "question": "Why does weight-only quantization (e.g. W4A16) speed up batch-size-1 decoding?",
       "options": [
         "Decoding is memory-bandwidth bound, and 4-bit weights cut bytes read per token",
@@ -1601,6 +1720,7 @@
     {
       "id": "q0122",
       "deck": "inference",
+      "collection": "llm",
       "question": "How do best-of-$n$ and sequential revision differ for test-time compute?",
       "options": [
         "Best-of-$n$ samples $n$ independent answers + verifier; sequential refines one attempt",
@@ -1615,6 +1735,7 @@
     {
       "id": "q0123",
       "deck": "inference",
+      "collection": "llm",
       "question": "What does logit soft-capping $c \\cdot \\tanh(z / c)$ do?",
       "options": [
         "Smoothly bounds logits to $(-c, c)$ while keeping gradients smooth",
@@ -1629,6 +1750,7 @@
     {
       "id": "q0124",
       "deck": "inference",
+      "collection": "llm",
       "question": "What does the auxiliary z-loss penalize during LLM training?",
       "options": [
         "$(\\log Z)^2$, keeping the softmax normalizer $Z = \\sum e^{z_i}$ near 1",
@@ -1643,6 +1765,7 @@
     {
       "id": "q0125",
       "deck": "distillation",
+      "collection": "llm",
       "question": "In knowledge distillation, which KL direction matches student $q$ to teacher $p$?",
       "options": [
         "$\\mathrm{KL}(p_{teacher} \\|\\, q_{student})$ (forward KL)",
@@ -1657,6 +1780,7 @@
     {
       "id": "q0126",
       "deck": "distillation",
+      "collection": "llm",
       "question": "Why is the soft-target distillation loss multiplied by $T^2$?",
       "options": [
         "Dividing logits by $T$ shrinks gradients by $\\sim 1/T^2$, so $T^2$ restores their scale",
@@ -1671,6 +1795,7 @@
     {
       "id": "q0127",
       "deck": "distillation",
+      "collection": "llm",
       "question": "Why use temperature $T > 1$ on teacher logits in distillation?",
       "options": [
         "Softens probabilities to reveal how the teacher ranks wrong classes",
@@ -1685,6 +1810,7 @@
     {
       "id": "q0128",
       "deck": "distillation",
+      "collection": "llm",
       "question": "Fitting a unimodal $q$ to a bimodal $p$: what does minimizing *reverse* KL, $\\mathrm{KL}(q \\|\\, p)$, do?",
       "options": [
         "Locks onto one mode (mode-seeking)",
@@ -1699,6 +1825,7 @@
     {
       "id": "q0129",
       "deck": "distillation",
+      "collection": "llm",
       "question": "Fitting a unimodal $q$ to a bimodal $p$: what does *forward* KL, $\\mathrm{KL}(p \\|\\, q)$, do?",
       "options": [
         "Stretches across both modes (mode-covering)",
@@ -1713,6 +1840,7 @@
     {
       "id": "q0130",
       "deck": "distillation",
+      "collection": "llm",
       "question": "What distinguishes on-policy from off-policy distillation?",
       "options": [
         "On-policy trains on the student's own sampled sequences; off-policy uses fixed/teacher data",
@@ -1727,6 +1855,7 @@
     {
       "id": "q0131",
       "deck": "distillation",
+      "collection": "llm",
       "question": "Why does on-policy distillation reduce exposure bias?",
       "options": [
         "The student learns to recover from its own imperfect prefixes",
@@ -1741,6 +1870,7 @@
     {
       "id": "q0132",
       "deck": "distillation",
+      "collection": "llm",
       "question": "With $K$ classes and label smoothing $\\epsilon$, what target distribution replaces one-hot?",
       "options": [
         "$(1 - \\epsilon)\\,\\text{one-hot} + \\epsilon / K$",
@@ -1755,6 +1885,7 @@
     {
       "id": "q0133",
       "deck": "distillation",
+      "collection": "llm",
       "question": "With label smoothing $\\epsilon = 0.1$ and $K = 10$ classes, what is the target probability for the true class?",
       "options": [
         "0.91",
@@ -1767,190 +1898,9 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0134",
-      "deck": "info-theory",
-      "question": "What is the entropy $H(P)$ of a discrete distribution $P$?",
-      "options": [
-        "$-\\sum_x P(x) \\log P(x)$",
-        "$\\sum_x P(x) \\log P(x)$",
-        "$-\\sum_x \\log P(x)$",
-        "$-\\sum_x P(x)^2 \\log P(x)$"
-      ],
-      "answer": 0,
-      "explanation": "Entropy is the expected surprise $\\mathbb{E}[-\\log P(x)]$, always $\\ge 0$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0135",
-      "deck": "info-theory",
-      "question": "An event has probability $1/8$. What is its information content in bits?",
-      "options": [
-        "3 bits",
-        "8 bits",
-        "0.125 bits",
-        "1/3 bit"
-      ],
-      "answer": 0,
-      "explanation": "$-\\log_2(1/8) = 3$ bits. Rarer events carry more information.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0136",
-      "deck": "info-theory",
-      "question": "What is the entropy of a uniform distribution over 8 outcomes?",
-      "options": [
-        "3 bits",
-        "8 bits",
-        "1 bit",
-        "2.08 bits"
-      ],
-      "answer": 0,
-      "explanation": "$\\log_2 8 = 3$ bits (uniform distributions maximize entropy for a given support size).",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0137",
-      "deck": "info-theory",
-      "question": "How does cross-entropy $H(P, Q)$ decompose into entropy and KL divergence?",
-      "options": [
-        "$H(P, Q) = H(P) + \\mathrm{KL}(P \\|\\, Q)$",
-        "$H(P, Q) = H(P) - \\mathrm{KL}(P \\|\\, Q)$",
-        "$H(P, Q) = H(Q) + \\mathrm{KL}(P \\|\\, Q)$",
-        "$H(P, Q) = H(P) + \\mathrm{KL}(Q \\|\\, P)$"
-      ],
-      "answer": 0,
-      "explanation": "Since $\\mathrm{KL}(P \\|\\, Q) \\ge 0$, cross-entropy is always at least the true data entropy $H(P)$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0138",
-      "deck": "info-theory",
-      "question": "Why does minimizing cross-entropy $H(P, Q_\\theta)$ also minimize $\\mathrm{KL}(P \\|\\, Q_\\theta)$?",
-      "options": [
-        "$H(P)$ is constant with respect to $\\theta$",
-        "Cross-entropy and KL are identical",
-        "Both are convex in $\\theta$",
-        "KL is always smaller than cross-entropy"
-      ],
-      "answer": 0,
-      "explanation": "Since $H(P, Q_\\theta) = H(P) + \\mathrm{KL}(P \\|\\, Q_\\theta)$ and $H(P)$ doesn't depend on $\\theta$, their gradients wrt $\\theta$ are identical.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0139",
-      "deck": "info-theory",
-      "question": "When can $\\mathrm{KL}(P \\|\\, Q)$ become infinite?",
-      "options": [
-        "When $Q(x) = 0$ somewhere that $P(x) > 0$",
-        "When $P(x) = 0$ somewhere that $Q(x) > 0$",
-        "Whenever $P$ and $Q$ are both Gaussians",
-        "Whenever $P = Q$"
-      ],
-      "answer": 0,
-      "explanation": "Because KL averages $P(x)\\log(P(x)/Q(x))$, putting zero probability on an event that actually happens under $P$ gives $\\infty$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0140",
-      "deck": "info-theory",
-      "question": "What is binary cross-entropy for label $y \\in \\{0, 1\\}$ and predicted probability $p$?",
-      "options": [
-        "$-\\big[y \\log p + (1 - y) \\log(1 - p)\\big]$",
-        "$-y \\log p$",
-        "$-\\big[p \\log y + (1 - p) \\log(1 - y)\\big]$",
-        "$-\\big[y \\log(1 - p) + (1 - y) \\log p\\big]$"
-      ],
-      "answer": 0,
-      "explanation": "Selects $-\\log p$ when $y=1$ and $-\\log(1-p)$ when $y=0$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0141",
-      "deck": "info-theory",
-      "question": "Binary cross-entropy is the negative log-likelihood of which probability distribution?",
-      "options": [
-        "Bernoulli",
-        "Gaussian",
-        "Laplace",
-        "Poisson"
-      ],
-      "answer": 0,
-      "explanation": "$P(y \\mid p) = p^y (1-p)^{1-y}$, whose negative log is binary cross-entropy.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0142",
-      "deck": "info-theory",
-      "question": "What does zero mutual information $I(X; Y) = 0$ imply?",
-      "options": [
-        "$X$ and $Y$ are fully independent",
-        "$X$ and $Y$ are merely uncorrelated, possibly dependent",
-        "$H(X) = H(Y)$",
-        "$X$ and $Y$ are deterministic functions of each other"
-      ],
-      "answer": 0,
-      "explanation": "$I(X; Y) = \\mathrm{KL}(P_{XY} \\|\\, P_X P_Y) = 0$ iff $P_{XY} = P_X P_Y$, which is full independence.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0143",
-      "deck": "info-theory",
-      "question": "In $\\mathrm{KL}(\\mathcal{N}(\\mu_1, \\sigma_1^2) \\|\\, \\mathcal{N}(\\mu_2, \\sigma_2^2))$, what happens when $\\sigma_1 = \\sigma_2 = \\sigma$?",
-      "options": [
-        "Simplifies to $\\dfrac{(\\mu_1 - \\mu_2)^2}{2\\sigma^2}$",
-        "Simplifies to $|\\mu_1 - \\mu_2| / \\sigma$",
-        "Equals zero for any $\\mu_1, \\mu_2$",
-        "Equals $(\\mu_1 - \\mu_2)^2$"
-      ],
-      "answer": 0,
-      "explanation": "With equal variances, the $\\log(\\sigma_2/\\sigma_1)$ and $\\frac{1}{2}$ terms cancel, leaving squared mean difference over $2\\sigma^2$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0144",
-      "deck": "info-theory",
-      "question": "What is $\\mathrm{KL}(\\mathcal{N}(0, 1) \\|\\, \\mathcal{N}(1, 1))$?",
-      "options": [
-        "0.5 nats",
-        "0.25 nats",
-        "1 nat",
-        "2 nats"
-      ],
-      "answer": 0,
-      "explanation": "Using $\\frac{(\\mu_1 - \\mu_2)^2}{2\\sigma^2} = \\frac{1^2}{2 \\cdot 1} = 0.5$ nats.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0145",
-      "deck": "info-theory",
-      "question": "What is the InfoNCE contrastive loss doing with 1 positive $y^+$ and $N-1$ negatives?",
-      "options": [
-        "Cross-entropy for classifying $y^+$ out of $N$ candidates",
-        "Binary classification on $y^+$ alone",
-        "Squared error between $f(x, y^+)$ and $1$",
-        "Minimizing $f(x, y^+)$ while ignoring negatives"
-      ],
-      "answer": 0,
-      "explanation": "InfoNCE applies softmax over all $N$ candidates and takes $-\\log$ of the positive's probability.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0146",
-      "deck": "info-theory",
-      "question": "Why does InfoNCE benefit from many negative samples $N$?",
-      "options": [
-        "It bounds mutual information $I(X;Y) \\ge \\log N - \\mathcal{L}$, capped at $\\log N$",
-        "InfoNCE equals $I(X;Y)$ exactly only when $N$ is large",
-        "More negatives make the loss convex",
-        "Negatives reduce the batch variance to zero"
-      ],
-      "answer": 0,
-      "explanation": "Since $\\mathcal{L} \\ge 0$, the MI lower bound can never exceed $\\log N$, so larger $N$ allows tighter representations.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0147",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What is the closed-form ordinary least squares (OLS) solution?",
       "options": [
         "$(X^\\top X)^{-1} X^\\top y$",
@@ -1965,6 +1915,7 @@
     {
       "id": "q0148",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "How does Ridge regression modify the OLS normal equations?",
       "options": [
         "$(X^\\top X + \\lambda I)^{-1} X^\\top y$",
@@ -1979,6 +1930,7 @@
     {
       "id": "q0149",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "Why does Ridge regression fix collinearity or $d > n$?",
       "options": [
         "Adding $\\lambda I$ shifts every eigenvalue of $X^\\top X$ up by $\\lambda$, making it invertible",
@@ -1993,6 +1945,7 @@
     {
       "id": "q0150",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "Minimizing squared error (MSE) is maximum likelihood under which noise model?",
       "options": [
         "i.i.d. Gaussian",
@@ -2007,6 +1960,7 @@
     {
       "id": "q0151",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "Minimizing absolute error (MAE) is maximum likelihood under which noise model?",
       "options": [
         "Laplace",
@@ -2021,6 +1975,7 @@
     {
       "id": "q0152",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "Which MAP priors correspond to Ridge ($L_2$) and Lasso ($L_1$) regularization?",
       "options": [
         "Ridge: Gaussian prior; Lasso: Laplace prior",
@@ -2035,6 +1990,7 @@
     {
       "id": "q0153",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "Why does Lasso ($L_1$) produce exact zeros when Ridge ($L_2$) does not?",
       "options": [
         "$L_1$ has a constant pull $\\lambda$ even near zero, while $L_2$'s pull $2\\lambda w$ vanishes",
@@ -2049,6 +2005,7 @@
     {
       "id": "q0154",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What is the derivative of the sigmoid $\\sigma(z)$?",
       "options": [
         "$\\sigma(z)(1 - \\sigma(z))$",
@@ -2063,6 +2020,7 @@
     {
       "id": "q0155",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What is the gradient of softmax + cross-entropy with respect to the logits?",
       "options": [
         "$\\hat y - y$",
@@ -2077,6 +2035,7 @@
     {
       "id": "q0156",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "Softmax outputs $(0.7, 0.2, 0.1)$ and class 0 is true. What is the gradient wrt the logits?",
       "options": [
         "$(-0.3,\\ 0.2,\\ 0.1)$",
@@ -2091,6 +2050,7 @@
     {
       "id": "q0157",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "For logistic regression (sigmoid + BCE), what is the gradient of the loss wrt weight vector $w$?",
       "options": [
         "$X^\\top (\\hat y - y)$",
@@ -2105,6 +2065,7 @@
     {
       "id": "q0158",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What is the bias–variance decomposition of expected squared error?",
       "options": [
         "$\\text{bias}^2 + \\text{variance} + \\text{noise}$",
@@ -2119,6 +2080,7 @@
     {
       "id": "q0159",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "In the classical bias–variance trade-off, how does strong regularization affect bias and variance?",
       "options": [
         "Raises bias, lowers variance",
@@ -2133,6 +2095,7 @@
     {
       "id": "q0160",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "Why do stacked linear layers without non-linearities collapse into a single linear layer?",
       "options": [
         "A composition of affine maps is still a single affine map",
@@ -2147,6 +2110,7 @@
     {
       "id": "q0161",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What does the Universal Approximation Theorem guarantee?",
       "options": [
         "A wide enough 1-hidden-layer MLP can approximate any continuous function on a compact set",
@@ -2161,6 +2125,7 @@
     {
       "id": "q0162",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What is the key limitation of the Universal Approximation Theorem in practice?",
       "options": [
         "It doesn't say how many neurons are needed or whether SGD can find the weights",
@@ -2175,6 +2140,7 @@
     {
       "id": "q0163",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What is backpropagation?",
       "options": [
         "Reverse-mode automatic differentiation to compute gradients efficiently",
@@ -2189,6 +2155,7 @@
     {
       "id": "q0164",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What happens in 'double descent' as model size grows past the interpolation threshold?",
       "options": [
         "Test error rises near interpolation, then falls again as the model gets even larger",
@@ -2203,6 +2170,7 @@
     {
       "id": "q0165",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What is 'grokking' in neural network training?",
       "options": [
         "Training accuracy hits 100% early, and generalization suddenly jumps much later",
@@ -2217,6 +2185,7 @@
     {
       "id": "q0166",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What does the Lottery Ticket Hypothesis claim?",
       "options": [
         "A dense network contains a sparse subnetwork that matches it when trained from its *original* init",
@@ -2231,6 +2200,7 @@
     {
       "id": "q0167",
       "deck": "classic-ml",
+      "collection": "unsorted",
       "question": "What is 'superposition' in neural networks?",
       "options": [
         "Packing more features than dimensions by using nearly orthogonal directions for sparse features",
@@ -2245,6 +2215,7 @@
     {
       "id": "q0168",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "What two terms does the VAE ELBO balance?",
       "options": [
         "Reconstruction log-likelihood minus $\\mathrm{KL}(q(z|x) \\|\\, p(z))$",
@@ -2259,6 +2230,7 @@
     {
       "id": "q0169",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "What is the exact gap between $\\log p(x)$ and the VAE ELBO?",
       "options": [
         "$\\mathrm{KL}(q(z|x) \\|\\, p(z|x))$",
@@ -2273,6 +2245,7 @@
     {
       "id": "q0170",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "Why does a VAE use the reparameterization trick $z = \\mu + \\sigma \\odot \\epsilon$?",
       "options": [
         "Moves randomness into $\\epsilon \\sim \\mathcal{N}(0,I)$ so gradients flow through $\\mu, \\sigma$",
@@ -2287,6 +2260,7 @@
     {
       "id": "q0171",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "In DDPM's forward process $q(x_t \\mid x_0)$, what are the mean and variance?",
       "options": [
         "Mean $\\sqrt{\\bar\\alpha_t}\\,x_0$, variance $(1 - \\bar\\alpha_t)I$",
@@ -2301,6 +2275,7 @@
     {
       "id": "q0172",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "How do you sample $x_t$ in one step from $x_0$ in a DDPM ($\\epsilon \\sim \\mathcal{N}(0,I)$)?",
       "options": [
         "$x_t = \\sqrt{\\bar\\alpha_t}\\,x_0 + \\sqrt{1 - \\bar\\alpha_t}\\,\\epsilon$",
@@ -2315,6 +2290,7 @@
     {
       "id": "q0173",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "In DDPM, how is $\\bar\\alpha_t$ defined from the noise schedule $\\beta_s$?",
       "options": [
         "$\\bar\\alpha_t = \\prod_{s=1}^t (1 - \\beta_s)$",
@@ -2329,6 +2305,7 @@
     {
       "id": "q0174",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "What does a standard DDPM network $\\epsilon_\\theta(x_t, t)$ learn to predict?",
       "options": [
         "The added noise $\\epsilon$ (via MSE loss)",
@@ -2343,6 +2320,7 @@
     {
       "id": "q0175",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "What does the Gumbel-softmax trick provide?",
       "options": [
         "A differentiable temperature-controlled approximation to categorical sampling",
@@ -2357,6 +2335,7 @@
     {
       "id": "q0176",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "What is the Gumbel-max trick for sampling from categorical probabilities $\\pi$?",
       "options": [
         "$\\arg\\max_i (\\log \\pi_i + g_i)$ with i.i.d. Gumbel(0,1) noise $g_i$",
@@ -2371,6 +2350,7 @@
     {
       "id": "q0177",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "Which is the importance-sampling identity for estimating $\\mathbb{E}_p[f(x)]$ using samples from $q$?",
       "options": [
         "$\\mathbb{E}_q\\!\\left[f(x)\\,\\dfrac{p(x)}{q(x)}\\right]$",
@@ -2385,6 +2365,7 @@
     {
       "id": "q0178",
       "deck": "generative",
+      "collection": "unsorted",
       "question": "When does importance sampling suffer from extreme variance?",
       "options": [
         "When $q$ rarely visits regions where $p$ is large, creating huge $p/q$ weights",
@@ -2399,6 +2380,7 @@
     {
       "id": "q0179",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "Which is the computational formula for variance $\\text{Var}(X)$?",
       "options": [
         "$\\mathbb{E}[X^2] - (\\mathbb{E}[X])^2$",
@@ -2413,6 +2395,7 @@
     {
       "id": "q0180",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "If $\\text{Var}(X) = 4$, what is $\\text{Var}(3X + 5)$?",
       "options": [
         "36",
@@ -2427,6 +2410,7 @@
     {
       "id": "q0181",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "What is $\\text{Var}(X + Y)$ in general?",
       "options": [
         "$\\text{Var}(X) + \\text{Var}(Y) + 2\\,\\text{Cov}(X, Y)$",
@@ -2441,6 +2425,7 @@
     {
       "id": "q0182",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "What is $\\text{Var}(X - Y)$?",
       "options": [
         "$\\text{Var}(X) + \\text{Var}(Y) - 2\\,\\text{Cov}(X, Y)$",
@@ -2455,6 +2440,7 @@
     {
       "id": "q0183",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "Which is the formula for $\\text{Cov}(X, Y)$?",
       "options": [
         "$\\mathbb{E}[XY] - \\mathbb{E}[X]\\,\\mathbb{E}[Y]$",
@@ -2469,6 +2455,7 @@
     {
       "id": "q0184",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "When does linearity of expectation $\\mathbb{E}[X + Y] = \\mathbb{E}[X] + \\mathbb{E}[Y]$ hold?",
       "options": [
         "Always, even if $X$ and $Y$ are dependent",
@@ -2483,6 +2470,7 @@
     {
       "id": "q0185",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "In a random permutation of $n$ items, what is the expected number of fixed points?",
       "options": [
         "1 (for any $n$)",
@@ -2497,6 +2485,7 @@
     {
       "id": "q0186",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "Standard error of the mean is $\\sigma / \\sqrt{n}$. How much more data halves it?",
       "options": [
         "4×",
@@ -2511,6 +2500,7 @@
     {
       "id": "q0187",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "A measurement has std dev $\\sigma = 10$. What is the standard error of the mean of 100 i.i.d. samples?",
       "options": [
         "1",
@@ -2525,6 +2515,7 @@
     {
       "id": "q0188",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "Why does unbiased sample variance divide by $n - 1$ instead of $n$?",
       "options": [
         "Deviations from sample mean $\\bar x$ are smaller than from true $\\mu$, losing 1 degree of freedom",
@@ -2539,6 +2530,7 @@
     {
       "id": "q0189",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "What is the law of total variance (EVE's law)?",
       "options": [
         "$\\text{Var}(Y) = \\mathbb{E}[\\text{Var}(Y|X)] + \\text{Var}(\\mathbb{E}[Y|X])$",
@@ -2553,6 +2545,7 @@
     {
       "id": "q0190",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "What is the law of total expectation?",
       "options": [
         "$\\mathbb{E}[Y] = \\mathbb{E}[\\mathbb{E}[Y|X]]$",
@@ -2567,6 +2560,7 @@
     {
       "id": "q0191",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "Disease prevalence is 1%. Test has 99% sensitivity and 5% false-positive rate. If you test positive, roughly what is $P(\\text{disease})$?",
       "options": [
         "~17%",
@@ -2581,6 +2575,7 @@
     {
       "id": "q0192",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "In Bayes' rule, how is the posterior proportional to likelihood and prior?",
       "options": [
         "Posterior $\\propto$ likelihood $\\times$ prior",
@@ -2595,6 +2590,7 @@
     {
       "id": "q0193",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "How do MLE and MAP estimation differ?",
       "options": [
         "MLE maximizes $p(D|\\theta)$; MAP maximizes $p(D|\\theta)p(\\theta)$",
@@ -2609,6 +2605,7 @@
     {
       "id": "q0194",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "In the Gaussian density $\\mathcal{N}(\\mu, \\sigma^2)$, what is the normalizing constant in front of $\\exp(-\\frac{(x-\\mu)^2}{2\\sigma^2})$?",
       "options": [
         "$\\dfrac{1}{\\sqrt{2\\pi\\sigma^2}}$",
@@ -2623,6 +2620,7 @@
     {
       "id": "q0195",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "What does the classical Central Limit Theorem require of the i.i.d. variables?",
       "options": [
         "Finite variance",
@@ -2637,6 +2635,7 @@
     {
       "id": "q0196",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "What becomes approximately normal under the Central Limit Theorem as $n \\to \\infty$?",
       "options": [
         "The distribution of the sample mean $\\bar X$",
@@ -2651,6 +2650,7 @@
     {
       "id": "q0197",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "For a convex function $f$, which direction does Jensen's inequality go?",
       "options": [
         "$f(\\mathbb{E}[X]) \\le \\mathbb{E}[f(X)]$",
@@ -2665,6 +2665,7 @@
     {
       "id": "q0198",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "What does Markov's inequality state (for $X \\ge 0$ and $a > 0$)?",
       "options": [
         "$P(X \\ge a) \\le \\mathbb{E}[X] / a$",
@@ -2679,6 +2680,7 @@
     {
       "id": "q0199",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "By Chebyshev's inequality, at least what fraction of *any* finite-variance distribution lies within $2\\sigma$ of the mean?",
       "options": [
         "75%",
@@ -2693,6 +2695,7 @@
     {
       "id": "q0200",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "How fast does Hoeffding's tail bound decay for the mean of $n$ independent bounded variables?",
       "options": [
         "Exponentially in $n t^2$: $2\\exp(-2nt^2/(b-a)^2)$",
@@ -2707,6 +2710,7 @@
     {
       "id": "q0201",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "Which key assumption unlocks each concentration bound (Markov, Chebyshev, Hoeffding)?",
       "options": [
         "Markov: non-negative; Chebyshev: finite variance; Hoeffding: independent & bounded",
@@ -2721,6 +2725,7 @@
     {
       "id": "q0202",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "How does the bootstrap generate a resample from a dataset of size $n$?",
       "options": [
         "Draws $n$ points *with* replacement",
@@ -2735,6 +2740,7 @@
     {
       "id": "q0203",
       "deck": "probability",
+      "collection": "unsorted",
       "question": "In a large bootstrap sample, roughly what fraction of original points appear at least once?",
       "options": [
         "~63%",
@@ -2749,6 +2755,7 @@
     {
       "id": "q0204",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "In the SVD $A = U\\Sigma V^\\top$, what are $U, \\Sigma, V$?",
       "options": [
         "$U, V$ have orthonormal columns; $\\Sigma$ is diagonal with non-negative singular values",
@@ -2763,6 +2770,7 @@
     {
       "id": "q0205",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "For a data matrix $X$ (rows = samples), what are the principal components?",
       "options": [
         "Top right-singular vectors of centered $X$",
@@ -2777,6 +2785,7 @@
     {
       "id": "q0206",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "If $X$ has singular values $\\sigma_i$, what are the eigenvalues of $X^\\top X$?",
       "options": [
         "$\\sigma_i^2$",
@@ -2791,6 +2800,7 @@
     {
       "id": "q0207",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "How do a square matrix's trace and determinant relate to its eigenvalues?",
       "options": [
         "Trace = sum of eigenvalues; determinant = product of eigenvalues",
@@ -2805,6 +2815,7 @@
     {
       "id": "q0208",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "What are the eigenvalues of $\\begin{pmatrix} 2 & 1 \\\\ 1 & 2 \\end{pmatrix}$?",
       "options": [
         "3 and 1",
@@ -2819,6 +2830,7 @@
     {
       "id": "q0209",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "What does the Cauchy–Schwarz inequality state?",
       "options": [
         "$|\\langle x, y \\rangle| \\le \\|x\\|\\,\\|y\\|$",
@@ -2833,6 +2845,7 @@
     {
       "id": "q0210",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "What is $\\nabla_x (x^\\top A x)$ for a general square matrix $A$?",
       "options": [
         "$(A + A^\\top)x$",
@@ -2847,6 +2860,7 @@
     {
       "id": "q0211",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "What is $\\nabla_x (b^\\top x)$?",
       "options": [
         "$b$",
@@ -2861,6 +2875,7 @@
     {
       "id": "q0212",
       "deck": "linear-algebra",
+      "collection": "unsorted",
       "question": "How do transpose and inverse distribute over a matrix product $AB$?",
       "options": [
         "$(AB)^\\top = B^\\top A^\\top$ and $(AB)^{-1} = B^{-1} A^{-1}$",
@@ -2874,7 +2889,8 @@
     },
     {
       "id": "q0213",
-      "deck": "linear-algebra",
+      "deck": "llm-numbers",
+      "collection": "llm",
       "question": "Why is a LoRA update $\\Delta W = BA$ ($B \\in \\mathbb{R}^{d \\times r}, A \\in \\mathbb{R}^{r \\times k}$) at most rank $r$?",
       "options": [
         "$\\text{rank}(BA) \\le \\min(\\text{rank}\\,B, \\text{rank}\\,A) \\le r$",
@@ -2889,6 +2905,7 @@
     {
       "id": "q0214",
       "deck": "numerics",
+      "collection": "unsorted",
       "question": "With $m = \\max_i x_i$, what is the log-sum-exp trick?",
       "options": [
         "$\\log \\sum_i e^{x_i} = m + \\log \\sum_i e^{x_i - m}$",
@@ -2903,6 +2920,7 @@
     {
       "id": "q0215",
       "deck": "numerics",
+      "collection": "unsorted",
       "question": "Why does subtracting $m = \\max_i x_i$ in log-sum-exp prevent overflow and underflow?",
       "options": [
         "The largest exponent becomes $e^0 = 1$, so no term overflows and the sum is $\\ge 1$",
@@ -2917,6 +2935,7 @@
     {
       "id": "q0216",
       "deck": "numerics",
+      "collection": "unsorted",
       "question": "What is the gradient of $\\text{logsumexp}(x)$ with respect to $x_i$?",
       "options": [
         "$\\text{softmax}(x)_i$",
@@ -2931,6 +2950,7 @@
     {
       "id": "q0217",
       "deck": "numerics",
+      "collection": "unsorted",
       "question": "Which operation on logits leaves softmax probabilities completely unchanged?",
       "options": [
         "Adding the same constant $c$ to every logit",
@@ -2945,6 +2965,7 @@
     {
       "id": "q0218",
       "deck": "numerics",
+      "collection": "unsorted",
       "question": "Why compute cross-entropy from logits (fused log-softmax) instead of probabilities?",
       "options": [
         "Probabilities can underflow to 0 and give $\\log 0 = -\\infty$; log-softmax stays finite",
@@ -2959,6 +2980,7 @@
     {
       "id": "q0219",
       "deck": "numerics",
+      "collection": "unsorted",
       "question": "In fp32, above roughly what value of $x$ does $e^x$ overflow to $\\infty$?",
       "options": [
         "~88.7",
@@ -2973,6 +2995,7 @@
     {
       "id": "q0220",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Which limit defines Euler's number $e$?",
       "options": [
         "$\\lim_{n \\to \\infty} (1 + 1/n)^n$",
@@ -2987,6 +3010,7 @@
     {
       "id": "q0221",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $\\lim_{n \\to \\infty} (1 + x/n)^n$?",
       "options": [
         "$e^x$",
@@ -3001,6 +3025,7 @@
     {
       "id": "q0222",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $\\lim_{n \\to \\infty} (1 - 1/n)^n$?",
       "options": [
         "$1/e \\approx 0.368$",
@@ -3015,6 +3040,7 @@
     {
       "id": "q0223",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is the approximate value of $e$?",
       "options": [
         "2.718",
@@ -3029,6 +3055,7 @@
     {
       "id": "q0224",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Which is the Taylor series of $e^x$?",
       "options": [
         "$\\sum_{n=0}^\\infty x^n / n!$",
@@ -3043,6 +3070,7 @@
     {
       "id": "q0225",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Which is the Taylor series of $\\ln(1 + x)$ for $|x| < 1$?",
       "options": [
         "$x - x^2/2 + x^3/3 - x^4/4 + \\cdots$",
@@ -3057,6 +3085,7 @@
     {
       "id": "q0226",
       "deck": "math",
+      "collection": "unsorted",
       "question": "For small $x$, what is the first-order approximation of $\\ln(1 + x)$?",
       "options": [
         "$x$",
@@ -3071,6 +3100,7 @@
     {
       "id": "q0227",
       "deck": "math",
+      "collection": "unsorted",
       "question": "In the Taylor series $\\sum_{n=0}^\\infty c_n (x - a)^n$ of $f$ around $a$, what is $c_n$?",
       "options": [
         "$f^{(n)}(a) / n!$",
@@ -3085,6 +3115,7 @@
     {
       "id": "q0228",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $\\frac{d}{dx} \\ln x$ (for $x > 0$)?",
       "options": [
         "$1/x$",
@@ -3099,6 +3130,7 @@
     {
       "id": "q0229",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $\\frac{d}{dx}\\, a^x$ for constant $a > 0$?",
       "options": [
         "$a^x \\ln a$",
@@ -3113,6 +3145,7 @@
     {
       "id": "q0230",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Which is the chain rule for $\\frac{d}{dx} f(g(x))$?",
       "options": [
         "$f'(g(x))\\,g'(x)$",
@@ -3127,6 +3160,7 @@
     {
       "id": "q0231",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Which is the quotient rule for $(f/g)'$?",
       "options": [
         "$(f'g - fg') / g^2$",
@@ -3141,6 +3175,7 @@
     {
       "id": "q0232",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Which is integration by parts?",
       "options": [
         "$\\int u\\,dv = uv - \\int v\\,du$",
@@ -3155,6 +3190,7 @@
     {
       "id": "q0233",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $\\int \\frac{1}{x}\\,dx$?",
       "options": [
         "$\\ln|x| + C$",
@@ -3169,6 +3205,7 @@
     {
       "id": "q0234",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $\\lim_{x \\to 0} \\frac{\\sin x}{x}$?",
       "options": [
         "1",
@@ -3183,6 +3220,7 @@
     {
       "id": "q0235",
       "deck": "math",
+      "collection": "unsorted",
       "question": "When does L'Hôpital's rule apply to $\\lim f(x)/g(x)$?",
       "options": [
         "Indeterminate forms $0/0$ or $\\infty/\\infty$ (when $\\lim f'/g'$ exists)",
@@ -3197,6 +3235,7 @@
     {
       "id": "q0236",
       "deck": "math",
+      "collection": "unsorted",
       "question": "For $|r| < 1$, what is the infinite geometric series $\\sum_{n=0}^\\infty r^n$?",
       "options": [
         "$1/(1-r)$",
@@ -3211,6 +3250,7 @@
     {
       "id": "q0237",
       "deck": "math",
+      "collection": "unsorted",
       "question": "With RL discount $\\gamma = 0.99$, roughly what is the effective horizon $\\sum_{t\\ge 0} \\gamma^t$?",
       "options": [
         "100",
@@ -3225,6 +3265,7 @@
     {
       "id": "q0238",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $1 + 2 + \\cdots + n$?",
       "options": [
         "$n(n+1)/2$",
@@ -3239,6 +3280,7 @@
     {
       "id": "q0239",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $1^2 + 2^2 + \\cdots + n^2$?",
       "options": [
         "$n(n+1)(2n+1)/6$",
@@ -3253,6 +3295,7 @@
     {
       "id": "q0240",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Does the harmonic series $\\sum_{n=1}^\\infty 1/n$ converge or diverge?",
       "options": [
         "Diverges, growing like $\\ln n$",
@@ -3267,6 +3310,7 @@
     {
       "id": "q0241",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is $\\sum_{n=1}^\\infty 1/n^2$ (the Basel problem)?",
       "options": [
         "$\\pi^2 / 6$",
@@ -3281,6 +3325,7 @@
     {
       "id": "q0242",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is the Gaussian integral $\\int_{-\\infty}^{\\infty} e^{-x^2}\\,dx$?",
       "options": [
         "$\\sqrt{\\pi}$",
@@ -3295,6 +3340,7 @@
     {
       "id": "q0243",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is Euler's identity?",
       "options": [
         "$e^{i\\pi} + 1 = 0$",
@@ -3309,6 +3355,7 @@
     {
       "id": "q0244",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is Euler's formula for $e^{i\\theta}$?",
       "options": [
         "$\\cos\\theta + i\\sin\\theta$",
@@ -3323,6 +3370,7 @@
     {
       "id": "q0245",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Which is Stirling's approximation for $n!$?",
       "options": [
         "$\\sqrt{2\\pi n}\\,(n/e)^n$",
@@ -3337,6 +3385,7 @@
     {
       "id": "q0246",
       "deck": "math",
+      "collection": "unsorted",
       "question": "In $(a + b)^n = \\sum_{k=0}^n c_k a^k b^{n-k}$, what is the coefficient $c_k$?",
       "options": [
         "$\\binom{n}{k}$",
@@ -3351,6 +3400,7 @@
     {
       "id": "q0247",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is the formula for $\\binom{n}{k}$?",
       "options": [
         "$\\dfrac{n!}{k!\\,(n - k)!}$",
@@ -3365,6 +3415,7 @@
     {
       "id": "q0248",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What is the logarithm change-of-base formula for $\\log_b x$?",
       "options": [
         "$\\ln x / \\ln b$",
@@ -3379,6 +3430,7 @@
     {
       "id": "q0249",
       "deck": "math",
+      "collection": "unsorted",
       "question": "Roughly what is $\\ln 2$?",
       "options": [
         "0.693",
@@ -3393,6 +3445,7 @@
     {
       "id": "q0250",
       "deck": "math",
+      "collection": "unsorted",
       "question": "How many bits is 1 nat?",
       "options": [
         "$\\log_2 e \\approx 1.443$ bits",
@@ -3407,6 +3460,7 @@
     {
       "id": "q0251",
       "deck": "math",
+      "collection": "unsorted",
       "question": "What does the Mean Value Theorem guarantee for a differentiable $f$ on $[a,b]$?",
       "options": [
         "Some $c \\in (a,b)$ has $f'(c) = \\frac{f(b)-f(a)}{b-a}$",
@@ -14039,6 +14093,7 @@
     {
       "id": "q0901",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why does FlashAttention avoid writing the $N \\times N$ attention matrix to GPU HBM?",
       "options": [
         "HBM bandwidth is the bottleneck, not compute FLOPs",
@@ -14053,6 +14108,7 @@
     {
       "id": "q0902",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why does RoPE extrapolate to longer contexts better than learned absolute position embeddings?",
       "options": [
         "It encodes relative offsets via rotation rather than a fixed table of positions",
@@ -14067,6 +14123,7 @@
     {
       "id": "q0903",
       "deck": "transformers",
+      "collection": "llm",
       "question": "Why is a KV cache used during autoregressive decoding, but *not* during training?",
       "options": [
         "Decoding generates 1 token at a time; training processes the whole sequence in parallel",
@@ -14081,6 +14138,7 @@
     {
       "id": "q0904",
       "deck": "transformers",
+      "collection": "llm",
       "question": "How does Sliding Window Attention (used in e.g. Mistral) bound KV-cache memory?",
       "options": [
         "Each token only attends to the previous $W$ tokens",
@@ -14095,6 +14153,7 @@
     {
       "id": "q0905",
       "deck": "inference",
+      "collection": "llm",
       "question": "How do the Prefill and Decode phases of LLM inference differ in hardware bottleneck?",
       "options": [
         "Prefill is compute-bound; Decode is memory-bandwidth-bound",
@@ -14109,6 +14168,7 @@
     {
       "id": "q0906",
       "deck": "inference",
+      "collection": "llm",
       "question": "What problem does PagedAttention (vLLM) solve for LLM serving?",
       "options": [
         "Eliminates KV-cache memory fragmentation using non-contiguous virtual pages",
@@ -14123,6 +14183,7 @@
     {
       "id": "q0907",
       "deck": "inference",
+      "collection": "llm",
       "question": "How does Multi-head Latent Attention (MLA, DeepSeek) shrink the KV cache?",
       "options": [
         "Projects keys and values into a single compressed low-rank latent vector",
@@ -14137,6 +14198,7 @@
     {
       "id": "q0908",
       "deck": "inference",
+      "collection": "llm",
       "question": "Why does continuous batching boost LLM serving throughput over static batching?",
       "options": [
         "Finished requests are replaced immediately at each decoding step, avoiding idle GPU padding",
@@ -14151,6 +14213,7 @@
     {
       "id": "q0909",
       "deck": "post-training",
+      "collection": "llm",
       "question": "In LLM post-training, what is the primary role of SFT vs RL?",
       "options": [
         "SFT teaches format and style via imitation; RL optimizes preferences or task success",
@@ -14165,6 +14228,7 @@
     {
       "id": "q0910",
       "deck": "post-training",
+      "collection": "llm",
       "question": "What is RLVR (RL with Verifiable Rewards), used in math and coding models?",
       "options": [
         "Replaces a learned reward model with an exact rule-based verifier (e.g. unit tests, answer check)",
@@ -14179,6 +14243,7 @@
     {
       "id": "q0911",
       "deck": "post-training",
+      "collection": "llm",
       "question": "Why does RL on verifiable problems produce long chain-of-thought reasoning (e.g. o1, R1)?",
       "options": [
         "RL reinforces intermediate reasoning trajectories that lead to correct final answers",
@@ -14193,6 +14258,7 @@
     {
       "id": "q0912",
       "deck": "post-training",
+      "collection": "llm",
       "question": "How do PPO/GRPO and DPO differ in terms of on-policy vs off-policy data?",
       "options": [
         "PPO/GRPO are on-policy (fresh rollouts from $\\pi_\\theta$); DPO is off-policy (fixed preference pairs)",
@@ -14207,6 +14273,7 @@
     {
       "id": "q0913",
       "deck": "post-training",
+      "collection": "llm",
       "question": "What is 'entropy collapse' (policy collapse) during RL fine-tuning?",
       "options": [
         "The policy becomes overconfident, loses output diversity, and stops exploring",
@@ -14221,6 +14288,7 @@
     {
       "id": "q0914",
       "deck": "post-training",
+      "collection": "llm",
       "question": "What is Goodhart's Law in RLHF ('reward model overoptimization')?",
       "options": [
         "As policy optimizes the proxy reward harder, proxy score rises while true human quality drops",
