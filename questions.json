@@ -4,8 +4,7 @@
   "collections": [
     {
       "id": "llm",
-      "title": "Transformers & LLMs",
-      "showDecks": true
+      "title": "Transformers & LLMs"
     },
     {
       "id": "quotes",
@@ -17,8 +16,7 @@
     },
     {
       "id": "unsorted",
-      "title": "Unsorted",
-      "showDecks": true
+      "title": "Unsorted"
     }
   ],
   "questions": [

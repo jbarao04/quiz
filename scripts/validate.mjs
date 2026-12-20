@@ -21,7 +21,7 @@ if (!Array.isArray(data.questions)) {
   data.questions = [];
 }
 
-// "collections": [{ id, title, showDecks? }]. There is no default collection:
+// "collections": [{ id, title }]. There is no default collection:
 // every question names one.
 const collections = data.collections;
 const collectionIds = new Set();
@@ -31,8 +31,7 @@ else collections.forEach((c, i) => {
   else if (collectionIds.has(c.id)) err('root', `duplicate collection ${c.id}`);
   else collectionIds.add(c.id);
   if (!c || typeof c.title !== 'string' || !c.title.trim()) err('root', `collections[${i}].title must be a non-empty string`);
-  if (c && c.showDecks !== undefined && typeof c.showDecks !== 'boolean') err('root', `collections[${i}].showDecks must be true or false`);
-  for (const k of Object.keys(c || {})) if (!['id', 'title', 'showDecks'].includes(k)) err('root', `collections[${i}] has unknown field "${k}"`);
+  for (const k of Object.keys(c || {})) if (!['id', 'title'].includes(k)) err('root', `collections[${i}] has unknown field "${k}"`);
 });
 
 const ALLOWED = new Set(['id', 'deck', 'collection', 'group', 'question', 'image', 'options', 'answer', 'explanation', 'created']);

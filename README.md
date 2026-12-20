@@ -56,6 +56,10 @@ revoke one without touching the other.
 - **Today** is the home tab. **Start round** asks which collection, then gives a
   short round with instant feedback: right answers move on by themselves, misses
   come back at the end of the round. Tabs: **Today**, **Decks**, **Progress**, **Settings**.
+- **One session at a time:** a round or an exam. Starting another one asks to
+  discard the one in progress.
+- **No daily limit:** each round puts due questions first and fills the rest with
+  new ones, so you can keep playing until you've seen every question today.
 - **Once a day:** a question's box only changes the first time you answer it each
   day. Answer it again (Practice anyway) and you get a little practice XP, no box change.
 - **XP and levels:** every correct answer earns XP (more for hard ones, combos and
@@ -65,7 +69,7 @@ revoke one without touching the other.
   × 3 painters × 3 paintings) and **Unsorted** (older math, probability, classic ML
   and RL questions, to be split into Math and RL). None is the default.
 - **Decks** lists the collections; each opens a page with Round, Exam and its decks.
-  In Transformers & LLMs (and Unsorted) a deck can be studied on its own. Painting
+  Every collection works the same way; tap a deck to study it on its own. Painting
   images load from Wikimedia and are cached on the device after the first view.
   Tap an image to see it full screen.
 - **Exam mode** (the **Exam** row, which asks which collection; 30 questions): no feedback while answering, go back

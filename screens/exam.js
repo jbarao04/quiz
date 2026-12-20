@@ -3,21 +3,26 @@
 import { todayKey } from '../dates.js';
 import { applyAnswer, buildTest, shuffle, maxWrongFor, countsFor } from '../scheduler.js';
 import { loadGame, examXp, recordActivity, checkAchievements } from '../game.js';
-import { achContext, celebrate, stopCelebrations } from './round.js';
+import { achContext, celebrate, stopCelebrations, getRound } from './round.js';
 import { play, haptic } from '../sound.js';
 import { emptyStats, applyTestResult } from '../stats.js';
 import { load, save, remove, KEYS } from '../storage.js';
 import * as gh from '../github.js';
 import { renderRich } from '../render.js';
-import { questions, byId, collectionOf, collectionTitle, collectionById, showsDecks, resolveCollection, hiddenSet, getTest, saveTest, TEST_FORMAT } from '../data.js';
+import { questions, byId, collectionOf, collectionTitle, collectionById, resolveCollection, hiddenSet, getTest, saveTest, TEST_FORMAT } from '../data.js';
 import { go } from '../router.js';
 import { esc, render, topbar, toast, icon, confetti, zoomImage, sendQueued } from '../ui.js';
 
 export function startTest(collection) {
   if (!collectionById(collection)) return toast('Pick a deck first.');
+  // One session at a time: the same exam continues; another exam or a round asks first.
   const running = getTest();
-  if (running && running.collection !== collection) {
-    if (!confirm(`A ${collectionTitle(running.collection)} test is in progress. Discard it and start a ${collectionTitle(collection)} test?`)) return;
+  if (running && running.collection === collection) return go('test');
+  if (running && !confirm(`A ${collectionTitle(running.collection)} exam is in progress. Discard it and start a ${collectionTitle(collection)} exam?`)) return;
+  const round = getRound({ quiet: true });
+  if (round) {
+    if (!confirm(`A round is in progress (${round.cleared} / ${round.total} answered). Discard it and start an exam?`)) return;
+    remove(KEYS.currentRound);
   }
   const pool = questions.filter((q) => collectionOf(q) === collection);
   const ids = buildTest({ questions: pool, progress: load(KEYS.progress, {}), hidden: [...hiddenSet()], today: todayKey() });
@@ -61,7 +66,6 @@ export function showTest() {
       <span class="combo zero" aria-label="Question number">${t.index + 1}/${n}</span>
     </header>
     <article class="card round-card">
-      ${showsDecks(collectionOf(q)) ? `<div class="deck">${esc(q.deck)}</div>` : '' /* elsewhere the deck (e.g. a movement) can give the answer away */}
       ${questionImage(q.image)}
       <div class="question rich">${renderRich(q.question)}</div>
     </article>

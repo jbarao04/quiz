@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
   emptyGame, loadGame, levelFor, answerXp, roundBonus, examXp, rollChest,
-  recordActivity, newLeft, addNew, xpVsYesterday, heatmap,
+  recordActivity, xpVsYesterday, heatmap,
   ACHIEVEMENTS, achievementContext, checkAchievements, achievementProgress, deckMastersOf,
 } from '../game.js';
 import { addDays } from '../dates.js';
@@ -68,7 +68,7 @@ test('recordActivity: crossing 100 answers sets goalJustHit once; second call sa
   assert.equal(b.game.goalDays, 1);
   assert.equal(b.game.goalStreak, 1);
   assert.equal(b.game.lastGoalDay, T);
-  assert.deepEqual(b.game.days[T], { xp: 20, answers: 100, correct: 91, newBy: {} });
+  assert.deepEqual(b.game.days[T], { xp: 20, answers: 100, correct: 91 });
   const c = recordActivity(b.game, { today: T, xp: 5, answers: 5, correct: 5 });
   assert.equal(c.goalJustHit, false);
   assert.equal(c.game.goalDays, 1);
@@ -131,14 +131,6 @@ test('loadGame({xp:5}, …) keeps saved fields and fills missing ones', () => {
   assert.deepEqual(g.days, {});
 });
 
-test('newLeft: 20 minus today newBy for that collection, never below 0', () => {
-  const g = addNew(addNew(emptyGame(), T, 'main', 5), T, 'main', 3);
-  assert.equal(newLeft(g, T, 'main'), 12);
-  assert.equal(newLeft(g, T, 'paintings'), 20);
-  assert.equal(newLeft(addNew(g, T, 'main', 50), T, 'main'), 0);
-  assert.equal(newLeft(g, addDays(T, 1), 'main'), 20);
-  assert.equal(emptyGame().days[T], undefined);
-});
 
 test('xpVsYesterday: today minus yesterday', () => {
   const g = { ...emptyGame(), days: { [T]: { xp: 80, answers: 0, correct: 0, newBy: {} }, [addDays(T, -1)]: { xp: 30, answers: 0, correct: 0, newBy: {} } } };
@@ -201,5 +193,4 @@ test('loadGame repairs corrupt days and achievements', () => {
   assert.deepEqual(g.days, {});
   assert.deepEqual(g.achievements, {});
   assert.equal(g.xp, 5);
-  assert.deepEqual(addNew({ ...emptyGame(), days: { [T]: { xp: 0, answers: 0, correct: 0 } } }, T, 'main', 2).days[T].newBy, { main: 2 });
 });

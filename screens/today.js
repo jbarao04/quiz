@@ -1,6 +1,7 @@
 // Today: streak and level chip, the daily-goal ring, one big Start round (or
-// Continue round / Done for today), then Exam, Review mistakes and the outbox note.
-// No collection is the default: Start round and Exam open a sheet to pick one.
+// Continue round / Continue exam / Done for today), then Exam, Review mistakes and
+// the outbox note. No collection is the default: Start round and Exam open a
+// sheet to pick one. Only one round or exam is in progress at a time.
 
 import { CONFIG } from '../config.js';
 import { todayKey, daysBetween, addDays } from '../dates.js';
@@ -66,11 +67,16 @@ function collectionState(progress, today) {
   });
 }
 
-// The main round button: Continue round, Start round (opens the deck picker), or Done for today.
-function roundCta({ round, state }) {
+// The main button: the one session in progress (Continue round or Continue exam),
+// else Start round (opens the deck picker), or Done for today.
+function mainCta({ round, test, state }) {
   if (round) {
     const where = round.scope ? `${esc(scopeTitle(round.scope))} · ` : '';
     return `<button class="btn primary cta" data-action="go" data-to="round" data-dir="push">Continue round<small>${where}${round.cleared} / ${round.total} answered${round.practice ? ' · practice' : ''}</small></button>`;
+  }
+  if (test) {
+    const answered = test.items.filter((i) => i.chosen != null).length;
+    return `<button class="btn primary cta" data-action="continue">Continue exam<small>${esc(collectionTitle(test.collection))} · ${answered} / ${test.items.length} answered</small></button>`;
   }
   if (state.some((s) => s.size)) {
     const due = state.reduce((n, s) => n + s.due, 0);
@@ -134,21 +140,21 @@ export function showToday() {
     ? `answers today · ~${Math.max(1, Math.ceil((remaining * SECONDS_PER_ANSWER) / 60))} min left`
     : '<span class="reached">Goal reached 🎉</span>';
 
-  // Exam row: the exam in progress, or the picker.
+  // One session at a time: while a round or an exam is in progress, Today offers
+  // only to continue or discard it. Otherwise: Exam (picker) and Review mistakes.
+  const active = round || test;
   const anyPool = state.some((s) => s.pool);
-  const examRow = test
-    ? row({
-      icon: icon.exam, title: 'Continue exam', action: 'continue',
-      sub: `${collectionTitle(test.collection)} · ${test.items.filter((i) => i.chosen != null).length} / ${test.items.length} answered`,
-    })
-    : row({
-      icon: icon.exam, title: 'Exam', action: 'pick-exam', attrs: anyPool ? '' : 'disabled',
-      sub: `Choose a deck · ${CONFIG.testSize} questions · pass with ≤ ${CONFIG.passMaxWrong} wrong`,
-    });
+  const examRow = row({
+    icon: icon.exam, title: 'Exam', action: 'pick-exam', attrs: anyPool ? '' : 'disabled',
+    sub: `Choose a deck · ${CONFIG.testSize} questions · pass with ≤ ${CONFIG.passMaxWrong} wrong`,
+  });
   const mistakes = mistakeIds({ questions, progress, hidden: [...hiddenSet()], today, practice: false, limit: Infinity }).length;
   const mistakesRow = mistakes
     ? row({ icon: icon.mistakes, iconBg: 'var(--bad)', title: 'Review mistakes', sub: `${mistakes} from this week`, action: 'round-start', attrs: 'data-kind="mistakes"' })
     : '';
+  const discard = round
+    ? '<button class="link-btn review-last danger" data-action="abandon-round">Discard the round in progress</button>'
+    : test ? '<button class="link-btn review-last danger" data-action="abandon">Discard the exam in progress</button>' : '';
 
   render(`
     ${largeTitle('Today', chip + plus)}
@@ -161,12 +167,10 @@ export function showToday() {
         ${beatYesterday(game, today)}
       </div>
     </section>
-    ${roundCta({ round, state })}
-    ${group([examRow, mistakesRow], {
-      foot: test ? '<button class="link-btn inline danger" data-action="abandon">Discard the exam in progress</button>' : '',
-    })}
+    ${mainCta({ round, test, state })}
+    ${active ? discard : group([examRow, mistakesRow])}
     ${outboxNote()}
-    ${last && !test ? `<button class="link-btn review-last" data-action="go" data-to="results" data-dir="push">Review last exam (${last.correct}/${last.total})</button>` : ''}
+    ${last && !active ? `<button class="link-btn review-last" data-action="go" data-to="results" data-dir="push">Review last exam (${last.correct}/${last.total})</button>` : ''}
     ${tabbar('today')}
   `, 'today');
 
@@ -187,5 +191,8 @@ export const actions = {
   'sheet-dismiss': () => {}, // the sheet closes itself (closeOnAction)
   abandon: () => {
     if (confirm('Discard the exam in progress? Nothing from it will be counted.')) { remove(KEYS.currentTest); showToday(); }
+  },
+  'abandon-round': () => {
+    if (confirm('Discard the round in progress? Answers you already gave still count.')) { remove(KEYS.currentRound); showToday(); }
   },
 };
