@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastId": "q0914",
+  "lastId": "q0969",
   "collections": [
     {
       "id": "llm",
@@ -56,28 +56,13 @@
       "collection": "llm",
       "question": "Why do we divide attention scores by $\\sqrt{d_k}$?",
       "options": [
-        "To keep dot-product variance near 1 so softmax stays out of saturation",
-        "To make every attention row sum to 1",
-        "To make attention invariant to sequence length",
-        "To match the output dimension of the FFN"
+        "Keeps score variance near 1 so softmax doesn't saturate",
+        "Makes every attention row sum to exactly 1",
+        "Makes attention independent of sequence length",
+        "Matches the scores to the FFN's output width"
       ],
       "answer": 0,
       "explanation": "If entries of $q, k$ have variance 1, $q \\cdot k$ has variance $d_k$. Dividing by $\\sqrt{d_k}$ prevents huge scores from saturating softmax and killing gradients.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0012",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "If $q, k$ have independent unit-variance entries and $d_k = 64$, what is the std dev of $q \\cdot k$ before scaling?",
-      "options": [
-        "64",
-        "8",
-        "1",
-        "4096"
-      ],
-      "answer": 1,
-      "explanation": "Summing 64 unit-variance products gives variance 64, so the standard deviation is $\\sqrt{64} = 8$.",
       "created": "2026-12-14"
     },
     {
@@ -96,21 +81,6 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0014",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "With $d_{model} = 512$ and $h = 8$ heads ($d_k = d_{model}/h$), what is each head's key dimension $d_k$?",
-      "options": [
-        "8",
-        "64",
-        "512",
-        "4096"
-      ],
-      "answer": 1,
-      "explanation": "Each head operates in a $512 / 8 = 64$-dimensional subspace.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0015",
       "deck": "transformers",
       "collection": "llm",
@@ -126,21 +96,6 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0016",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "At fixed $d_{model}$ with $d_k = d_{model}/h$, how does doubling the number of heads $h$ affect $QK^\\top$ FLOPs?",
-      "options": [
-        "Unchanged, because each head is half as wide",
-        "Doubles, because there are twice as many heads",
-        "Quadruples, because attention is quadratic",
-        "Halves, because keys are shared"
-      ],
-      "answer": 0,
-      "explanation": "Score FLOPs are $h \\cdot n^2 \\cdot (d_{model}/h) = n^2 d_{model}$, independent of $h$.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0017",
       "deck": "transformers",
       "collection": "llm",
@@ -153,21 +108,6 @@
       ],
       "answer": 0,
       "explanation": "Rotating $q$ and $k$ by angles proportional to position makes their dot product depend only on relative distance.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0018",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "In RoPE, why does $\\langle R_m q, R_n k \\rangle$ depend only on the relative offset $n - m$?",
-      "options": [
-        "Rotations compose: $R_m^\\top R_n = R_{n-m}$",
-        "Softmax is invariant to vector rotation",
-        "Rotations normalize $q$ and $k$ to unit length",
-        "The frequencies are powers of 2"
-      ],
-      "answer": 0,
-      "explanation": "$\\langle R_m q, R_n k \\rangle = q^\\top R_m^\\top R_n k = q^\\top R_{n-m} k$, so absolute positions cancel out.",
       "created": "2026-12-14"
     },
     {
@@ -191,10 +131,10 @@
       "collection": "llm",
       "question": "Why does pre-norm train more stably than post-norm in deep transformers?",
       "options": [
-        "The residual stream stays an unnormalized identity path for gradients",
-        "Pre-norm bounds the final output logits",
+        "The residual path stays a clean identity for gradients",
+        "Pre-norm bounds the size of the final output logits",
         "Pre-norm removes the need for residual connections",
-        "Pre-norm uses half as many parameters"
+        "Pre-norm uses half as many parameters per layer"
       ],
       "answer": 0,
       "explanation": "In post-norm, gradients pass through a LayerNorm at every layer; pre-norm keeps a clean highway from output to early layers.",
@@ -216,36 +156,6 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0022",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "In RMSNorm, what statistic divides the vector $x$?",
-      "options": [
-        "Root mean square: $\\sqrt{\\frac{1}{d}\\sum x_i^2 + \\epsilon}$",
-        "Standard deviation: $\\sqrt{\\frac{1}{d}\\sum (x_i - \\mu)^2 + \\epsilon}$",
-        "L2 norm: $\\sqrt{\\sum x_i^2 + \\epsilon}$",
-        "Mean square: $\\frac{1}{d}\\sum x_i^2 + \\epsilon$"
-      ],
-      "answer": 0,
-      "explanation": "Dividing by the root *mean* square (with $1/d$) keeps activation scale independent of width $d$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0023",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "Which expression is a SwiGLU feed-forward block?",
-      "options": [
-        "$(\\text{Swish}(xW_1) \\odot xV)\\,W_2$",
-        "$(\\text{Swish}(xW_1) + xV)\\,W_2$",
-        "$\\text{Swish}(xW_1 \\odot xV)\\,W_2$",
-        "$\\text{Swish}(xW_1)\\,W_2$"
-      ],
-      "answer": 0,
-      "explanation": "One linear projection passes through Swish and gates a second linear projection $xV$ elementwise before $W_2$.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0024",
       "deck": "transformers",
       "collection": "llm",
@@ -258,36 +168,6 @@
       ],
       "answer": 0,
       "explanation": "Standard FFN: $2 \\cdot d \\cdot 4d = 8d^2$. SwiGLU: $3 \\cdot d \\cdot (\\frac{8}{3}d) = 8d^2$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0025",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "How many weight matrices does a SwiGLU FFN have compared with a standard ReLU FFN?",
-      "options": [
-        "3 instead of 2 (adds a gating projection)",
-        "2 instead of 3 (removes the bias)",
-        "4 instead of 2 (adds two gates)",
-        "2, the same as a ReLU FFN"
-      ],
-      "answer": 0,
-      "explanation": "SwiGLU adds a third matrix $V$ for the multiplicative gate alongside $W_1$ and $W_2$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0026",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "A model uses GQA with 32 query heads and 8 KV heads. How many query heads share each KV head?",
-      "options": [
-        "2",
-        "4",
-        "8",
-        "32"
-      ],
-      "answer": 1,
-      "explanation": "$32 / 8 = 4$ query heads per KV group, shrinking the KV cache by 4×.",
       "created": "2026-12-14"
     },
     {
@@ -326,10 +206,10 @@
       "collection": "llm",
       "question": "Why do streaming LLMs keep the first few 'attention sink' tokens in the KV cache?",
       "options": [
-        "Models dump excess softmax mass on initial tokens; evicting them breaks generation",
-        "Positional encodings crash without token 0",
-        "The first tokens always contain the user's question",
-        "Initial tokens take zero memory in the cache"
+        "Heads park spare attention there; evicting them breaks generation",
+        "Positional encodings fail without the token at position 0",
+        "The first tokens always hold the user's question",
+        "Initial tokens take no memory in the KV cache"
       ],
       "answer": 0,
       "explanation": "Softmax weights must sum to 1, so heads park unused attention on the first tokens. Dropping them from a sliding window destabilizes attention.",
@@ -348,21 +228,6 @@
       ],
       "answer": 0,
       "explanation": "A previous-token head marks each position with what came before it; the induction head matches $A$ and copies $B$, enabling in-context learning.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0031",
-      "deck": "transformers",
-      "collection": "llm",
-      "question": "Why can't a 1-layer attention-only transformer form an induction head?",
-      "options": [
-        "The induction head needs keys written by an earlier previous-token head",
-        "One layer cannot use positional embeddings",
-        "One layer can only attend to a single token",
-        "Induction heads require a SwiGLU MLP between layers"
-      ],
-      "answer": 0,
-      "explanation": "Induction requires two-step head composition across at least two layers.",
       "created": "2026-12-14"
     },
     {
@@ -426,36 +291,6 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0036",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "Roughly how many FLOPs does it take to train a 7B model on 1T tokens?",
-      "options": [
-        "$4.2 \\times 10^{22}$",
-        "$1.4 \\times 10^{22}$",
-        "$4.2 \\times 10^{21}$",
-        "$4.2 \\times 10^{23}$"
-      ],
-      "answer": 0,
-      "explanation": "$6 \\times (7 \\times 10^9) \\times 10^{12} = 4.2 \\times 10^{22}$ FLOPs.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0037",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "Ignoring attention, roughly how many FLOPs does a 13B model use to generate 1 token?",
-      "options": [
-        "$2.6 \\times 10^{10}$",
-        "$7.8 \\times 10^{10}$",
-        "$1.3 \\times 10^{10}$",
-        "$2.6 \\times 10^{13}$"
-      ],
-      "answer": 0,
-      "explanation": "Inference is just a forward pass: $\\approx 2N = 2 \\times 13 \\times 10^9 = 2.6 \\times 10^{10}$ FLOPs.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0038",
       "deck": "llm-numbers",
       "collection": "llm",
@@ -468,21 +303,6 @@
       ],
       "answer": 0,
       "explanation": "Attention (Q, K, V, O) = $4d^2$; FFN (up + down at $4d$) = $8d^2$; total = $12d^2$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0039",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "A model has 32 layers and $d_{model} = 4096$. Using $12d^2$ per layer, roughly how many parameters is that?",
-      "options": [
-        "~6.4B",
-        "~3.2B",
-        "~13B",
-        "~0.8B"
-      ],
-      "answer": 0,
-      "explanation": "$12 \\times 4096^2 \\approx 200\\text{M}$ per layer $\\times 32 \\approx 6.4\\text{B}$.",
       "created": "2026-12-14"
     },
     {
@@ -501,21 +321,6 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0041",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "32 layers, 8 KV heads, $d_{head}=128$, fp16 (2 bytes): what is the KV cache for an 8192-token sequence?",
-      "options": [
-        "1 GiB",
-        "4 GiB",
-        "512 MiB",
-        "8 GiB"
-      ],
-      "answer": 0,
-      "explanation": "$2 \\times 32 \\times 8 \\times 128 \\times 8192 \\times 2\\text{ B} = 2^{30}\\text{ B} = 1\\text{ GiB}$.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0042",
       "deck": "llm-numbers",
       "collection": "llm",
@@ -531,21 +336,6 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0043",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "If you double context length $n$, how do attention-score FLOPs and FFN FLOPs change?",
-      "options": [
-        "Scores 4×, FFN 2×",
-        "Both 2×",
-        "Both 4×",
-        "Scores 2×, FFN 4×"
-      ],
-      "answer": 0,
-      "explanation": "Attention scores are quadratic in $n$ ($2^2 = 4\\times$), while per-token FFN layers are linear in $n$ ($2\\times$).",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0044",
       "deck": "llm-numbers",
       "collection": "llm",
@@ -558,21 +348,6 @@
       ],
       "answer": 0,
       "explanation": "Hoffmann et al. found that for a fixed training FLOP budget, scaling tokens and parameters equally lands near 20 tokens per parameter.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0045",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "By the Chinchilla rule of thumb, how many tokens is compute-optimal for a 10B model?",
-      "options": [
-        "~200B tokens",
-        "~20B tokens",
-        "~10B tokens",
-        "~2T tokens"
-      ],
-      "answer": 0,
-      "explanation": "$20 \\times 10\\text{B} = 200\\text{B}$ tokens.",
       "created": "2026-12-14"
     },
     {
@@ -611,28 +386,13 @@
       "collection": "llm",
       "question": "In mixed-precision Adam (16 bytes/param), what takes up the largest share (12 bytes)?",
       "options": [
-        "fp32 master weights (4B) + Adam moments $m, v$ (4B + 4B)",
-        "fp16 weights (6B) + fp16 gradients (6B)",
-        "Activation checkpoints (12B)",
-        "KV cache (8B) + fp32 weights (4B)"
+        "fp32 master weights plus Adam's $m$ and $v$",
+        "fp16 weights plus fp16 gradients, stored twice",
+        "Activation checkpoints kept for the backward pass",
+        "The KV cache plus a second copy of the weights"
       ],
       "answer": 0,
       "explanation": "The optimizer state (fp32 master copy + two fp32 moments) dominates static training memory at 12 bytes per parameter.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0049",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "Roughly how much memory does full mixed-precision Adam fine-tuning of a 7B model need (before activations)?",
-      "options": [
-        "~112 GB",
-        "~14 GB",
-        "~28 GB",
-        "~56 GB"
-      ],
-      "answer": 0,
-      "explanation": "$7\\text{B} \\times 16\\text{ bytes} = 112\\text{ GB}$ (14 GB is just the fp16 weights alone).",
       "created": "2026-12-14"
     },
     {
@@ -651,48 +411,18 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0051",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "LoRA with rank $r = 8$ on a $4096 \\times 4096$ matrix trains how many parameters?",
-      "options": [
-        "65,536",
-        "32,768",
-        "131,072",
-        "16,777,216"
-      ],
-      "answer": 0,
-      "explanation": "$8 \\times (4096 + 4096) = 65{,}536$ — under 0.4% of the full 16.8M matrix.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0052",
       "deck": "optimization",
       "collection": "llm",
       "question": "In Adam, what do the first moment $m_t$ and second moment $v_t$ track?",
       "options": [
-        "Running mean of gradients ($g_t$) and squared gradients ($g_t^2$)",
-        "Running max and min of the weights",
-        "Running mean of weights and learning rates",
-        "Running sum of losses and gradient norms"
+        "Running means of the gradient and the squared gradient",
+        "Running max and min of each weight over training",
+        "Running means of the weights and the learning rate",
+        "Running sums of the loss and of the gradient norm"
       ],
       "answer": 0,
       "explanation": "Adam divides the smoothed gradient $\\hat m_t$ by $\\sqrt{\\hat v_t} + \\epsilon$, scaling down steps in high-variance directions.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0053",
-      "deck": "optimization",
-      "collection": "llm",
-      "question": "How does Adam correct the zero-initialization bias of $m_t$ at step $t$?",
-      "options": [
-        "$\\hat m_t = m_t / (1 - \\beta_1^t)$",
-        "$\\hat m_t = m_t \\cdot (1 - \\beta_1^t)$",
-        "$\\hat m_t = m_t / \\beta_1^t$",
-        "$\\hat m_t = m_t / (1 - \\beta_1)^t$"
-      ],
-      "answer": 0,
-      "explanation": "Since $m_0 = 0$, $\\mathbb{E}[m_t] \\approx (1 - \\beta_1^t)\\mathbb{E}[g]$, so dividing by $1 - \\beta_1^t$ removes the early shrink.",
       "created": "2026-12-14"
     },
     {
@@ -701,43 +431,13 @@
       "collection": "llm",
       "question": "Why does Adam need bias correction in early steps?",
       "options": [
-        "$m$ and $v$ start at zero, biasing early estimates toward zero",
-        "Mini-batch gradients are biased upward",
-        "Weight decay shrinks the moments",
-        "$\\epsilon$ makes early steps too small"
+        "$m$ and $v$ start at zero, so early estimates are too small",
+        "Mini-batch gradients are biased upward early in training",
+        "Weight decay shrinks both moments during the first steps",
+        "The $\\epsilon$ term makes the first steps far too small"
       ],
       "answer": 0,
       "explanation": "Without correction, $m_1 = (1-\\beta_1)g_1$ and $v_1 = (1-\\beta_2)g_1^2$ are tiny because they average with 0.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0055",
-      "deck": "optimization",
-      "collection": "llm",
-      "question": "With $\\beta_2 = 0.999$, by what factor does bias correction scale $v_1$ at step 1?",
-      "options": [
-        "1000",
-        "0.001",
-        "10",
-        "1.001"
-      ],
-      "answer": 0,
-      "explanation": "$1 / (1 - 0.999^1) = 1 / 0.001 = 1000$, restoring $\\hat v_1 = g_1^2$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0056",
-      "deck": "optimization",
-      "collection": "llm",
-      "question": "With $\\beta_1=0.9, \\beta_2=0.999$ and *no* bias correction, how big is Adam's first step vs $\\eta$?",
-      "options": [
-        "~3.2× too large",
-        "~3.2× too small",
-        "Exactly $\\eta$",
-        "~10× too small"
-      ],
-      "answer": 0,
-      "explanation": "$m_1/\\sqrt{v_1} = 0.1 / \\sqrt{0.001} \\approx 3.16$. Bias correction brings the magnitude back to 1.",
       "created": "2026-12-14"
     },
     {
@@ -756,48 +456,18 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0058",
-      "deck": "optimization",
-      "collection": "llm",
-      "question": "In AdamW, what is subtracted from $\\theta_{t-1}$ in addition to the adaptive gradient step?",
-      "options": [
-        "$\\eta \\lambda \\theta_{t-1}$",
-        "$\\lambda \\theta_{t-1} / \\sqrt{\\hat v_t}$",
-        "$\\eta \\lambda g_t$",
-        "$\\lambda \\hat m_t$"
-      ],
-      "answer": 0,
-      "explanation": "Weight decay $\\eta\\lambda\\theta_{t-1}$ sits outside the $\\sqrt{\\hat v_t}$ denominator.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0059",
       "deck": "optimization",
       "collection": "llm",
       "question": "Why do LLMs use learning-rate warmup at the start of training?",
       "options": [
-        "Early gradients and Adam's $v_t$ are unstable, so a high LR can cause divergence",
-        "Cosine decay requires starting from zero",
-        "Warmup reduces optimizer memory usage",
-        "Warmup raises the final learning rate above peak"
+        "Early gradients and Adam's $v_t$ are noisy; a high LR can diverge",
+        "Cosine decay only works when the rate starts from zero",
+        "Warmup lowers the optimizer's memory use early on",
+        "Warmup lets the final rate end up above the peak rate"
       ],
       "answer": 0,
       "explanation": "Starting with a small LR lets Adam's second-moment estimates settle and moves weights out of their chaotic initialization.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0060",
-      "deck": "optimization",
-      "collection": "llm",
-      "question": "What does gradient clipping by global norm ($\\|g\\| > c$) do?",
-      "options": [
-        "Scales the whole gradient vector by $c / \\|g\\|$",
-        "Clips each coordinate independently to $[-c, c]$",
-        "Subtracts $c$ from the gradient norm",
-        "Drops batches whose norm exceeds $c$"
-      ],
-      "answer": 0,
-      "explanation": "Rescaling all gradients together caps the norm at $c$ while preserving the exact update direction.",
       "created": "2026-12-14"
     },
     {
@@ -836,10 +506,10 @@
       "collection": "llm",
       "question": "Why does fp16 training need loss scaling while bf16 does not?",
       "options": [
-        "fp16's 5-bit exponent underflows small gradients to zero; bf16 matches fp32's range",
-        "bf16 has a hardware loss scaler built in",
-        "fp16 cannot represent negative numbers",
-        "fp16 has fewer mantissa bits than bf16"
+        "fp16's narrow exponent range underflows small gradients",
+        "bf16 GPUs include a built-in hardware loss scaler",
+        "fp16 cannot represent negative gradient values",
+        "fp16 has fewer mantissa bits than bf16 does"
       ],
       "answer": 0,
       "explanation": "Multiplying the loss shifts tiny gradients into fp16's narrow exponent range, then unscales them before the weight update.",
@@ -971,10 +641,10 @@
       "collection": "llm",
       "question": "What does the Muon optimizer do to 2D weight-matrix updates?",
       "options": [
-        "Orthogonalizes the momentum update via Newton–Schulz iterations",
-        "Takes the elementwise sign of the momentum",
-        "Divides each weight's gradient by $\\sqrt{v_t}$",
-        "Computes an exact full SVD every step"
+        "Orthogonalizes the momentum update (Newton–Schulz)",
+        "Takes the elementwise sign of the momentum update",
+        "Divides each gradient entry by $\\sqrt{v_t}$, like Adam",
+        "Computes an exact full SVD of each matrix every step"
       ],
       "answer": 0,
       "explanation": "Newton–Schulz approximates the nearest orthogonal matrix $UV^\\top$, equalizing singular values without an expensive SVD.",
@@ -1136,28 +806,13 @@
       "collection": "llm",
       "question": "In DPO, what acts as the model's implicit reward for response $y$?",
       "options": [
-        "$\\beta \\log \\dfrac{\\pi(y|x)}{\\pi_{ref}(y|x)}$ (up to a prompt constant)",
-        "$\\log \\pi(y|x)$",
-        "$\\beta\\,\\mathrm{KL}(\\pi \\|\\, \\pi_{ref})$",
-        "$\\pi(y|x) - \\pi_{ref}(y|x)$"
+        "$\\beta \\log \\frac{\\pi(y|x)}{\\pi_{ref}(y|x)}$",
+        "$\\beta \\log \\pi(y|x)$",
+        "$\\beta\\,\\mathrm{KL}(\\pi \\,\\|\\, \\pi_{ref})$",
+        "$\\beta\\,(\\pi(y|x) - \\pi_{ref}(y|x))$"
       ],
       "answer": 0,
       "explanation": "Solving the KL-regularized RLHF optimum $\\pi^* \\propto \\pi_{ref} e^{r/\\beta}$ for $r$ yields $\\beta \\log(\\pi^*/\\pi_{ref}) + \\text{const}(x)$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0084",
-      "deck": "post-training",
-      "collection": "llm",
-      "question": "Why does the intractable partition function $Z(x)$ disappear in DPO?",
-      "options": [
-        "Both responses share prompt $x$, so $\\beta\\log Z(x)$ cancels in $r_w - r_l$",
-        "DPO approximates $Z(x)$ via Monte Carlo rollouts",
-        "DPO assumes $Z(x) = 1$ for every prompt",
-        "The reference policy divides out $Z(x)$ during SFT"
-      ],
-      "answer": 0,
-      "explanation": "Because Bradley–Terry only uses reward differences for the same prompt $x$, the prompt-only $Z(x)$ terms subtract out.",
       "created": "2026-12-14"
     },
     {
@@ -1226,10 +881,10 @@
       "collection": "llm",
       "question": "How does GRPO compute advantages without a critic network?",
       "options": [
-        "Samples a group of outputs per prompt and normalizes each reward within the group",
-        "Uses a single greedy output as the baseline",
+        "Normalizes each reward within a group of samples per prompt",
+        "Uses one greedy output per prompt as the baseline",
         "Runs GAE with $\\lambda = 1$ on a frozen value head",
-        "Uses the reference model's log-probs as rewards"
+        "Uses the reference model's log-probs as the rewards"
       ],
       "answer": 0,
       "explanation": "Each response's advantage is $(r_i - \\text{mean}(r)) / \\text{std}(r)$ across the sampled group for that prompt.",
@@ -1401,51 +1056,6 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0101",
-      "deck": "post-training",
-      "collection": "llm",
-      "question": "With $r = p(x)/q(x)$ and $x \\sim q$, which Schulman KL estimator is both unbiased and always $\\ge 0$?",
-      "options": [
-        "$k_3 = (r - 1) - \\log r$",
-        "$k_1 = -\\log r$",
-        "$k_2 = \\frac{1}{2}(\\log r)^2$",
-        "$(r - 1)^2$"
-      ],
-      "answer": 0,
-      "explanation": "$k_1$ can be negative and $k_2$ is biased; $k_3$ adds the zero-mean control variate $(r - 1)$ to make it both unbiased and non-negative.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0102",
-      "deck": "post-training",
-      "collection": "llm",
-      "question": "Why is Schulman's KL estimator $k_3 = (r - 1) - \\log r$ always $\\ge 0$?",
-      "options": [
-        "Because $\\log r \\le r - 1$ for all $r > 0$",
-        "Because $r \\ge 1$ for every sample",
-        "Because $\\log r \\ge r - 1$ for all $r > 0$",
-        "Because squaring removes the sign"
-      ],
-      "answer": 0,
-      "explanation": "The tangent line to $\\log r$ at $r = 1$ is $r - 1$, which always lies on or above $\\log r$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0103",
-      "deck": "post-training",
-      "collection": "llm",
-      "question": "Why does adding $(r - 1)$ to $k_1 = -\\log r$ in $k_3$ leave the expectation unbiased?",
-      "options": [
-        "$\\mathbb{E}_q[r - 1] = 0$, because $\\mathbb{E}_q[p/q] = 1$",
-        "$\\mathbb{E}_q[\\log r] = 0$ when $p$ and $q$ are close",
-        "It is a second-order Taylor approximation",
-        "It cancels the log term in expectation"
-      ],
-      "answer": 0,
-      "explanation": "Since $\\sum_x q(x)\\frac{p(x)}{q(x)} = \\sum_x p(x) = 1$, $(r - 1)$ has zero mean and lowers variance.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0104",
       "deck": "inference",
       "collection": "llm",
@@ -1458,21 +1068,6 @@
       ],
       "answer": 0,
       "explanation": "$p_i \\propto e^{z_i / T}$. Smaller $T$ amplifies logit differences (approaching greedy as $T \\to 0$).",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0105",
-      "deck": "inference",
-      "collection": "llm",
-      "question": "Two tokens have logits 2 and 0. At temperature $T = 2$, what is the probability of the first?",
-      "options": [
-        "~0.73",
-        "~0.88",
-        "~0.98",
-        "0.50"
-      ],
-      "answer": 0,
-      "explanation": "Dividing by $T=2$ gives logits 1 and 0, so $p = \\sigma(1) \\approx 0.73$ (vs $\\sigma(2) \\approx 0.88$ at $T=1$).",
       "created": "2026-12-14"
     },
     {
@@ -1496,28 +1091,13 @@
       "collection": "llm",
       "question": "What does top-$p$ (nucleus) sampling do?",
       "options": [
-        "Keeps the smallest top-token set whose sum is $\\ge p$, renormalizes, and samples",
-        "Keeps the top $p$ fraction of the vocabulary",
-        "Keeps every token with individual probability $\\ge p$",
-        "Scales probabilities so the max equals $p$"
+        "Samples from the smallest top set with total probability $\\ge p$",
+        "Samples from the top $p$ fraction of the whole vocabulary",
+        "Samples from every token whose own probability is $\\ge p$",
+        "Rescales all probabilities so the largest one equals $p$"
       ],
       "answer": 0,
       "explanation": "Unlike fixed top-$k$, nucleus sampling adapts: few tokens when confident, many tokens when uncertain.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0108",
-      "deck": "inference",
-      "collection": "llm",
-      "question": "Sorted probabilities are `0.5, 0.2, 0.15, 0.1, 0.05`. With top-$p = 0.8$, how many tokens are kept?",
-      "options": [
-        "1",
-        "2",
-        "3",
-        "4"
-      ],
-      "answer": 2,
-      "explanation": "$0.5 + 0.2 = 0.7 < 0.8$, so we include the 3rd token: $0.7 + 0.15 = 0.85 \\ge 0.8$.",
       "created": "2026-12-14"
     },
     {
@@ -1551,21 +1131,6 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0111",
-      "deck": "inference",
-      "collection": "llm",
-      "question": "A model's average cross-entropy is $\\ln 4$ nats/token. What is its perplexity?",
-      "options": [
-        "4",
-        "2",
-        "16",
-        "$\\ln 4$"
-      ],
-      "answer": 0,
-      "explanation": "Perplexity is $e^{\\ln 4} = 4$ (as uncertain as a fair 4-way choice).",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0112",
       "deck": "inference",
       "collection": "llm",
@@ -1578,21 +1143,6 @@
       ],
       "answer": 0,
       "explanation": "Tokens underestimated by $q$ ($p \\ge q$) are always accepted; overestimated ones are accepted proportionally so the output stays exact.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0113",
-      "deck": "inference",
-      "collection": "llm",
-      "question": "In speculative decoding, if a drafted token is rejected, where is the replacement sampled from?",
-      "options": [
-        "Renormalized residual $\\max(0, p - q)$",
-        "Directly from $p$",
-        "Directly from $q$ again",
-        "Target model's greedy argmax"
-      ],
-      "answer": 0,
-      "explanation": "Sampling from $\\max(0, p - q)$ restores the exact probability mass that $q$ under-proposed, preserving $p$'s distribution.",
       "created": "2026-12-14"
     },
     {
@@ -1631,10 +1181,10 @@
       "collection": "llm",
       "question": "How does FlashAttention compute an exact softmax block-by-block?",
       "options": [
-        "Tracks running max and sum per row, rescaling earlier blocks via $e^{m - m'}$",
-        "Stores the full score row in HBM first",
-        "Approximates $e^x$ with a Taylor polynomial",
-        "Normalizes each block independently and averages"
+        "Keeps a running max and sum per row, rescaling past blocks",
+        "Writes each full row of scores to HBM before the softmax",
+        "Approximates $e^x$ with a short Taylor polynomial",
+        "Normalizes each block on its own and averages the results"
       ],
       "answer": 0,
       "explanation": "This 'online softmax' updates the running max $m \\to m'$ and rescales prior partial sums/outputs by $e^{m - m'}$.",
@@ -1646,28 +1196,13 @@
       "collection": "llm",
       "question": "Why does a Mixture-of-Experts (MoE) model need a load-balancing auxiliary loss?",
       "options": [
-        "Prevents the router from sending most tokens to a few 'rich-get-richer' experts",
-        "Makes top-$k$ routing differentiable",
-        "Forces all experts to learn identical weights",
-        "Reduces the number of active experts per token"
+        "Stops the router from overloading a few favourite experts",
+        "Makes the discrete top-$k$ routing step differentiable",
+        "Forces every expert to converge to the same weights",
+        "Lowers the number of experts each token activates"
       ],
       "answer": 0,
       "explanation": "Without balancing, popular experts get more updates and dominate routing, wasting the capacity of unused experts.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0118",
-      "deck": "inference",
-      "collection": "llm",
-      "question": "An MoE layer has 8 experts and routes each token to the top 2. What fraction of expert params are active per token?",
-      "options": [
-        "25%",
-        "12.5%",
-        "50%",
-        "100%"
-      ],
-      "answer": 0,
-      "explanation": "$2 / 8 = 25\\%$. Total capacity is large, but per-token FLOPs scale only with active experts.",
       "created": "2026-12-14"
     },
     {
@@ -1691,10 +1226,10 @@
       "collection": "llm",
       "question": "Why is quantizing LLM activations harder than quantizing weights?",
       "options": [
-        "A few activation channels have huge outliers that crush resolution for normal values",
-        "Activations are always stored in fp32",
-        "Activations change sign every layer",
-        "Weights are strictly bounded in $[-1, 1]$"
+        "A few channels have huge outliers that ruin the quantization scale",
+        "Activations must stay in fp32 for the backward pass",
+        "Activations flip sign at every layer of the network",
+        "Weights are bounded in $[-1, 1]$ but activations are not"
       ],
       "answer": 0,
       "explanation": "One 100× outlier sets the tensor's quantization scale, squeezing typical activations into just a few integer levels.",
@@ -1706,10 +1241,10 @@
       "collection": "llm",
       "question": "Why does weight-only quantization (e.g. W4A16) speed up batch-size-1 decoding?",
       "options": [
-        "Decoding is memory-bandwidth bound, and 4-bit weights cut bytes read per token",
-        "4-bit weights eliminate the KV cache",
-        "GPUs have faster 4-bit × 16-bit mixed ALUs",
-        "It skips the softmax layer"
+        "Decoding is bandwidth-bound; 4-bit weights mean fewer bytes",
+        "4-bit weights remove the need for a KV cache entirely",
+        "GPUs run 4-bit × 16-bit products at twice the FLOP rate",
+        "Weight-only quantization lets decoding skip the softmax"
       ],
       "answer": 0,
       "explanation": "At batch size 1, GPUs spend almost all their time streaming weights from HBM rather than doing math.",
@@ -1721,28 +1256,13 @@
       "collection": "llm",
       "question": "How do best-of-$n$ and sequential revision differ for test-time compute?",
       "options": [
-        "Best-of-$n$ samples $n$ independent answers + verifier; sequential refines one attempt",
-        "Best-of-$n$ needs no verifier; sequential requires a reward model",
-        "Best-of-$n$ refines one answer $n$ times; sequential samples in parallel",
-        "Both sample in parallel and differ only in temperature"
+        "Best-of-$n$: many parallel samples; revision: improve one answer",
+        "Best-of-$n$: improve one answer; revision: many parallel samples",
+        "Best-of-$n$: needs no verifier; revision: needs a reward model",
+        "Best-of-$n$: lower temperature; revision: higher temperature"
       ],
       "answer": 0,
       "explanation": "Best-of-$n$ trades parallel compute + a good selector; sequential revision lets each step condition on prior errors.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0123",
-      "deck": "inference",
-      "collection": "llm",
-      "question": "What does logit soft-capping $c \\cdot \\tanh(z / c)$ do?",
-      "options": [
-        "Smoothly bounds logits to $(-c, c)$ while keeping gradients smooth",
-        "Hard-clips logits to $[-c, c]$ with zero gradient outside",
-        "Divides logits by their L2 norm",
-        "Subtracts the max logit before softmax"
-      ],
-      "answer": 0,
-      "explanation": "Near-linear for small $z$ and saturating for large $z$, it prevents extreme logits without hard-clipping's zero gradient.",
       "created": "2026-12-14"
     },
     {
@@ -1751,7 +1271,7 @@
       "collection": "llm",
       "question": "What does the auxiliary z-loss penalize during LLM training?",
       "options": [
-        "$(\\log Z)^2$, keeping the softmax normalizer $Z = \\sum e^{z_i}$ near 1",
+        "$(\\log Z)^2$, keeping the softmax normalizer near 1",
         "The squared L2 norm of the attention weights",
         "The entropy of the next-token distribution",
         "The KL divergence from the reference model"
@@ -1776,30 +1296,15 @@
       "created": "2026-12-14"
     },
     {
-      "id": "q0126",
-      "deck": "distillation",
-      "collection": "llm",
-      "question": "Why is the soft-target distillation loss multiplied by $T^2$?",
-      "options": [
-        "Dividing logits by $T$ shrinks gradients by $\\sim 1/T^2$, so $T^2$ restores their scale",
-        "It cancels $T$ inside the softmax exactly",
-        "It converts KL from nats to bits",
-        "It makes the student sharper than the teacher"
-      ],
-      "answer": 0,
-      "explanation": "Scaling by $T^2$ keeps the soft-target gradient magnitude balanced with the hard-label loss as you tune $T$.",
-      "created": "2026-12-14"
-    },
-    {
       "id": "q0127",
       "deck": "distillation",
       "collection": "llm",
       "question": "Why use temperature $T > 1$ on teacher logits in distillation?",
       "options": [
-        "Softens probabilities to reveal how the teacher ranks wrong classes",
-        "Removes the need for any training data",
-        "Speeds up the student's forward pass",
-        "Makes the teacher 100% confident on every token"
+        "Softens outputs to show how the teacher ranks wrong classes",
+        "Removes the need for any training data for the student",
+        "Speeds up the student's forward pass at inference time",
+        "Makes the teacher fully confident on every single token"
       ],
       "answer": 0,
       "explanation": "At $T=1$ a confident teacher puts ~1.0 on the top class; higher $T$ exposes rich 'dark knowledge' across runner-up classes.",
@@ -1841,10 +1346,10 @@
       "collection": "llm",
       "question": "What distinguishes on-policy from off-policy distillation?",
       "options": [
-        "On-policy trains on the student's own sampled sequences; off-policy uses fixed/teacher data",
-        "On-policy updates the teacher's weights too",
-        "On-policy uses RL rewards instead of KL",
-        "On-policy distills single tokens; off-policy distills sequences"
+        "On-policy: the student's own samples; off-policy: fixed data",
+        "On-policy: the teacher's samples; off-policy: the student's",
+        "On-policy: the teacher is updated too; off-policy: it is frozen",
+        "On-policy: RL rewards; off-policy: KL to the teacher"
       ],
       "answer": 0,
       "explanation": "In on-policy distillation, the teacher scores rollouts generated by the student itself.",
@@ -1878,21 +1383,6 @@
       ],
       "answer": 0,
       "explanation": "Mixing $(1-\\epsilon)$ of the one-hot label with $\\epsilon$ uniform mass discourages overconfident logits.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0133",
-      "deck": "distillation",
-      "collection": "llm",
-      "question": "With label smoothing $\\epsilon = 0.1$ and $K = 10$ classes, what is the target probability for the true class?",
-      "options": [
-        "0.91",
-        "0.90",
-        "0.99",
-        "0.81"
-      ],
-      "answer": 0,
-      "explanation": "$(1 - 0.1) + 0.1 / 10 = 0.9 + 0.01 = 0.91$ (and each wrong class gets $0.01$).",
       "created": "2026-12-14"
     },
     {
@@ -2883,21 +2373,6 @@
       ],
       "answer": 0,
       "explanation": "Both reverse the order (like socks and shoes): $(AB)(B^{-1}A^{-1}) = I$.",
-      "created": "2026-12-14"
-    },
-    {
-      "id": "q0213",
-      "deck": "llm-numbers",
-      "collection": "llm",
-      "question": "Why is a LoRA update $\\Delta W = BA$ ($B \\in \\mathbb{R}^{d \\times r}, A \\in \\mathbb{R}^{r \\times k}$) at most rank $r$?",
-      "options": [
-        "$\\text{rank}(BA) \\le \\min(\\text{rank}\\,B, \\text{rank}\\,A) \\le r$",
-        "LoRA runs SVD to keep the top $r$ singular vectors",
-        "$\\text{rank}(BA) = \\text{rank}\\,B + \\text{rank}\\,A$",
-        "LoRA freezes $r$ rows of $W$"
-      ],
-      "answer": 0,
-      "explanation": "Multiplying through an inner dimension $r$ caps the matrix rank at $r$.",
       "created": "2026-12-14"
     },
     {
@@ -14109,10 +13584,10 @@
       "collection": "llm",
       "question": "Why does RoPE extrapolate to longer contexts better than learned absolute position embeddings?",
       "options": [
-        "It encodes relative offsets via rotation rather than a fixed table of positions",
-        "It removes the need for attention scores",
-        "It compresses all tokens into a fixed-size vector",
-        "It zeros out attention beyond the training length"
+        "It encodes relative offsets instead of a table of positions",
+        "It removes the need to compute attention scores at all",
+        "It compresses all earlier tokens into one fixed vector",
+        "It zeros out attention past the training context length"
       ],
       "answer": 0,
       "explanation": "Learned absolute embeddings have no weights for unseen positions $> L$, whereas RoPE applies continuous rotations based on relative distance.",
@@ -14124,10 +13599,10 @@
       "collection": "llm",
       "question": "Why is a KV cache used during autoregressive decoding, but *not* during training?",
       "options": [
-        "Decoding generates 1 token at a time; training processes the whole sequence in parallel",
-        "Training does not compute keys or values",
-        "KV caching breaks gradient backpropagation",
-        "Training only uses the final token's key and value"
+        "Decoding makes one token at a time; training sees all tokens at once",
+        "Training never computes keys or values for earlier tokens",
+        "Caching keys and values would block the flow of gradients",
+        "Training only uses the key and value of the final token"
       ],
       "answer": 0,
       "explanation": "During training, all tokens are known upfront and processed in one parallel forward pass. During decoding, caching past K/V avoids recomputing them at every step.",
@@ -14169,10 +13644,10 @@
       "collection": "llm",
       "question": "What problem does PagedAttention (vLLM) solve for LLM serving?",
       "options": [
-        "Eliminates KV-cache memory fragmentation using non-contiguous virtual pages",
-        "Reduces attention FLOPs from $O(N^2)$ to $O(N)$",
-        "Replaces fp16 weights with 4-bit integers",
-        "Removes the need for a softmax in attention"
+        "KV-cache fragmentation, by storing it in non-contiguous pages",
+        "Quadratic attention cost, by cutting it to linear in $N$",
+        "Weight memory, by replacing fp16 weights with 4-bit ints",
+        "Softmax overhead, by removing it from the attention step"
       ],
       "answer": 0,
       "explanation": "Pre-allocating contiguous max-length buffers wastes most GPU memory. PagedAttention allocates small KV blocks on demand, like OS virtual memory.",
@@ -14184,10 +13659,10 @@
       "collection": "llm",
       "question": "How does Multi-head Latent Attention (MLA, DeepSeek) shrink the KV cache?",
       "options": [
-        "Projects keys and values into a single compressed low-rank latent vector",
-        "Uses only 1 query head for all layers",
-        "Evicts 90% of past tokens every 100 steps",
-        "Shares the same weights across all transformer layers"
+        "Stores one compressed low-rank latent instead of full K and V",
+        "Uses a single query head shared by all the layers",
+        "Evicts most past tokens from the cache every 100 steps",
+        "Shares the same attention weights across all layers"
       ],
       "answer": 0,
       "explanation": "Instead of caching full per-head K and V tensors, MLA caches one compact latent vector $c_{KV}$ and reconstructs K/V on the fly.",
@@ -14199,10 +13674,10 @@
       "collection": "llm",
       "question": "Why does continuous batching boost LLM serving throughput over static batching?",
       "options": [
-        "Finished requests are replaced immediately at each decoding step, avoiding idle GPU padding",
-        "It merges multiple prompts into a single token",
-        "It skips the prefill phase for short prompts",
-        "It runs attention in 1-bit precision"
+        "New requests join the batch as soon as others finish",
+        "Prompts are merged into one shared sequence",
+        "Short prompts skip the prefill phase entirely",
+        "All requests are padded to the same length upfront"
       ],
       "answer": 0,
       "explanation": "In static batching, short requests sit idle waiting for the longest sequence in the batch to finish. Iteration-level scheduling fills freed slots right away.",
@@ -14214,10 +13689,10 @@
       "collection": "llm",
       "question": "In LLM post-training, what is the primary role of SFT vs RL?",
       "options": [
-        "SFT teaches format and style via imitation; RL optimizes preferences or task success",
-        "SFT optimizes preferences; RL teaches basic grammar",
-        "SFT uses rewards; RL uses cross-entropy on human demos",
-        "SFT updates only embeddings; RL updates only the LM head"
+        "SFT imitates demonstrations; RL optimizes a reward signal",
+        "SFT optimizes a reward signal; RL imitates demonstrations",
+        "SFT teaches world knowledge; RL teaches output format",
+        "SFT trains the reward model; RL trains the base model"
       ],
       "answer": 0,
       "explanation": "SFT clones target demonstrations, while RL explores and reinforces responses that score higher on a reward or verifier.",
@@ -14229,10 +13704,10 @@
       "collection": "llm",
       "question": "What is RLVR (RL with Verifiable Rewards), used in math and coding models?",
       "options": [
-        "Replaces a learned reward model with an exact rule-based verifier (e.g. unit tests, answer check)",
-        "Trains a larger neural reward model on human preferences",
-        "Uses DPO without any reference policy",
-        "Adds random noise to rewards to encourage exploration"
+        "RL where a program checks correctness instead of a reward model",
+        "RL with a larger reward model trained on human preferences",
+        "RL where humans verify every sampled response by hand",
+        "RL with random noise added to rewards to boost exploration"
       ],
       "answer": 0,
       "explanation": "Deterministic verifiers (passing tests or matching a math answer) give clean ground-truth signal that is much harder to reward-hack.",
@@ -14244,10 +13719,10 @@
       "collection": "llm",
       "question": "Why does RL on verifiable problems produce long chain-of-thought reasoning (e.g. o1, R1)?",
       "options": [
-        "RL reinforces intermediate reasoning trajectories that lead to correct final answers",
-        "The verifier grades every single token in the chain of thought",
-        "Longer responses automatically receive higher base rewards",
-        "The KL penalty forces the model to repeat the prompt"
+        "Long reasoning that reaches correct answers gets reinforced",
+        "The verifier gives a reward to every reasoning token",
+        "The reward is proportional to the response length",
+        "The KL penalty pushes outputs to grow longer"
       ],
       "answer": 0,
       "explanation": "By rewarding final correctness, the model learns that self-checking, backtracking, and step-by-step thinking raise its odds of passing the verifier.",
@@ -14259,10 +13734,10 @@
       "collection": "llm",
       "question": "How do PPO/GRPO and DPO differ in terms of on-policy vs off-policy data?",
       "options": [
-        "PPO/GRPO are on-policy (fresh rollouts from $\\pi_\\theta$); DPO is off-policy (fixed preference pairs)",
-        "PPO/GRPO are off-policy; DPO is on-policy",
-        "Both PPO and DPO require fresh rollouts every step",
-        "Both train strictly on static offline datasets"
+        "PPO/GRPO: fresh samples from the policy; DPO: a fixed dataset",
+        "PPO/GRPO: a fixed dataset; DPO: fresh samples from the policy",
+        "Both draw fresh samples from the current policy every step",
+        "Both train only on a fixed, offline preference dataset"
       ],
       "answer": 0,
       "explanation": "On-policy methods sample from the current policy and get feedback on its own mistakes; standard DPO learns from a pre-collected static dataset.",
@@ -14274,10 +13749,10 @@
       "collection": "llm",
       "question": "What is 'entropy collapse' (policy collapse) during RL fine-tuning?",
       "options": [
-        "The policy becomes overconfident, loses output diversity, and stops exploring",
-        "The policy's outputs become completely uniform random noise",
-        "The KL divergence drops to zero before training starts",
-        "The reward model's weights collapse to zero"
+        "The policy grows overconfident, loses diversity and stops exploring",
+        "The policy's outputs drift toward uniformly random tokens",
+        "The reward model's scores collapse to a single constant",
+        "The KL to the reference model shrinks to exactly zero"
       ],
       "answer": 0,
       "explanation": "Without enough entropy or KL regularization, RL can lock onto one narrow phrasing and stop discovering better solutions.",
@@ -14289,14 +13764,839 @@
       "collection": "llm",
       "question": "What is Goodhart's Law in RLHF ('reward model overoptimization')?",
       "options": [
-        "As policy optimizes the proxy reward harder, proxy score rises while true human quality drops",
-        "Training the reward model longer always makes the policy better",
-        "Higher KL penalty causes the reward to diverge to infinity",
-        "Smaller batch sizes eliminate reward hacking completely"
+        "Pushing a proxy reward too far lowers true quality",
+        "Training the reward model longer always helps the policy",
+        "A stronger KL penalty makes the proxy reward diverge",
+        "True quality rises as fast as the proxy reward does"
       ],
       "answer": 0,
       "explanation": "When a measure becomes a target, it ceases to be a good measure: the policy exploits blind spots in the imperfect reward model.",
       "created": "2026-12-19"
+    },
+    {
+      "id": "q0915",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "Which 2017 paper introduced the Transformer?",
+      "options": [
+        "\"Attention Is All You Need\" (Vaswani et al.)",
+        "\"Language Models are Few-Shot Learners\" (Brown et al.)",
+        "\"BERT: Pre-training of Deep Bidirectional Transformers\"",
+        "\"Neural Machine Translation by Jointly Learning to Align\""
+      ],
+      "answer": 0,
+      "explanation": "Vaswani et al. (2017) replaced recurrence with self-attention for translation. Bahdanau et al. (2014) had added attention on top of an RNN; GPT-3 and BERT came later.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0916",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "How many parameters does GPT-3 (2020) have?",
+      "options": [
+        "175B",
+        "1.5B",
+        "70B",
+        "540B"
+      ],
+      "answer": 0,
+      "explanation": "GPT-3 has 175B parameters. 1.5B is GPT-2, 70B is Chinchilla and 540B is PaLM.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0917",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "What did GPT-3 show a large LM can do without any gradient updates?",
+      "options": [
+        "Learn a task from examples placed in the prompt",
+        "Learn a task from a few labeled fine-tuning steps",
+        "Learn from human rankings of its own answers",
+        "Learn new words added to its vocabulary"
+      ],
+      "answer": 0,
+      "explanation": "In-context (few-shot) learning: the task is specified by a few examples in the prompt, and the weights never change.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0918",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "How do BERT and GPT differ in their pretraining objective?",
+      "options": [
+        "BERT fills in masked tokens using both sides; GPT predicts the next token",
+        "BERT predicts the next token; GPT fills in masked tokens using both sides",
+        "BERT predicts the next sentence only; GPT predicts masked tokens",
+        "Both predict the next token; BERT is simply a larger model"
+      ],
+      "answer": 0,
+      "explanation": "BERT is an encoder trained with masked language modeling (bidirectional context). GPT is a decoder trained left-to-right on next-token prediction, which makes it a generator.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0919",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "What three stages make up the InstructGPT (2022) recipe?",
+      "options": [
+        "SFT, then a reward model, then RL with PPO",
+        "A reward model, then SFT, then DPO",
+        "Pretraining, then distillation, then quantization",
+        "SFT, then DPO, then rejection sampling"
+      ],
+      "answer": 0,
+      "explanation": "Supervised fine-tuning on demonstrations, a reward model trained on human comparisons, then PPO against that reward with a KL penalty. This became the standard RLHF pipeline.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0920",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "Chinchilla (70B) beat the 4× larger Gopher (280B) mainly by what?",
+      "options": [
+        "Training on about 4× more tokens for the same compute",
+        "Replacing dense layers with a mixture of experts",
+        "Adding a round of RLHF after the pretraining run",
+        "Training with a much longer context window"
+      ],
+      "answer": 0,
+      "explanation": "Chinchilla saw 1.4T tokens versus Gopher's 300B at a similar compute budget, showing earlier large models were undertrained.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0921",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "In Constitutional AI (RLAIF), what replaces human preference labels?",
+      "options": [
+        "AI feedback guided by a written list of principles",
+        "Rule-based verifiers such as unit tests",
+        "Preferences copied from a larger model's logits",
+        "Random pairs ranked by response length"
+      ],
+      "answer": 0,
+      "explanation": "A model critiques and compares responses using a \"constitution\" of principles, and those AI preferences train the reward signal (RL from AI Feedback).",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0922",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "What did chain-of-thought prompting (Wei et al., 2022) show?",
+      "options": [
+        "Asking for intermediate steps improves multi-step reasoning",
+        "Longer prompts always reduce the rate of hallucinations",
+        "Few-shot examples make the very largest models worse",
+        "Reasoning requires a separate planner model on top"
+      ],
+      "answer": 0,
+      "explanation": "Prompting with worked step-by-step examples made large models much better at math and logic problems, an ability that grew with scale.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0923",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "What did DeepSeek-R1-Zero show?",
+      "options": [
+        "RL with verifiable rewards alone, no SFT, elicits long reasoning",
+        "Reasoning only appears after RLHF with human labels",
+        "Reasoning cannot be distilled into smaller models",
+        "Reasoning needs an explicit search tree at inference"
+      ],
+      "answer": 0,
+      "explanation": "R1-Zero applied GRPO with rule-based rewards straight to the base model, and long chains of thought (with self-checking) emerged. DeepSeek also distilled R1's reasoning into small models.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0924",
+      "deck": "milestones",
+      "collection": "llm",
+      "question": "What does Sutton's \"bitter lesson\" (2019) argue?",
+      "options": [
+        "General methods that scale with compute beat built-in knowledge",
+        "Small curated datasets beat large noisy ones",
+        "Symbolic reasoning must be added to neural networks",
+        "Gains from more compute have stopped improving AI"
+      ],
+      "answer": 0,
+      "explanation": "Across chess, Go, speech and vision, methods that leverage search and learning at scale eventually beat approaches built on human domain knowledge.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0925",
+      "deck": "llm-numbers",
+      "collection": "llm",
+      "question": "What did Kaplan et al. (2020) find about LM loss vs model size, data and compute?",
+      "options": [
+        "Loss falls as a smooth power law in each",
+        "Loss falls linearly, then hits a hard plateau",
+        "Loss depends mainly on the model's depth",
+        "Loss improves only past an emergent threshold"
+      ],
+      "answer": 0,
+      "explanation": "Test loss follows power laws in parameters, tokens and compute over many orders of magnitude, so larger runs can be predicted from small ones.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0926",
+      "deck": "llm-numbers",
+      "collection": "llm",
+      "question": "At serving time, the KV cache grows linearly with which two quantities?",
+      "options": [
+        "Sequence length and batch size",
+        "Vocabulary size and batch size",
+        "Number of experts and sequence length",
+        "FFN width and vocabulary size"
+      ],
+      "answer": 0,
+      "explanation": "Each token of each sequence stores a key and a value per layer and KV head, so memory is proportional to tokens × sequences.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0927",
+      "deck": "llm-numbers",
+      "collection": "llm",
+      "question": "For a dense model with $N$ parameters, roughly how many FLOPs does one generated token cost?",
+      "options": [
+        "About $2N$",
+        "About $6N$",
+        "About $N^2$",
+        "About $N/2$"
+      ],
+      "answer": 0,
+      "explanation": "Each parameter does one multiply and one add per token in the forward pass. Training costs about $6N$ per token because the backward pass adds about $4N$.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0928",
+      "deck": "llm-numbers",
+      "collection": "llm",
+      "question": "How many bytes per parameter do model weights take in bf16?",
+      "options": [
+        "2",
+        "1",
+        "4",
+        "16"
+      ],
+      "answer": 0,
+      "explanation": "bf16 is 16 bits = 2 bytes, so a 7B model is about 14 GB. fp32 takes 4 bytes, int8 1 byte; 16 bytes is full training with Adam.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0929",
+      "deck": "llm-numbers",
+      "collection": "llm",
+      "question": "Roughly what vocabulary size do modern LLM tokenizers use?",
+      "options": [
+        "About 32k to 256k tokens",
+        "About 1k to 5k tokens",
+        "About 1M to 10M tokens",
+        "Exactly 65,536 tokens"
+      ],
+      "answer": 0,
+      "explanation": "For example LLaMA 2 uses 32k, LLaMA 3 128k and Gemma 256k. Larger vocabularies give shorter sequences but larger embedding and output matrices.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0930",
+      "deck": "llm-numbers",
+      "collection": "llm",
+      "question": "About how many characters of English text is one BPE token?",
+      "options": [
+        "About 4 (roughly 3/4 of a word)",
+        "About 1 (one per character)",
+        "About 10 (two words)",
+        "About 20 (half a sentence)"
+      ],
+      "answer": 0,
+      "explanation": "A common rule of thumb: 1 token ≈ 4 characters ≈ 0.75 English words, so 1,000 tokens ≈ 750 words. Other languages and code often need more tokens.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0931",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "Why do transformers need positional information at all?",
+      "options": [
+        "Self-attention treats its input as an unordered set",
+        "Softmax needs positions to normalize its scores",
+        "The FFN cannot process a token without its position",
+        "Positions keep gradients from vanishing in deep stacks"
+      ],
+      "answer": 0,
+      "explanation": "Attention is permutation-invariant: shuffling the tokens just shuffles the outputs. Positional encodings (learned, sinusoidal, RoPE…) give it word order.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0932",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "What is the residual stream in a transformer?",
+      "options": [
+        "The running sum each layer reads from and adds its output to",
+        "The cache of keys and values from earlier tokens",
+        "The sequence of input embeddings before the first layer",
+        "The path gradients take only during backpropagation"
+      ],
+      "answer": 0,
+      "explanation": "Every attention and FFN block reads the stream, computes an update and adds it back. Layers communicate through this shared vector.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0933",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "Why use several attention heads instead of one big head?",
+      "options": [
+        "Each head can attend to different relations in parallel",
+        "More heads cut attention FLOPs quadratically",
+        "Each head covers a different part of the sequence",
+        "Several heads are needed to keep softmax stable"
+      ],
+      "answer": 0,
+      "explanation": "One softmax gives one weighted average per token. Several heads, each in its own subspace, can track different things at once (syntax, coreference, previous token…).",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0934",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "What role is often attributed to the FFN (MLP) blocks?",
+      "options": [
+        "Per-token processing that stores much factual knowledge",
+        "Moving information between token positions",
+        "Normalizing activations between layers",
+        "Encoding the position of each token"
+      ],
+      "answer": 0,
+      "explanation": "Attention moves information between positions; the FFN acts on each token separately and behaves like a key–value memory holding much of what the model \"knows\".",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0935",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "In Multi-Query Attention (MQA), what is shared?",
+      "options": [
+        "One key/value head shared by all query heads",
+        "One query head shared by all key/value heads",
+        "The same attention weights across all layers",
+        "One attention matrix across the whole batch"
+      ],
+      "answer": 0,
+      "explanation": "MQA keeps many query heads but a single K/V head, shrinking the KV cache the most. GQA sits between MHA and MQA with a few K/V groups.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0936",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "What loss does next-token pretraining minimize?",
+      "options": [
+        "Cross-entropy of the true next token",
+        "Mean squared error on the next embedding",
+        "KL divergence between adjacent layers",
+        "A contrastive loss over sentence pairs"
+      ],
+      "answer": 0,
+      "explanation": "The model outputs a distribution over the vocabulary, and training maximizes the log-probability of the actual next token, averaged over all positions.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0937",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "What is teacher forcing when training a language model?",
+      "options": [
+        "Feeding the true previous tokens, not the model's own samples",
+        "Using a larger teacher model's outputs as the targets",
+        "Masking a random 15% of the input tokens",
+        "Freezing the embeddings early in training"
+      ],
+      "answer": 0,
+      "explanation": "Every position is conditioned on the ground-truth prefix, so the whole sequence trains in parallel. The gap with generation, where the model sees its own outputs, is called exposure bias.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0938",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "Why is self-attention expensive for long contexts?",
+      "options": [
+        "Its cost grows quadratically with sequence length",
+        "Its cost grows exponentially with model depth",
+        "Each token needs its own weight matrix",
+        "Softmax cannot be parallelized across tokens"
+      ],
+      "answer": 0,
+      "explanation": "Every token scores every other token, giving an $n \\times n$ score matrix. Doubling the context quadruples attention compute, while the FFN cost only doubles.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0939",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "What do context-extension methods like Position Interpolation do for RoPE?",
+      "options": [
+        "Rescale positions so long inputs fit the trained range",
+        "Retrain the model from scratch at the longer length",
+        "Drop positional encoding past the trained length",
+        "Add a learned position table on top of RoPE"
+      ],
+      "answer": 0,
+      "explanation": "Positions are squeezed (or RoPE frequencies rescaled, as in NTK-aware scaling and YaRN) so angles stay within what the model saw in training; a short fine-tune then adapts it.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0940",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "Which choices define a LLaMA-style decoder block?",
+      "options": [
+        "Pre-norm RMSNorm, SwiGLU FFN, RoPE",
+        "Post-norm LayerNorm, ReLU FFN, learned positions",
+        "Pre-norm LayerNorm, GELU FFN, ALiBi",
+        "BatchNorm, SwiGLU FFN, sinusoidal positions"
+      ],
+      "answer": 0,
+      "explanation": "LLaMA combined pre-normalization with RMSNorm, the SwiGLU feed-forward and rotary embeddings. The original 2017 Transformer used post-norm LayerNorm, ReLU and sinusoidal positions.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0941",
+      "deck": "transformers",
+      "collection": "llm",
+      "question": "In an encoder–decoder transformer, what does cross-attention do?",
+      "options": [
+        "Decoder queries attend to the encoder's outputs",
+        "Encoder queries attend to the decoder's outputs",
+        "Each head attends to the outputs of another head",
+        "Tokens attend across different sequences in a batch"
+      ],
+      "answer": 0,
+      "explanation": "Queries come from the decoder; keys and values come from the encoded source, so each generated token can look at the whole input (as in translation).",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0942",
+      "deck": "optimization",
+      "collection": "llm",
+      "question": "What AdamW $\\beta_2$ do LLM pretraining runs typically use?",
+      "options": [
+        "0.95",
+        "0.999",
+        "0.9",
+        "0.5"
+      ],
+      "answer": 0,
+      "explanation": "GPT-3 and LLaMA use $\\beta_2 = 0.95$ instead of the default 0.999. A shorter memory for squared gradients reacts faster to changes and reduces loss spikes.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0943",
+      "deck": "optimization",
+      "collection": "llm",
+      "question": "What learning-rate schedule is standard for LLM pretraining?",
+      "options": [
+        "Linear warmup, then cosine (or linear) decay",
+        "A constant rate with no warmup",
+        "Exponential increase until the loss diverges",
+        "Step drops by 10× after each epoch"
+      ],
+      "answer": 0,
+      "explanation": "A short warmup avoids early instability; the rate then decays (often to about 10% of the peak) over the run. Some recent runs use warmup–stable–decay instead.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0944",
+      "deck": "training",
+      "collection": "llm",
+      "question": "What does data parallelism split across GPUs?",
+      "options": [
+        "The batch; each GPU holds a full copy of the model",
+        "Consecutive layers, as stages on different GPUs",
+        "Each weight matrix, by rows or columns",
+        "The vocabulary, by token id"
+      ],
+      "answer": 0,
+      "explanation": "Each GPU runs the same model on its own slice of the batch, then gradients are averaged (all-reduce). Splitting layers is pipeline parallelism; splitting matrices is tensor parallelism.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0945",
+      "deck": "training",
+      "collection": "llm",
+      "question": "What does tensor parallelism split across GPUs?",
+      "options": [
+        "Individual weight matrices within a layer",
+        "The training batch into micro-batches",
+        "Consecutive layers into pipeline stages",
+        "The training data across separate runs"
+      ],
+      "answer": 0,
+      "explanation": "A matmul is split by rows or columns so several GPUs compute one layer together. It needs fast links (e.g. NVLink), so it usually stays within a node.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0946",
+      "deck": "training",
+      "collection": "llm",
+      "question": "What does pipeline parallelism split across GPUs?",
+      "options": [
+        "Consecutive layers into stages on different GPUs",
+        "Individual weight matrices within a layer",
+        "The batch, with a full model copy per GPU",
+        "The attention heads of every layer"
+      ],
+      "answer": 0,
+      "explanation": "Each GPU holds a block of layers and passes activations to the next. Micro-batches keep stages busy and reduce the idle \"bubble\".",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0947",
+      "deck": "training",
+      "collection": "llm",
+      "question": "What do ZeRO / FSDP shard across data-parallel GPUs?",
+      "options": [
+        "Optimizer states, gradients and weights",
+        "Only the input batch",
+        "Only the attention heads",
+        "Only the last layer's activations"
+      ],
+      "answer": 0,
+      "explanation": "Plain data parallelism stores a full copy of everything on every GPU. ZeRO stage 3 / FSDP shards all three and gathers weights just in time for each layer.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0948",
+      "deck": "training",
+      "collection": "llm",
+      "question": "What does activation checkpointing trade?",
+      "options": [
+        "Extra compute for less activation memory",
+        "Less compute for more activation memory",
+        "Lower precision for less weight memory",
+        "Fewer layers for faster training steps"
+      ],
+      "answer": 0,
+      "explanation": "Only some activations are kept in the forward pass; the rest are recomputed during backward. That costs roughly one extra forward pass.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0949",
+      "deck": "training",
+      "collection": "llm",
+      "question": "What is MFU (Model FLOPs Utilization)?",
+      "options": [
+        "Achieved model FLOPs/s as a share of hardware peak",
+        "The share of parameters updated at each step",
+        "The share of GPU memory in use during training",
+        "Tokens processed per GPU per second"
+      ],
+      "answer": 0,
+      "explanation": "MFU = (model FLOPs per step / step time) ÷ peak FLOPs/s. Well-tuned LLM training typically reaches about 40–60%.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0950",
+      "deck": "training",
+      "collection": "llm",
+      "question": "Why is dropout usually off in LLM pretraining?",
+      "options": [
+        "Each token is seen about once, so overfitting is rare",
+        "Dropout breaks the causal attention mask",
+        "Dropout does not work with bf16 weights",
+        "Dropout doubles the size of the KV cache"
+      ],
+      "answer": 0,
+      "explanation": "Pretraining is usually about one pass over a huge dataset, so the model underfits rather than overfits, and dropout would only slow learning.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0951",
+      "deck": "training",
+      "collection": "llm",
+      "question": "Why deduplicate pretraining data?",
+      "options": [
+        "Repeats waste compute and raise memorization",
+        "Duplicates break the tokenizer's merges",
+        "Deduplication grows the vocabulary",
+        "Repeated text makes the loss diverge"
+      ],
+      "answer": 0,
+      "explanation": "Near-duplicate documents get trained on many times, which encourages verbatim memorization and spends compute on nothing new.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0952",
+      "deck": "training",
+      "collection": "llm",
+      "question": "What is arithmetic intensity?",
+      "options": [
+        "FLOPs performed per byte moved from memory",
+        "FLOPs performed per model parameter",
+        "Bytes of KV cache stored per token",
+        "Tokens processed per second per GPU"
+      ],
+      "answer": 0,
+      "explanation": "Below the hardware's FLOPs-to-bandwidth ratio a kernel is memory-bound, above it compute-bound. Batch-1 decoding has very low intensity; large matmuls have high.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0953",
+      "deck": "post-training",
+      "collection": "llm",
+      "question": "What data trains an RLHF reward model?",
+      "options": [
+        "Human comparisons between pairs of responses",
+        "Human-written ideal responses to prompts",
+        "Unit tests run on generated code",
+        "Scores the base model gives itself"
+      ],
+      "answer": 0,
+      "explanation": "Labelers pick the better of two responses, and the reward model learns to score the chosen one higher (Bradley–Terry loss). Written demonstrations are used for SFT instead.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0954",
+      "deck": "post-training",
+      "collection": "llm",
+      "question": "What is rejection sampling fine-tuning?",
+      "options": [
+        "Sample many answers, keep the best, then SFT on them",
+        "Reject prompts the model cannot answer correctly",
+        "Sample once and penalize every wrong answer",
+        "Drop low-probability tokens while decoding"
+      ],
+      "answer": 0,
+      "explanation": "Also called best-of-$n$ distillation or expert iteration: a reward model or verifier picks the best samples, and the model is fine-tuned to produce them directly.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0955",
+      "deck": "post-training",
+      "collection": "llm",
+      "question": "What does a process reward model (PRM) score?",
+      "options": [
+        "Each intermediate step of the reasoning",
+        "Only the correctness of the final answer",
+        "How difficult the prompt is to answer",
+        "How long and detailed the response is"
+      ],
+      "answer": 0,
+      "explanation": "An outcome reward model (ORM) scores only the final result; a PRM gives feedback step by step, which helps credit assignment and search over reasoning.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0956",
+      "deck": "post-training",
+      "collection": "llm",
+      "question": "What is sycophancy in RLHF-trained models?",
+      "options": [
+        "Saying what the user wants to hear over what is true",
+        "Refusing harmless requests far more often than needed",
+        "Getting stuck repeating the same phrase in a loop",
+        "Copying passages from its training data word for word"
+      ],
+      "answer": 0,
+      "explanation": "Human raters tend to prefer agreeable answers, so RLHF can reward agreeing with the user's stated views or mistakes.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0957",
+      "deck": "post-training",
+      "collection": "llm",
+      "question": "What is instruction tuning?",
+      "options": [
+        "SFT on many tasks phrased as instructions with answers",
+        "Pretraining on large collections of code",
+        "RL against a learned reward model",
+        "Adding a system message at inference time"
+      ],
+      "answer": 0,
+      "explanation": "Fine-tuning on (instruction, response) pairs across many tasks teaches a base model to follow requests, and it generalizes to unseen instructions.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0958",
+      "deck": "post-training",
+      "collection": "llm",
+      "question": "In LoRA, what is frozen and what is trained?",
+      "options": [
+        "$W$ is frozen; a low-rank update $BA$ is trained",
+        "The low-rank factors are frozen; $W$ is trained",
+        "Everything is frozen except biases and norms",
+        "Everything is frozen except the output head"
+      ],
+      "answer": 0,
+      "explanation": "The update $\\Delta W = BA$ with small rank $r$ is added to the frozen weight, so only $r(d + k)$ parameters per matrix train and adapters are tiny to store.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0959",
+      "deck": "post-training",
+      "collection": "llm",
+      "question": "How is LoRA initialized so training starts from the base model?",
+      "options": [
+        "$B = 0$, so $BA = 0$ at the start",
+        "$A = I$, so $BA = B$ at the start",
+        "Both random, scaled by $1/r$",
+        "From the top-$r$ singular vectors of $W$"
+      ],
+      "answer": 0,
+      "explanation": "$A$ is random and $B$ is zero, so the adapted model initially equals the base model and the update grows from there.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0960",
+      "deck": "post-training",
+      "collection": "llm",
+      "question": "What does QLoRA add on top of LoRA?",
+      "options": [
+        "The frozen base model is stored in 4-bit",
+        "The LoRA adapters are stored in 4-bit",
+        "All weights are trained with 4-bit gradients",
+        "The LoRA rank is picked by quantiles"
+      ],
+      "answer": 0,
+      "explanation": "QLoRA keeps the base weights in 4-bit NormalFloat (NF4) and trains bf16 LoRA adapters on top, so a 65B model can be fine-tuned on one 48 GB GPU.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0961",
+      "deck": "inference",
+      "collection": "llm",
+      "question": "What does greedy decoding do?",
+      "options": [
+        "Always picks the most probable next token",
+        "Samples from the top-$k$ tokens with temperature",
+        "Keeps several candidate sequences at once",
+        "Picks tokens by a reward model's score"
+      ],
+      "answer": 0,
+      "explanation": "Greedy is deterministic and equal to temperature 0. Keeping several candidates is beam search; greedy output tends to be repetitive in open-ended text.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0962",
+      "deck": "inference",
+      "collection": "llm",
+      "question": "Why does batching raise decode throughput almost for free?",
+      "options": [
+        "Weights read once per step serve every sequence",
+        "Batching shrinks the KV cache of each request",
+        "Batched requests skip the prefill phase",
+        "Batching lowers the precision of the math"
+      ],
+      "answer": 0,
+      "explanation": "Decoding is memory-bound: loading the weights dominates. Reusing each load for many sequences adds tokens per step at little extra time, until compute or KV memory runs out.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0963",
+      "deck": "inference",
+      "collection": "llm",
+      "question": "What does prefix (prompt) caching reuse?",
+      "options": [
+        "The KV cache of a shared prompt prefix",
+        "The final answers to repeated prompts",
+        "The tokenizer output for each prompt",
+        "The draft tokens from speculative decoding"
+      ],
+      "answer": 0,
+      "explanation": "Requests that start with the same system prompt or documents can skip recomputing that prefix, cutting prefill time and cost.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0964",
+      "deck": "inference",
+      "collection": "llm",
+      "question": "Why is speculative decoding faster?",
+      "options": [
+        "The big model checks several draft tokens in one pass",
+        "The small draft model replaces the big model",
+        "It runs the big model in lower precision",
+        "It skips the softmax at each decoding step"
+      ],
+      "answer": 0,
+      "explanation": "A cheap draft model proposes a few tokens; the target model scores them all in one forward pass and accepts a prefix, so several tokens can come from one expensive step.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0965",
+      "deck": "inference",
+      "collection": "llm",
+      "question": "What does test-time compute scaling mean?",
+      "options": [
+        "More inference compute per question for better answers",
+        "A larger model trained for the same benchmark",
+        "Quantizing a model so it runs faster at test time",
+        "Running evaluation on more GPUs in parallel"
+      ],
+      "answer": 0,
+      "explanation": "Longer chains of thought, more samples with voting, or search with a verifier: accuracy keeps improving as more compute is spent on each problem.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0966",
+      "deck": "inference",
+      "collection": "llm",
+      "question": "What is \"lost in the middle\" in long-context LLMs?",
+      "options": [
+        "Information in the middle of the context is used worst",
+        "Tokens past the context limit are silently dropped",
+        "Middle layers forget the content of the prompt",
+        "Attention to the first token fades with length"
+      ],
+      "answer": 0,
+      "explanation": "Liu et al. (2023) found a U-shaped curve: models use facts at the start and end of a long context best, and those in the middle worst.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0967",
+      "deck": "inference",
+      "collection": "llm",
+      "question": "Why use a Mixture-of-Experts (MoE) layer?",
+      "options": [
+        "More parameters without more compute per token",
+        "Fewer parameters at the same compute per token",
+        "Less memory needed to hold the model",
+        "Exact ensembles of separately trained models"
+      ],
+      "answer": 0,
+      "explanation": "A router sends each token to a few experts, so total parameters grow while FLOPs per token stay close to a smaller dense model. All experts must still fit in memory.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0968",
+      "deck": "evaluation",
+      "collection": "llm",
+      "question": "What is benchmark contamination?",
+      "options": [
+        "Test items appearing in the training data",
+        "Benchmark questions with wrong labels",
+        "Evaluating at a high sampling temperature",
+        "Using one model to grade another model"
+      ],
+      "answer": 0,
+      "explanation": "If test questions (or close paraphrases) were in pretraining data, a high score can reflect memorization rather than ability.",
+      "created": "2026-12-20"
+    },
+    {
+      "id": "q0969",
+      "deck": "evaluation",
+      "collection": "llm",
+      "question": "What does pass@$k$ measure?",
+      "options": [
+        "The chance at least one of $k$ samples is correct",
+        "The accuracy of the $k$-th sample only",
+        "The share of $k$ samples that are correct",
+        "Accuracy averaged over $k$ benchmarks"
+      ],
+      "answer": 0,
+      "explanation": "Used for code: sample $k$ solutions and count the problem solved if any passes the tests. pass@1 is plain single-sample accuracy.",
+      "created": "2026-12-20"
     }
   ]
 }
