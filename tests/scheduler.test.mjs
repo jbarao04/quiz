@@ -230,21 +230,27 @@ test('buildRound: skips questions answered today', () => {
   const progress = {};
   for (const q of questions.slice(0, 10)) progress[q.id] = entry(2, T);
   const done = new Set(questions.slice(0, 10).map((q) => q.id));
-  const ids = buildRound({ questions, progress, today: T, newLeft: 20, rng: seeded(3) });
+  const ids = buildRound({ questions, progress, today: T, rng: seeded(3) });
   assert.ok(ids.length > 0);
   assert.ok(ids.every((id) => !done.has(id)));
 });
 
-test('buildRound: new questions capped by newLeft', () => {
-  const questions = deckQs(30);
-  const ids = buildRound({ questions, progress: {}, today: T, newLeft: 3, rng: seeded(4) });
-  assert.equal(ids.length, 3);
+test('buildRound: no daily cap, new questions fill the round', () => {
+  const questions = deckQs(40);
+  const ids = buildRound({ questions, progress: {}, today: T, rng: seeded(4) });
+  assert.equal(ids.length, CONFIG.roundSize);
 });
 
-test('buildRound: at most newPerRound new', () => {
-  const questions = deckQs(30);
-  const ids = buildRound({ questions, progress: {}, today: T, newLeft: 20, rng: seeded(5) });
-  assert.equal(ids.length, CONFIG.newPerRound);
+test('buildRound: due first, then new before not-due', () => {
+  const questions = deckQs(40);
+  const progress = {};
+  // 5 due (box 1, seen yesterday), 20 not due (box 5, seen yesterday), 15 new.
+  questions.slice(0, 5).forEach((q) => { progress[q.id] = entry(1, addDays(T, -1)); });
+  questions.slice(5, 25).forEach((q) => { progress[q.id] = entry(5, addDays(T, -1)); });
+  const ids = new Set(buildRound({ questions, progress, today: T, rng: seeded(5) }));
+  assert.equal(ids.size, CONFIG.roundSize);
+  for (const q of questions.slice(0, 5)) assert.ok(ids.has(q.id), 'due included');
+  assert.equal(questions.slice(25).filter((q) => ids.has(q.id)).length, 10, 'the rest are new');
 });
 
 test("buildRound: practice only uses today's questions", () => {
@@ -252,7 +258,7 @@ test("buildRound: practice only uses today's questions", () => {
   const progress = {};
   for (const q of questions.slice(0, 20)) progress[q.id] = entry(2, T);
   const todayIds = new Set(questions.slice(0, 20).map((q) => q.id));
-  const ids = buildRound({ questions, progress, today: T, newLeft: 20, practice: true, rng: seeded(6) });
+  const ids = buildRound({ questions, progress, today: T, practice: true, rng: seeded(6) });
   assert.ok(ids.length > 0 && ids.length <= CONFIG.roundSize);
   assert.ok(ids.every((id) => todayIds.has(id)));
 });
@@ -260,7 +266,7 @@ test("buildRound: practice only uses today's questions", () => {
 test('buildRound: empty when everything was answered today and not practice', () => {
   const questions = deckQs(10);
   const progress = Object.fromEntries(questions.map((q) => [q.id, entry(2, T)]));
-  assert.deepEqual(buildRound({ questions, progress, today: T, newLeft: 20, rng: seeded(7) }), []);
+  assert.deepEqual(buildRound({ questions, progress, today: T, rng: seeded(7) }), []);
 });
 
 test('mistakeIds: wrong in the last 7 days, visible only, most recent first, capped', () => {

@@ -15,12 +15,9 @@ export const CONFIG = {
   // Smaller tests scale this down: floor(total * passMaxWrong / testSize).
   passMaxWrong: 3,
 
-  // Round mode: questions per round, and how many of them may be new.
+  // Round mode: questions per round. Due questions come first, then new ones
+  // fill the rest. There is no daily cap on new questions.
   roundSize: 15,
-  newPerRound: 5,
-
-  // Most new questions introduced per day across all rounds.
-  newPerDay: 20,
 
   // Answers needed in a day to reach the daily goal (answers, not XP).
   dailyGoal: 100,

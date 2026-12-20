@@ -64,7 +64,7 @@ export function rollChest(rng, freezes, config = CONFIG) {
 }
 
 export function recordActivity(game, { today, xp = 0, answers = 0, correct = 0 }, config = CONFIG) {
-  const day = game.days[today] || { xp: 0, answers: 0, correct: 0, newBy: {} };
+  const day = game.days[today] || { xp: 0, answers: 0, correct: 0 };
   const nextDay = { ...day, xp: day.xp + xp, answers: day.answers + answers, correct: day.correct + correct };
   const cutoff = addDays(today, -config.historyDays);
   const days = {};
@@ -87,18 +87,6 @@ export function recordActivity(game, { today, xp = 0, answers = 0, correct = 0 }
   const before = levelFor(game.xp).level;
   const after = levelFor(next.xp).level;
   return { game: next, goalJustHit, levelUp: after > before ? after : null, freezeEarned };
-}
-
-export function newLeft(game, today, collection, config = CONFIG) {
-  const used = game.days[today]?.newBy?.[collection] ?? 0;
-  return Math.max(0, config.newPerDay - used);
-}
-
-export function addNew(game, today, collection, n) {
-  const day = game.days[today] || { xp: 0, answers: 0, correct: 0, newBy: {} };
-  const prev = day.newBy || {};
-  const newBy = { ...prev, [collection]: (prev[collection] ?? 0) + n };
-  return { ...game, days: { ...game.days, [today]: { ...day, newBy } } };
 }
 
 export function xpVsYesterday(game, today) {

@@ -6,10 +6,8 @@ import { load, save, remove, KEYS } from './storage.js';
 export let questions = []; // visible + hidden; filter with visibleQuestions()
 export let byId = new Map();
 // Collections are separate question sets with their own rounds and tests
-// ("Transformers & LLMs", "Paintings", …). None is the default: every question
-// names its collection, and the home screen asks which one to study.
-// `showDecks`: deck names are safe to show (on cards, and as decks to study
-// alone); off where a deck name, such as an art movement, gives the answer away.
+// ("Transformers & LLMs", "Paintings", …). None is the default and all work the
+// same way: every question names its collection, and the app asks which to study.
 export let collections = [];
 export let loadProblem = null;
 
@@ -50,14 +48,13 @@ export const hiddenSet = () => new Set(load(KEYS.hidden, []));
 export const collectionOf = (q) => q?.collection ?? null;
 export const collectionById = (id) => collections.find((c) => c.id === id) ?? null;
 export const collectionTitle = (id) => collectionById(id)?.title || id;
-export const showsDecks = (id) => !!collectionById(id)?.showDecks;
 // The collection a saved test, result or round belongs to. Ones saved before the
 // old "main" collection was split up name a collection that no longer exists:
 // those take the collection of their first question that still has one.
 export function resolveCollection(id, ids = []) {
   if (collectionById(id)) return id;
   for (const qid of ids) { const c = collectionOf(byId.get(qid)); if (collectionById(c)) return c; }
-  return collections[0]?.id ?? null;
+  return null;
 }
 export const visibleQuestions = (collection) => {
   const h = hiddenSet();

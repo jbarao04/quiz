@@ -11,13 +11,13 @@ import {
   createRound, currentId, answerRound, advance, addXp, isDone, dropId, pruneRound, summary,
 } from '../session.js';
 import {
-  loadGame, answerXp, roundBonus, rollChest, recordActivity, newLeft, addNew,
+  loadGame, answerXp, roundBonus, rollChest, recordActivity,
   achievementContext, checkAchievements, deckMastersOf,
 } from '../game.js';
 import { load, save, remove, KEYS } from '../storage.js';
 import * as gh from '../github.js';
 import { renderRich } from '../render.js';
-import { questions, byId, hiddenSet, collectionOf, collectionTitle, showsDecks, resolveCollection, visibleQuestions } from '../data.js';
+import { questions, byId, hiddenSet, collectionOf, collectionTitle, resolveCollection, visibleQuestions, getTest } from '../data.js';
 import { go, current } from '../router.js';
 import { esc, render, icon, sheet, overlay, banner, confetti, toast, sendQueued } from '../ui.js';
 import { play, haptic } from '../sound.js';
@@ -38,13 +38,6 @@ let closeDone = null; // closes the open "Done for today" sheet
 // Deck scopes saved before decks carried their collection match the deck name anywhere.
 const deckMatch = (scope, q) => q.deck === scope.id && (!scope.collection || collectionOf(q) === scope.collection);
 
-// The collection a scope draws new questions from (null: no new questions).
-function scopeCollection(scope) {
-  if (scope.kind === 'collection') return scope.id;
-  if (scope.kind === 'deck') return scope.collection ?? collectionOf(questions.find((q) => deckMatch(scope, q)));
-  return null;
-}
-
 function scopeQuestions(scope) {
   if (scope.kind === 'collection') return questions.filter((q) => collectionOf(q) === scope.id);
   if (scope.kind === 'deck') return questions.filter((q) => deckMatch(scope, q));
@@ -61,17 +54,13 @@ const scopeFrom = (el) => {
 const scopeAttrs = (scope) => `data-kind="${esc(scope.kind)}"${scope.id ? ` data-id="${esc(scope.id)}"` : ''}${scope.collection ? ` data-collection="${esc(scope.collection)}"` : ''}`;
 
 // Size of a new (non-practice) round of a collection or deck right now; 0 means
-// "Done for today". Mirrors buildRound: every visible question not answered
-// today, plus up to newPerRound new ones within today's allowance.
+// "Done for today". Mirrors buildRound: every visible question not answered today.
 export function roundSizeFor(scope) {
   const today = todayKey();
   const progress = load(KEYS.progress, {});
   const hidden = hiddenSet();
-  const pool = scopeQuestions(scope).filter((q) => !hidden.has(q.id));
-  const fresh = pool.filter((q) => !progress[q.id]).length;
-  const left = pool.filter((q) => progress[q.id] && progress[q.id].lastSeen !== today).length;
-  const allowed = Math.min(CONFIG.newPerRound, newLeft(loadGame(load(KEYS.game), progress), today, scopeCollection(scope)));
-  return Math.min(CONFIG.roundSize, left + Math.min(fresh, allowed));
+  const left = scopeQuestions(scope).filter((q) => !hidden.has(q.id) && progress[q.id]?.lastSeen !== today).length;
+  return Math.min(CONFIG.roundSize, left);
 }
 
 // Whether Practice anyway has anything to offer: visible questions of the scope
@@ -116,21 +105,11 @@ export function startRound(scope, { practice = false } = {}) {
   const today = todayKey();
   const progress = load(KEYS.progress, {});
   const hidden = [...hiddenSet()];
-  let game = loadGame(load(KEYS.game), progress);
-  const collection = scopeCollection(scope);
   const ids = scope.kind === 'mistakes'
     ? mistakeIds({ questions, progress, hidden, today, practice })
-    : buildRound({
-      questions: scopeQuestions(scope), progress, hidden, today, practice,
-      newLeft: collection && !practice ? newLeft(game, today, collection) : 0,
-    });
+    : buildRound({ questions: scopeQuestions(scope), progress, hidden, today, practice });
   if (!ids.length) return false;
 
-  const fresh = ids.filter((id) => !progress[id]).length;
-  if (fresh && collection) {
-    game = addNew(game, today, collection, fresh);
-    save(KEYS.game, game);
-  }
   const optionCounts = Object.fromEntries(ids.map((id) => [id, byId.get(id).options.length]));
   // Extra fields kept on the round: answers that counted (once-a-day rule), questions
   // that reached the top box, and whether any first try was wrong (removal can't undo it).
@@ -187,7 +166,6 @@ export function showRound(enter = false) {
     </header>
     <div id="crit-slot" class="crit-slot"></div>
     <article class="card round-card${enter ? ' enter' : ''}" data-action="round-hold">
-      ${showsDecks(collectionOf(q)) ? `<div class="deck">${esc(q.deck)}</div>` : '' /* elsewhere the deck can give the answer away */}
       ${questionImage(q.image)}
       <div class="question rich">${renderRich(q.question)}</div>
     </article>
@@ -527,6 +505,13 @@ const sameScope = (a, b) => a?.kind === b.kind && (a.id ?? null) === (b.id ?? nu
 // continues it; another scope asks first, and Cancel keeps it. True when handled
 // (started, continued or cancelled); false only when there is nothing to start.
 function startFromTap(scope, { practice = false } = {}) {
+  // One session at a time: an exam in progress must be discarded first.
+  const test = getTest();
+  if (test) {
+    const answered = test.items.filter((i) => i.chosen != null).length;
+    if (!confirm(`An exam is in progress (${answered} / ${test.items.length} answered). Discard it and start a round?`)) return true;
+    remove(KEYS.currentTest);
+  }
   const saved = getRound({ quiet: true });
   if (saved) {
     if (sameScope(saved.scope, scope) && !!saved.practice === practice) {

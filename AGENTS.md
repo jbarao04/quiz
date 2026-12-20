@@ -46,9 +46,8 @@ When the owner says **"process the question inbox"**, do exactly this:
        Don't add new questions to it.
      - If a note fits none of these (for example math or RL before those collections
        exist), don't guess: comment on the issue asking where it should go.
-   - A collection with `"showDecks": true` shows deck names on cards and lets each
-     deck be studied alone. Leave it off when a deck name gives the answer away
-     (paintings: the movement; quotes: the era).
+   - All collections work the same way: none is special, decks can be studied on
+     their own, and cards never show their deck name.
    - Optional `image`: an https URL shown above the question (use a Wikimedia
      thumbnail, `.../960px-...`). Optional `group`: questions with the same group
      (e.g. several about one painting, `art:<key>`) never appear in the same test.
