@@ -41,6 +41,9 @@ When the owner says **"process the question inbox"**, do exactly this:
      - `paintings`: if a note is about paintings or art (or its deck is an art
        movement), use the movement slug as `deck` (`impressionism`, `baroque`, …).
      - `quotes`: quotations.
+     - `geography`: one deck, `countries`: for every country (193 UN members plus
+       the Vatican and Palestine) a capital question and a flag question (Wikimedia
+       flag image), sharing a `geo:<country>` group.
      - `unsorted`: a holding area for older math, probability, classic ML and
        generic RL questions, waiting to be split into Math and RL collections.
        Don't add new questions to it.
