@@ -66,7 +66,8 @@ revoke one without touching the other.
   criticals). The **daily goal** is 100 answers; finishing a round or submitting an exam keeps your day
   streak, and 7 goal days in a row earn a **streak freeze**, which covers a missed day.
 - **Collections:** **Transformers & LLMs**, **Quotes**, **Paintings** (13 movements
-  × 3 painters × 3 paintings) and **Unsorted** (older math, probability, classic ML
+  × 3 painters × 3 paintings), **Geography** (capitals and flags), **History** (dates),
+  **Numbers** (worth knowing) and **Unsorted** (older math, probability, classic ML
   and RL questions, to be split into Math and RL). None is the default.
 - **Decks** lists the collections; each opens a page with Round, Exam and its decks.
   Every collection works the same way; tap a deck to study it on its own. Painting

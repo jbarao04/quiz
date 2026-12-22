@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastId": "q1359",
+  "lastId": "q1642",
   "collections": [
     {
       "id": "llm",
@@ -17,6 +17,14 @@
     {
       "id": "geography",
       "title": "Geography"
+    },
+    {
+      "id": "history",
+      "title": "History"
+    },
+    {
+      "id": "numbers",
+      "title": "Numbers"
     },
     {
       "id": "unsorted",
@@ -21036,6 +21044,4251 @@
       "answer": 3,
       "explanation": "The flag of **Palau**: light blue with a yellow disc set slightly towards the hoist. Don't confuse it with Japan or Bangladesh.",
       "created": "2026-12-21"
+    },
+    {
+      "id": "q1360",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "Around when did writing first appear in Sumer (Mesopotamia)?",
+      "options": [
+        "c. 2100 BC",
+        "c. 1200 BC",
+        "c. 2600 BC",
+        "c. 3200 BC"
+      ],
+      "answer": 3,
+      "explanation": "Cuneiform grew out of clay accounting tokens and tablets in cities such as Uruk. By convention this is where prehistory ends and history begins.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1361",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "Around when was the Great Pyramid of Giza completed?",
+      "options": [
+        "c. 3500 BC",
+        "c. 1250 BC",
+        "c. 1850 BC",
+        "c. 2560 BC"
+      ],
+      "answer": 3,
+      "explanation": "It was built for the pharaoh Khufu in the Old Kingdom. It was already about 2,500 years old when Cleopatra was born.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1362",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "Around when was the Code of Hammurabi written?",
+      "options": [
+        "c. 1750 BC",
+        "c. 1450 BC",
+        "c. 600 BC",
+        "c. 1200 BC"
+      ],
+      "answer": 0,
+      "explanation": "Hammurabi ruled Babylon in the 18th century BC. His stele is one of the longest and best-preserved early law codes.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1363",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "What is the traditional date of the first ancient Olympic Games?",
+      "options": [
+        "508 BC",
+        "640 BC",
+        "1100 BC",
+        "776 BC"
+      ],
+      "answer": 3,
+      "explanation": "The Greeks counted years in four-year Olympiads starting from 776 BC.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1364",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "What is the traditional date of the founding of Rome?",
+      "options": [
+        "692 BC",
+        "509 BC",
+        "616 BC",
+        "753 BC"
+      ],
+      "answer": 3,
+      "explanation": "Legend credits Romulus. 814 BC is the traditional founding of Carthage, and 509 BC the start of the Republic.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1365",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did Cyrus the Great of Persia conquer Babylon?",
+      "options": [
+        "563 BC",
+        "612 BC",
+        "539 BC",
+        "586 BC"
+      ],
+      "answer": 2,
+      "explanation": "It ended the Neo-Babylonian Empire. Babylon itself had destroyed Jerusalem in about 586 BC.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1366",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "What is the traditional date of the founding of the Roman Republic?",
+      "options": [
+        "753 BC",
+        "390 BC",
+        "449 BC",
+        "509 BC"
+      ],
+      "answer": 3,
+      "explanation": "The Romans expelled their last king, Tarquin the Proud, and gave power to two annual consuls.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1367",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year was the Battle of Marathon?",
+      "options": [
+        "480 BC",
+        "472 BC",
+        "490 BC",
+        "431 BC"
+      ],
+      "answer": 2,
+      "explanation": "Athens beat the first Persian invasion, sent by Darius I. The second invasion, under Xerxes, came ten years later.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1368",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year were the battles of Thermopylae and Salamis?",
+      "options": [
+        "404 BC",
+        "480 BC",
+        "449 BC",
+        "490 BC"
+      ],
+      "answer": 1,
+      "explanation": "Both belong to Xerxes' invasion of Greece: the Spartan last stand, then the naval victory that turned the war.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1369",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did the (Second) Peloponnesian War between Athens and Sparta begin?",
+      "options": [
+        "404 BC",
+        "371 BC",
+        "382 BC",
+        "431 BC"
+      ],
+      "answer": 3,
+      "explanation": "It lasted 27 years and ended with the defeat of Athens in 404 BC.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1370",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year was Socrates executed?",
+      "options": [
+        "429 BC",
+        "399 BC",
+        "322 BC",
+        "347 BC"
+      ],
+      "answer": 1,
+      "explanation": "An Athenian jury convicted him of impiety and corrupting the young. Plato died about 347 BC and Aristotle in 322 BC.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1371",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did Alexander the Great die?",
+      "options": [
+        "323 BC",
+        "336 BC",
+        "345 BC",
+        "331 BC"
+      ],
+      "answer": 0,
+      "explanation": "He died in Babylon aged 32, having become king in 336 BC. His death opens the Hellenistic period.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1372",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did Qin Shi Huang unify China?",
+      "options": [
+        "186 BC",
+        "221 BC",
+        "206 BC",
+        "141 BC"
+      ],
+      "answer": 1,
+      "explanation": "He became the first emperor. His dynasty lasted only until 206 BC, when the way opened for the Han.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1373",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did Hannibal cross the Alps to invade Italy?",
+      "options": [
+        "264 BC",
+        "146 BC",
+        "218 BC",
+        "202 BC"
+      ],
+      "answer": 2,
+      "explanation": "This opened the Second Punic War. The first began in 264 BC, and Hannibal finally lost at Zama in 202 BC.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1374",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did Rome destroy Carthage?",
+      "options": [
+        "241 BC",
+        "159 BC",
+        "202 BC",
+        "146 BC"
+      ],
+      "answer": 3,
+      "explanation": "It ended the Third Punic War. Rome sacked Corinth in the same year, which left it dominant across the Mediterranean.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1375",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year was Julius Caesar assassinated?",
+      "options": [
+        "49 BC",
+        "44 BC",
+        "31 BC",
+        "60 BC"
+      ],
+      "answer": 1,
+      "explanation": "He was stabbed on the Ides of March (15 March). He had crossed the Rubicon in 49 BC.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1376",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did Octavian receive the title Augustus, the usual start of the Roman Empire?",
+      "options": [
+        "27 BC",
+        "14 AD",
+        "44 BC",
+        "31 BC"
+      ],
+      "answer": 0,
+      "explanation": "He had beaten Antony and Cleopatra at Actium in 31 BC. He ruled until his death in 14 AD.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1377",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did the Romans destroy the Second Temple in Jerusalem?",
+      "options": [
+        "66 AD",
+        "48 AD",
+        "70 AD",
+        "33 AD"
+      ],
+      "answer": 2,
+      "explanation": "Titus took the city during the Jewish revolt that began in 66 AD. The Arch of Titus in Rome shows the looted menorah.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1378",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did Vesuvius bury Pompeii?",
+      "options": [
+        "101 AD",
+        "96 AD",
+        "117 AD",
+        "79 AD"
+      ],
+      "answer": 3,
+      "explanation": "Pliny the Younger left an eyewitness account. 64 AD is the Great Fire of Rome under Nero.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1379",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did the Edict of Milan legalize Christianity in the Roman Empire?",
+      "options": [
+        "313 AD",
+        "325 AD",
+        "303 AD",
+        "380 AD"
+      ],
+      "answer": 0,
+      "explanation": "It granted tolerance only. Christianity became the official religion in 380 AD, under Theodosius.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1380",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "In which year did the Visigoths under Alaric sack Rome?",
+      "options": [
+        "455 AD",
+        "442 AD",
+        "476 AD",
+        "410 AD"
+      ],
+      "answer": 3,
+      "explanation": "It was the first time in about 800 years that a foreign enemy took the city. The Vandals sacked it again in 455 AD.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1381",
+      "deck": "ancient",
+      "collection": "history",
+      "question": "What is the conventional date for the fall of the Western Roman Empire?",
+      "options": [
+        "410 AD",
+        "455 AD",
+        "476 AD",
+        "395 AD"
+      ],
+      "answer": 2,
+      "explanation": "Odoacer deposed the last western emperor, Romulus Augustulus. The eastern half lasted until 1453.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1382",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year was Justinian's Hagia Sophia in Constantinople first completed?",
+      "options": [
+        "496",
+        "562",
+        "537",
+        "610"
+      ],
+      "answer": 2,
+      "explanation": "It took only about five years to build. The dome collapsed in 558 and the church was rededicated in 562.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1383",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year was the Hijra, Muhammad's migration from Mecca to Medina?",
+      "options": [
+        "632",
+        "622",
+        "661",
+        "674"
+      ],
+      "answer": 1,
+      "explanation": "It is year 1 of the Islamic calendar. Muhammad was born around 570 and died in 632.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1384",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did the Muslim conquest of the Iberian Peninsula begin?",
+      "options": [
+        "756",
+        "661",
+        "732",
+        "711"
+      ],
+      "answer": 3,
+      "explanation": "Tariq ibn Ziyad crossed at Gibraltar, which is named after him, and defeated the Visigoths.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1385",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did Charles Martel win the Battle of Tours (Poitiers)?",
+      "options": [
+        "732",
+        "778",
+        "751",
+        "756"
+      ],
+      "answer": 0,
+      "explanation": "The Franks stopped an Umayyad army in Gaul, 21 years after the invasion of Iberia. Charles was Charlemagne's grandfather.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1386",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did Vikings raid the monastery of Lindisfarne?",
+      "options": [
+        "865",
+        "911",
+        "793",
+        "750"
+      ],
+      "answer": 2,
+      "explanation": "It is the traditional start of the Viking Age. In 911 Vikings were granted the land that became Normandy.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1387",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year was Charlemagne crowned emperor in Rome?",
+      "options": [
+        "832",
+        "800",
+        "814",
+        "843"
+      ],
+      "answer": 1,
+      "explanation": "Pope Leo III crowned him on Christmas Day. He died in 814, and his empire was divided in 843.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1388",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "What is the conventional date of the Great Schism between the Catholic and Orthodox churches?",
+      "options": [
+        "1204",
+        "1054",
+        "1095",
+        "988"
+      ],
+      "answer": 1,
+      "explanation": "The papal legate and the Patriarch of Constantinople excommunicated each other.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1389",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did William of Normandy win the Battle of Hastings?",
+      "options": [
+        "1042",
+        "1016",
+        "1037",
+        "1066"
+      ],
+      "answer": 3,
+      "explanation": "William beat King Harold and became king of England. He died in 1087.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1390",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did the First Crusade capture Jerusalem?",
+      "options": [
+        "1127",
+        "1187",
+        "1099",
+        "1147"
+      ],
+      "answer": 2,
+      "explanation": "Pope Urban II had called the crusade in 1095. Saladin took the city back in 1187.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1391",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did the Treaty of Zamora recognize Afonso Henriques as king of Portugal?",
+      "options": [
+        "1143",
+        "1179",
+        "1128",
+        "1249"
+      ],
+      "answer": 0,
+      "explanation": "León and Castile accepted his title in 1143. The pope confirmed it only in 1179.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1392",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did Afonso Henriques conquer Lisbon?",
+      "options": [
+        "1147",
+        "1155",
+        "1217",
+        "1249"
+      ],
+      "answer": 0,
+      "explanation": "Crusaders sailing to the Second Crusade helped with the siege. 1139 is the Battle of Ourique.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1393",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did the Fourth Crusade sack Constantinople?",
+      "options": [
+        "1291",
+        "1204",
+        "1261",
+        "1187"
+      ],
+      "answer": 1,
+      "explanation": "The crusaders attacked a Christian city and set up a Latin Empire. The Byzantines recovered it in 1261.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1394",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year was Temüjin proclaimed Genghis Khan?",
+      "options": [
+        "1206",
+        "1258",
+        "1232",
+        "1227"
+      ],
+      "answer": 0,
+      "explanation": "An assembly made him ruler of all the Mongols. He died in 1227, and his grandson Hulagu sacked Baghdad in 1258.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1395",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did King John seal Magna Carta?",
+      "options": [
+        "1295",
+        "1215",
+        "1265",
+        "1189"
+      ],
+      "answer": 1,
+      "explanation": "Rebel barons forced him to accept that the king is subject to law.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1396",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did Portugal complete its Reconquista by taking Faro?",
+      "options": [
+        "1201",
+        "1212",
+        "1249",
+        "1147"
+      ],
+      "answer": 2,
+      "explanation": "Afonso III took the last Muslim holdings in the Algarve. Spain finished only in 1492, with Granada.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1397",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did Marco Polo set out for China?",
+      "options": [
+        "1324",
+        "1271",
+        "1288",
+        "1295"
+      ],
+      "answer": 1,
+      "explanation": "He left Venice aged about 17 and returned in 1295. He was born in 1254 and died in 1324.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1398",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did the Hundred Years' War begin?",
+      "options": [
+        "1314",
+        "1356",
+        "1337",
+        "1415"
+      ],
+      "answer": 2,
+      "explanation": "Edward III of England claimed the French throne. The war lasted until 1453, so 116 years in all.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1399",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did the Black Death reach Europe?",
+      "options": [
+        "1347",
+        "1315",
+        "1337",
+        "1381"
+      ],
+      "answer": 0,
+      "explanation": "It arrived in Sicily on ships from the Black Sea. It killed perhaps a third to half of Europe's population within a few years.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1400",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year was the Battle of Aljubarrota?",
+      "options": [
+        "1411",
+        "1415",
+        "1385",
+        "1397"
+      ],
+      "answer": 2,
+      "explanation": "João I and Nuno Álvares Pereira beat Castile and secured Portugal's independence. Peace was signed in 1411.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1401",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did Portugal capture Ceuta?",
+      "options": [
+        "1415",
+        "1460",
+        "1434",
+        "1385"
+      ],
+      "answer": 0,
+      "explanation": "It is the usual start of Portuguese overseas expansion. In 1434 Gil Eanes passed Cape Bojador.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1402",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year was Joan of Arc burned at the stake?",
+      "options": [
+        "1429",
+        "1415",
+        "1431",
+        "1453"
+      ],
+      "answer": 2,
+      "explanation": "She was about 19. Two years earlier, in 1429, she had helped lift the siege of Orléans.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1403",
+      "deck": "medieval",
+      "collection": "history",
+      "question": "In which year did the Ottomans capture Constantinople?",
+      "options": [
+        "1414",
+        "1422",
+        "1444",
+        "1453"
+      ],
+      "answer": 3,
+      "explanation": "Mehmed II's cannon broke the walls and ended the Byzantine Empire. An earlier siege in 1422 had failed.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1404",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "Around when was the Gutenberg Bible printed in Mainz?",
+      "options": [
+        "c. 1530",
+        "c. 1500",
+        "c. 1455",
+        "c. 1475"
+      ],
+      "answer": 2,
+      "explanation": "It was the first major European book printed with movable metal type. By 1500 Europe had printed millions of books.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1405",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Bartolomeu Dias round the Cape of Good Hope?",
+      "options": [
+        "1482",
+        "1488",
+        "1498",
+        "1492"
+      ],
+      "answer": 1,
+      "explanation": "He proved there was a sea route out of the Atlantic to the east. Vasco da Gama used it ten years later.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1406",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Columbus first reach the Americas?",
+      "options": [
+        "1498",
+        "1492",
+        "1500",
+        "1505"
+      ],
+      "answer": 1,
+      "explanation": "In the same year Spain took Granada and expelled its Jews.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1407",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Portugal and Spain sign the Treaty of Tordesillas?",
+      "options": [
+        "1500",
+        "1479",
+        "1529",
+        "1494"
+      ],
+      "answer": 3,
+      "explanation": "It split the non-European world along a meridian in the Atlantic. The Treaty of Zaragoza (1529) drew the line in Asia.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1408",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Vasco da Gama reach India by sea?",
+      "options": [
+        "1510",
+        "1500",
+        "1498",
+        "1515"
+      ],
+      "answer": 2,
+      "explanation": "He landed near Calicut after leaving Lisbon in 1497. Portugal took Goa in 1510.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1409",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Pedro Álvares Cabral reach Brazil?",
+      "options": [
+        "1500",
+        "1494",
+        "1511",
+        "1532"
+      ],
+      "answer": 0,
+      "explanation": "He was leading the second Portuguese fleet to India. Permanent settlement started in 1532 with São Vicente.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1410",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Martin Luther publish his 95 Theses?",
+      "options": [
+        "1521",
+        "1534",
+        "1517",
+        "1536"
+      ],
+      "answer": 2,
+      "explanation": "They attacked the sale of indulgences and set off the Reformation. Luther was excommunicated in 1521.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1411",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Magellan's expedition set sail to circle the world?",
+      "options": [
+        "1519",
+        "1522",
+        "1513",
+        "1529"
+      ],
+      "answer": 0,
+      "explanation": "Magellan died in the Philippines in 1521. Elcano brought the last ship home in 1522.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1412",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did the Aztec capital Tenochtitlan fall to Cortés?",
+      "options": [
+        "1511",
+        "1509",
+        "1521",
+        "1519"
+      ],
+      "answer": 2,
+      "explanation": "Cortés had landed in 1519 and won with many indigenous allies. The Inca emperor Atahualpa was killed in 1533.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1413",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Henry VIII break with Rome through the Act of Supremacy?",
+      "options": [
+        "1527",
+        "1521",
+        "1509",
+        "1534"
+      ],
+      "answer": 3,
+      "explanation": "It made him head of the Church of England. He reigned from 1509 to 1547.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1414",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year was Copernicus's *On the Revolutions of the Heavenly Spheres* published?",
+      "options": [
+        "1609",
+        "1543",
+        "1574",
+        "1572"
+      ],
+      "answer": 1,
+      "explanation": "It put the Sun at the centre, and he died the same year. Kepler's elliptical orbits followed in 1609.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1415",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year was the naval Battle of Lepanto?",
+      "options": [
+        "1529",
+        "1565",
+        "1571",
+        "1588"
+      ],
+      "answer": 2,
+      "explanation": "A Holy League fleet beat the Ottomans in the last great battle between oared galleys. 1565 is the siege of Malta.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1416",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year was Camões's *Os Lusíadas* published?",
+      "options": [
+        "1572",
+        "1524",
+        "1556",
+        "1595"
+      ],
+      "answer": 0,
+      "explanation": "The epic turns Vasco da Gama's voyage into Portugal's national poem. Camões died in 1580.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1417",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did the crisis of succession bring Portugal under Philip II of Spain?",
+      "options": [
+        "1580",
+        "1572",
+        "1557",
+        "1578"
+      ],
+      "answer": 0,
+      "explanation": "King Sebastião had died without an heir at Alcácer Quibir in 1578. The union lasted until 1640.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1418",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did England defeat the Spanish Armada?",
+      "options": [
+        "1588",
+        "1580",
+        "1573",
+        "1571"
+      ],
+      "answer": 0,
+      "explanation": "Philip II's invasion fleet was scattered by fireships and storms. Elizabeth I reigned until 1603.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1419",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year was Jamestown, the first permanent English settlement in America, founded?",
+      "options": [
+        "1630",
+        "1620",
+        "1607",
+        "1585"
+      ],
+      "answer": 2,
+      "explanation": "Roanoke (1585) had failed. The Mayflower pilgrims arrived in 1620.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1420",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Galileo discover Jupiter's four largest moons?",
+      "options": [
+        "1631",
+        "1610",
+        "1633",
+        "1642"
+      ],
+      "answer": 1,
+      "explanation": "They showed that not everything orbits the Earth. The Inquisition tried him in 1633, and he died in 1642.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1421",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did the Thirty Years' War begin?",
+      "options": [
+        "1648",
+        "1631",
+        "1598",
+        "1618"
+      ],
+      "answer": 3,
+      "explanation": "It started with the Defenestration of Prague. The Peace of Westphalia ended it in 1648.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1422",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did Portugal restore its independence from Spain?",
+      "options": [
+        "1648",
+        "1668",
+        "1659",
+        "1640"
+      ],
+      "answer": 3,
+      "explanation": "The revolt of 1 December put João IV on the throne. Spain recognized it only in 1668.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1423",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year was King Charles I of England executed?",
+      "options": [
+        "1642",
+        "1660",
+        "1653",
+        "1649"
+      ],
+      "answer": 3,
+      "explanation": "The civil war had begun in 1642. The monarchy came back in 1660 with Charles II.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1424",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year was Newton's *Principia* published?",
+      "options": [
+        "1687",
+        "1727",
+        "1704",
+        "1709"
+      ],
+      "answer": 0,
+      "explanation": "It set out the laws of motion and universal gravitation. *Opticks* came in 1704, and Newton died in 1727.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1425",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did the second Ottoman siege of Vienna fail?",
+      "options": [
+        "1664",
+        "1529",
+        "1683",
+        "1667"
+      ],
+      "answer": 2,
+      "explanation": "John III Sobieski's cavalry broke it. The first siege, under Suleiman, was in 1529.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1426",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year was England's Glorious Revolution?",
+      "options": [
+        "1660",
+        "1688",
+        "1714",
+        "1701"
+      ],
+      "answer": 1,
+      "explanation": "William of Orange replaced James II. The Bill of Rights of 1689 then limited royal power.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1427",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did the great earthquake destroy Lisbon?",
+      "options": [
+        "1777",
+        "1755",
+        "1746",
+        "1721"
+      ],
+      "answer": 1,
+      "explanation": "Earthquake, tsunami and fire struck on 1 November. The Marquis of Pombal led the rebuilding and fell from power in 1777.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1428",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did the Seven Years' War formally begin in Europe?",
+      "options": [
+        "1756",
+        "1748",
+        "1763",
+        "1740"
+      ],
+      "answer": 0,
+      "explanation": "It was fought on several continents and ended in 1763 with Britain as the leading colonial power.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1429",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did James Watt patent his improved steam engine?",
+      "options": [
+        "1769",
+        "1785",
+        "1804",
+        "1826"
+      ],
+      "answer": 0,
+      "explanation": "The separate condenser cut fuel use sharply. Newcomen's engine dates from 1712, and the first steam locomotive from 1804.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1430",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year did the United States declare independence?",
+      "options": [
+        "1773",
+        "1783",
+        "1787",
+        "1776"
+      ],
+      "answer": 3,
+      "explanation": "Adam Smith's *The Wealth of Nations* came out the same year. Britain accepted independence in 1783.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1431",
+      "deck": "early-modern",
+      "collection": "history",
+      "question": "In which year was the Bastille stormed?",
+      "options": [
+        "1792",
+        "1795",
+        "1799",
+        "1789"
+      ],
+      "answer": 3,
+      "explanation": "14 July is the symbolic start of the French Revolution. The republic was declared in 1792, and Napoleon took power in 1799.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1432",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was Louis XVI of France guillotined?",
+      "options": [
+        "1791",
+        "1789",
+        "1787",
+        "1793"
+      ],
+      "answer": 3,
+      "explanation": "He died in January and Marie Antoinette in October, as the Terror was beginning.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1433",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Napoleon crown himself emperor?",
+      "options": [
+        "1799",
+        "1804",
+        "1807",
+        "1812"
+      ],
+      "answer": 1,
+      "explanation": "He had held power as First Consul since 1799. Haiti became independent in the same year.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1434",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was the naval Battle of Trafalgar?",
+      "options": [
+        "1815",
+        "1817",
+        "1805",
+        "1812"
+      ],
+      "answer": 2,
+      "explanation": "Nelson died winning it, and Britain ruled the seas for a century. Napoleon won at Austerlitz weeks later.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1435",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did the Portuguese court set sail for Brazil to escape Napoleon?",
+      "options": [
+        "1811",
+        "1807",
+        "1801",
+        "1821"
+      ],
+      "answer": 1,
+      "explanation": "It left Lisbon as Junot's army arrived. João VI returned only in 1821.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1436",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Napoleon invade Russia?",
+      "options": [
+        "1805",
+        "1812",
+        "1807",
+        "1809"
+      ],
+      "answer": 1,
+      "explanation": "More than half a million men went in and only a small fraction came back.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1437",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was the Battle of Waterloo?",
+      "options": [
+        "1815",
+        "1812",
+        "1805",
+        "1809"
+      ],
+      "answer": 0,
+      "explanation": "Wellington and Blücher ended Napoleon's Hundred Days. He died on Saint Helena in 1821.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1438",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did the Liberal Revolution start in Porto?",
+      "options": [
+        "1826",
+        "1820",
+        "1834",
+        "1829"
+      ],
+      "answer": 1,
+      "explanation": "It led to Portugal's first constitution (1822). The civil war between liberals and absolutists ended in 1834.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1439",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Brazil declare independence?",
+      "options": [
+        "1808",
+        "1831",
+        "1815",
+        "1822"
+      ],
+      "answer": 3,
+      "explanation": "Pedro, son of the Portuguese king, proclaimed it at Ipiranga on 7 September. He abdicated in 1831.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1440",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Britain pass the act abolishing slavery in most of its empire?",
+      "options": [
+        "1865",
+        "1807",
+        "1848",
+        "1833"
+      ],
+      "answer": 3,
+      "explanation": "The slave trade had been banned in 1807. France followed in 1848 and the United States in 1865.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1441",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was the daguerreotype, the first practical photography, made public?",
+      "options": [
+        "1851",
+        "1863",
+        "1839",
+        "1861"
+      ],
+      "answer": 2,
+      "explanation": "The French government presented it as a gift to the world. Exposures took minutes, so early street scenes look empty.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1442",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did the Great Famine begin in Ireland?",
+      "options": [
+        "1861",
+        "1845",
+        "1852",
+        "1831"
+      ],
+      "answer": 1,
+      "explanation": "Potato blight destroyed the main food crop. About a million people died and more than a million emigrated.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1443",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was *The Communist Manifesto* published?",
+      "options": [
+        "1871",
+        "1848",
+        "1867",
+        "1869"
+      ],
+      "answer": 1,
+      "explanation": "It appeared as revolutions swept Europe. The first volume of *Das Kapital* came in 1867.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1444",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Commodore Perry's American ships arrive in Japan?",
+      "options": [
+        "1860",
+        "1842",
+        "1853",
+        "1868"
+      ],
+      "answer": 2,
+      "explanation": "The \"black ships\" ended two centuries of near isolation. The Meiji Restoration followed in 1868.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1445",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was Darwin's *On the Origin of Species* published?",
+      "options": [
+        "1871",
+        "1848",
+        "1839",
+        "1859"
+      ],
+      "answer": 3,
+      "explanation": "He had held back the idea for about 20 years, until Wallace reached it too. *The Descent of Man* came in 1871.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1446",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did the American Civil War begin?",
+      "options": [
+        "1850",
+        "1855",
+        "1857",
+        "1861"
+      ],
+      "answer": 3,
+      "explanation": "It opened at Fort Sumter in April. Italy was proclaimed a kingdom only weeks earlier.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1447",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was Abraham Lincoln assassinated?",
+      "options": [
+        "1870",
+        "1865",
+        "1861",
+        "1863"
+      ],
+      "answer": 1,
+      "explanation": "He was shot five days after Lee's surrender. He had issued the Emancipation Proclamation in 1863.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1448",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was the Meiji Restoration in Japan?",
+      "options": [
+        "1868",
+        "1883",
+        "1877",
+        "1889"
+      ],
+      "answer": 0,
+      "explanation": "The shogunate fell and rapid modernization began. The constitution followed in 1889.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1449",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did the Suez Canal open?",
+      "options": [
+        "1888",
+        "1882",
+        "1869",
+        "1859"
+      ],
+      "answer": 2,
+      "explanation": "Digging took ten years from 1859. Britain occupied Egypt in 1882.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1450",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was the German Empire proclaimed?",
+      "options": [
+        "1848",
+        "1871",
+        "1862",
+        "1864"
+      ],
+      "answer": 1,
+      "explanation": "Bismarck had it declared at Versailles after beating France.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1451",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Alexander Graham Bell patent the telephone?",
+      "options": [
+        "1861",
+        "1876",
+        "1844",
+        "1895"
+      ],
+      "answer": 1,
+      "explanation": "Morse's public telegraph line dates from 1844. Edison's practical light bulb followed in 1879.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1452",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did the Berlin Conference on the partition of Africa open?",
+      "options": [
+        "1878",
+        "1898",
+        "1884",
+        "1871"
+      ],
+      "answer": 2,
+      "explanation": "European powers set rules for claiming African land, with no Africans present. The 1878 Congress of Berlin was about the Balkans.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1453",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Karl Benz patent his motor car?",
+      "options": [
+        "1896",
+        "1908",
+        "1886",
+        "1903"
+      ],
+      "answer": 2,
+      "explanation": "It had three wheels and a petrol engine. Ford's Model T arrived in 1908.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1454",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Brazil abolish slavery?",
+      "options": [
+        "1888",
+        "1850",
+        "1886",
+        "1871"
+      ],
+      "answer": 0,
+      "explanation": "The Golden Law made Brazil the last country in the Americas to do so. The monarchy fell a year later, in 1889.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1455",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year was the Eiffel Tower completed?",
+      "options": [
+        "1889",
+        "1871",
+        "1876",
+        "1878"
+      ],
+      "answer": 0,
+      "explanation": "It was the entrance to a World's Fair marking 100 years since the French Revolution.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1456",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did Britain send Portugal the Ultimatum over lands between Angola and Mozambique?",
+      "options": [
+        "1908",
+        "1898",
+        "1878",
+        "1890"
+      ],
+      "answer": 3,
+      "explanation": "Portugal gave up its \"Pink Map\". The humiliation fed the republican movement that won in 1910.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1457",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year did New Zealand become the first self-governing country to give women the vote?",
+      "options": [
+        "1906",
+        "1918",
+        "1920",
+        "1893"
+      ],
+      "answer": 3,
+      "explanation": "Finland followed in 1906. Britain gave the vote to some women in 1918.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1458",
+      "deck": "19th-century",
+      "collection": "history",
+      "question": "In which year were the first modern Olympic Games held?",
+      "options": [
+        "1900",
+        "1889",
+        "1896",
+        "1908"
+      ],
+      "answer": 2,
+      "explanation": "Pierre de Coubertin revived them in Athens. The 1900 Games in Paris were the first with women competitors.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1459",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did the Wright brothers make the first powered aeroplane flight?",
+      "options": [
+        "1909",
+        "1911",
+        "1914",
+        "1903"
+      ],
+      "answer": 3,
+      "explanation": "The best flight that day at Kitty Hawk lasted 59 seconds. Blériot flew across the English Channel in 1909.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1460",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did Einstein publish special relativity?",
+      "options": [
+        "1915",
+        "1895",
+        "1905",
+        "1921"
+      ],
+      "answer": 2,
+      "explanation": "It was his \"miracle year\", which also gave the photon and $E = mc^2$. General relativity came in 1915 and his Nobel Prize for 1921.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1461",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did Ford launch the Model T?",
+      "options": [
+        "1915",
+        "1908",
+        "1913",
+        "1919"
+      ],
+      "answer": 1,
+      "explanation": "The moving assembly line came in 1913 and more than halved its price over the following years.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1462",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did Portugal become a republic?",
+      "options": [
+        "1926",
+        "1917",
+        "1910",
+        "1908"
+      ],
+      "answer": 2,
+      "explanation": "The revolution of 5 October removed Manuel II. His father, Carlos I, had been assassinated in 1908.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1463",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did the *Titanic* sink?",
+      "options": [
+        "1912",
+        "1915",
+        "1919",
+        "1917"
+      ],
+      "answer": 0,
+      "explanation": "About 1,500 people died on its first voyage. The *Lusitania* was torpedoed in 1915.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1464",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did the First World War begin?",
+      "options": [
+        "1908",
+        "1910",
+        "1914",
+        "1912"
+      ],
+      "answer": 2,
+      "explanation": "It followed the assassination of Franz Ferdinand in Sarajevo. The United States joined in 1917.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1465",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did Germany declare war on Portugal, bringing it into the First World War?",
+      "options": [
+        "1918",
+        "1914",
+        "1916",
+        "1917"
+      ],
+      "answer": 2,
+      "explanation": "Portugal had seized German ships in its ports at Britain's request. Its troops reached Flanders in 1917.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1466",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did the Bolsheviks take power in Russia?",
+      "options": [
+        "1914",
+        "1922",
+        "1905",
+        "1917"
+      ],
+      "answer": 3,
+      "explanation": "The tsar had fallen in the February Revolution of the same year. The USSR was founded in 1922.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1467",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did fighting in the First World War end with the Armistice?",
+      "options": [
+        "1919",
+        "1920",
+        "1918",
+        "1922"
+      ],
+      "answer": 2,
+      "explanation": "It took effect on 11 November at 11 am. The Treaty of Versailles was signed in 1919.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1468",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did the US Constitution guarantee women the vote (19th Amendment)?",
+      "options": [
+        "1933",
+        "1928",
+        "1913",
+        "1920"
+      ],
+      "answer": 3,
+      "explanation": "Britain gave women equal voting rights in 1928.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1469",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year was Mussolini's March on Rome?",
+      "options": [
+        "1925",
+        "1922",
+        "1929",
+        "1927"
+      ],
+      "answer": 1,
+      "explanation": "The king made him prime minister without a fight. He declared a dictatorship in 1925.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1470",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year was the Republic of Turkey proclaimed?",
+      "options": [
+        "1919",
+        "1908",
+        "1938",
+        "1923"
+      ],
+      "answer": 3,
+      "explanation": "Mustafa Kemal (Atatürk) became its first president and served until his death in 1938.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1471",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did a military coup end Portugal's First Republic?",
+      "options": [
+        "1917",
+        "1910",
+        "1919",
+        "1926"
+      ],
+      "answer": 3,
+      "explanation": "The 28 May coup opened 48 years of dictatorship. Salazar's Estado Novo constitution followed in 1933.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1472",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did Alexander Fleming discover penicillin?",
+      "options": [
+        "1935",
+        "1928",
+        "1945",
+        "1918"
+      ],
+      "answer": 1,
+      "explanation": "Mould had contaminated one of his culture plates. Mass production came only in the 1940s, and his Nobel Prize in 1945.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1473",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year was the Wall Street Crash?",
+      "options": [
+        "1937",
+        "1929",
+        "1933",
+        "1931"
+      ],
+      "answer": 1,
+      "explanation": "It came in October and led into the Great Depression. US unemployment peaked at about 25% in 1933.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1474",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did Hitler become chancellor of Germany?",
+      "options": [
+        "1923",
+        "1930",
+        "1928",
+        "1933"
+      ],
+      "answer": 3,
+      "explanation": "He was appointed on 30 January. His Beer Hall Putsch had failed in 1923.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1475",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did the Spanish Civil War begin?",
+      "options": [
+        "1936",
+        "1931",
+        "1929",
+        "1934"
+      ],
+      "answer": 0,
+      "explanation": "It started with a military uprising in July. Franco won in 1939, months before the Second World War.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1476",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did Japan launch its full-scale invasion of China?",
+      "options": [
+        "1937",
+        "1934",
+        "1941",
+        "1931"
+      ],
+      "answer": 0,
+      "explanation": "It began after the Marco Polo Bridge clash. Japan had already seized Manchuria in 1931.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1477",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did the Second World War begin in Europe?",
+      "options": [
+        "1936",
+        "1941",
+        "1939",
+        "1938"
+      ],
+      "answer": 2,
+      "explanation": "Germany invaded Poland on 1 September. The Munich Agreement had been signed in 1938.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1478",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did France fall to Nazi Germany?",
+      "options": [
+        "1943",
+        "1942",
+        "1939",
+        "1940"
+      ],
+      "answer": 3,
+      "explanation": "The campaign took about six weeks. The Battle of Britain followed that summer.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1479",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did Japan attack Pearl Harbor?",
+      "options": [
+        "1939",
+        "1942",
+        "1941",
+        "1944"
+      ],
+      "answer": 2,
+      "explanation": "The attack on 7 December brought the US into the war. Germany had invaded the Soviet Union in June.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1480",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year did the German army surrender at Stalingrad?",
+      "options": [
+        "1943",
+        "1941",
+        "1944",
+        "1942"
+      ],
+      "answer": 0,
+      "explanation": "The battle began in the summer of 1942 and ended on 2 February. It was a turning point on the Eastern Front.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1481",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year were the D-Day landings in Normandy?",
+      "options": [
+        "1943",
+        "1944",
+        "1945",
+        "1942"
+      ],
+      "answer": 1,
+      "explanation": "Allied troops landed on 6 June. Paris was free by late August.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1482",
+      "deck": "early-20th-century",
+      "collection": "history",
+      "question": "In which year were atomic bombs dropped on Hiroshima and Nagasaki?",
+      "options": [
+        "1945",
+        "1941",
+        "1943",
+        "1944"
+      ],
+      "answer": 0,
+      "explanation": "They fell on 6 and 9 August. Japan announced its surrender on 15 August.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1483",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did India and Pakistan become independent from Britain?",
+      "options": [
+        "1956",
+        "1942",
+        "1950",
+        "1947"
+      ],
+      "answer": 3,
+      "explanation": "Partition displaced around 15 million people. India became a republic in 1950.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1484",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did the UN adopt the Universal Declaration of Human Rights?",
+      "options": [
+        "1953",
+        "1948",
+        "1966",
+        "1951"
+      ],
+      "answer": 1,
+      "explanation": "The State of Israel was declared in the same year. The UN itself dates from 1945.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1485",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was NATO founded?",
+      "options": [
+        "1955",
+        "1945",
+        "1957",
+        "1949"
+      ],
+      "answer": 3,
+      "explanation": "Portugal was one of the 12 founding members. The Warsaw Pact answered it in 1955.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1486",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Mao proclaim the People's Republic of China?",
+      "options": [
+        "1945",
+        "1937",
+        "1949",
+        "1958"
+      ],
+      "answer": 2,
+      "explanation": "The Communists had won the civil war and the Nationalists withdrew to Taiwan. The Great Leap Forward began in 1958.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1487",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did the Korean War begin?",
+      "options": [
+        "1955",
+        "1950",
+        "1957",
+        "1953"
+      ],
+      "answer": 1,
+      "explanation": "North Korea invaded the South in June. The 1953 armistice stopped the fighting, but no peace treaty was ever signed.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1488",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Watson and Crick publish the double-helix structure of DNA?",
+      "options": [
+        "1962",
+        "1953",
+        "1944",
+        "1958"
+      ],
+      "answer": 1,
+      "explanation": "They relied on Rosalind Franklin's X-ray data. The Nobel Prize came in 1962, after her death.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1489",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Rosa Parks refuse to give up her bus seat in Montgomery?",
+      "options": [
+        "1963",
+        "1965",
+        "1960",
+        "1955"
+      ],
+      "answer": 3,
+      "explanation": "It led to a year-long bus boycott led by Martin Luther King. His \"I Have a Dream\" speech was in 1963.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1490",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Suez Crisis?",
+      "options": [
+        "1967",
+        "1952",
+        "1956",
+        "1948"
+      ],
+      "answer": 2,
+      "explanation": "Nasser nationalized the canal, and Britain, France and Israel invaded. US pressure forced them out.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1491",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Treaty of Rome signed, creating the European Economic Community?",
+      "options": [
+        "1963",
+        "1957",
+        "1973",
+        "1951"
+      ],
+      "answer": 1,
+      "explanation": "Six countries signed. It grew from the Coal and Steel Community of 1951, and Britain joined in 1973.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1492",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did the Soviet Union launch Sputnik, the first artificial satellite?",
+      "options": [
+        "1963",
+        "1961",
+        "1957",
+        "1959"
+      ],
+      "answer": 2,
+      "explanation": "It started the space race. Gagarin became the first human in space in 1961.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1493",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Fidel Castro take power in Cuba?",
+      "options": [
+        "1953",
+        "1959",
+        "1956",
+        "1951"
+      ],
+      "answer": 1,
+      "explanation": "Batista fled on New Year's Day. The missile crisis came in 1962.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1494",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Berlin Wall built?",
+      "options": [
+        "1951",
+        "1961",
+        "1953",
+        "1948"
+      ],
+      "answer": 1,
+      "explanation": "It stopped East Germans leaving for the West. The Berlin Blockade was in 1948.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1495",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Portugal's Colonial War begin, in Angola?",
+      "options": [
+        "1956",
+        "1964",
+        "1968",
+        "1961"
+      ],
+      "answer": 3,
+      "explanation": "India seized Goa in the same year. Fighting spread to Guinea in 1963 and Mozambique in 1964.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1496",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Cuban Missile Crisis?",
+      "options": [
+        "1964",
+        "1968",
+        "1966",
+        "1962"
+      ],
+      "answer": 3,
+      "explanation": "For 13 days in October the US and USSR came close to nuclear war.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1497",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was John F. Kennedy assassinated?",
+      "options": [
+        "1961",
+        "1963",
+        "1965",
+        "1968"
+      ],
+      "answer": 1,
+      "explanation": "He was shot in Dallas on 22 November. Martin Luther King and Robert Kennedy were both killed in 1968.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1498",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Six-Day War?",
+      "options": [
+        "1961",
+        "1964",
+        "1967",
+        "1956"
+      ],
+      "answer": 2,
+      "explanation": "Israel took Sinai, Gaza, the West Bank and the Golan Heights. The Yom Kippur War was in 1973.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1499",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did humans first walk on the Moon?",
+      "options": [
+        "1971",
+        "1974",
+        "1969",
+        "1972"
+      ],
+      "answer": 2,
+      "explanation": "Apollo 11 landed on 20 July. The last Moon landing was Apollo 17, in 1972.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1500",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Nixon end the dollar's convertibility into gold?",
+      "options": [
+        "1944",
+        "1979",
+        "1971",
+        "1964"
+      ],
+      "answer": 2,
+      "explanation": "It broke the Bretton Woods system set up in 1944 and led to floating exchange rates.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1501",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Arab producers' embargo cause the first oil crisis?",
+      "options": [
+        "1973",
+        "1979",
+        "1967",
+        "1971"
+      ],
+      "answer": 0,
+      "explanation": "It followed the Yom Kippur War, and prices roughly quadrupled. The second oil shock, in 1979, came with the Iranian Revolution.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1502",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was Portugal's Carnation Revolution?",
+      "options": [
+        "1970",
+        "1974",
+        "1968",
+        "1972"
+      ],
+      "answer": 1,
+      "explanation": "On 25 April the army ended 48 years of dictatorship. Salazar had left power in 1968 and died in 1970.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1503",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Saigon fall, ending the Vietnam War?",
+      "options": [
+        "1971",
+        "1975",
+        "1973",
+        "1968"
+      ],
+      "answer": 1,
+      "explanation": "US combat troops had left in 1973. Angola and Mozambique became independent in the same year.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1504",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Iranian Revolution?",
+      "options": [
+        "1979",
+        "1976",
+        "1973",
+        "1971"
+      ],
+      "answer": 0,
+      "explanation": "The Shah fled and Khomeini founded the Islamic Republic. The Soviet Union invaded Afghanistan that December.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1505",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Chernobyl nuclear disaster?",
+      "options": [
+        "1986",
+        "1983",
+        "1989",
+        "1979"
+      ],
+      "answer": 0,
+      "explanation": "Reactor 4 exploded on 26 April during a safety test. The Three Mile Island accident was in 1979.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1506",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Portugal and Spain join the European Economic Community?",
+      "options": [
+        "1981",
+        "1992",
+        "1977",
+        "1986"
+      ],
+      "answer": 3,
+      "explanation": "Portugal had applied in 1977. Greece joined in 1981.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1507",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did the Berlin Wall fall?",
+      "options": [
+        "1985",
+        "1989",
+        "1990",
+        "1991"
+      ],
+      "answer": 1,
+      "explanation": "It opened on 9 November. Germany reunified in 1990 and the USSR dissolved in 1991.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1508",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was Nelson Mandela released from prison?",
+      "options": [
+        "1994",
+        "1992",
+        "1990",
+        "1996"
+      ],
+      "answer": 2,
+      "explanation": "He had been held for 27 years. He became president in 1994.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1509",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did the Soviet Union dissolve?",
+      "options": [
+        "1987",
+        "1989",
+        "1991",
+        "1985"
+      ],
+      "answer": 2,
+      "explanation": "Gorbachev, leader since 1985, resigned on 25 December after a failed coup in August.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1510",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Maastricht Treaty signed, creating the European Union?",
+      "options": [
+        "1997",
+        "1986",
+        "1992",
+        "2001"
+      ],
+      "answer": 2,
+      "explanation": "It also set the path to the euro. The later treaties of Amsterdam (1997) and Nice (2001) amended it.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1511",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year was the Rwandan genocide?",
+      "options": [
+        "1999",
+        "1994",
+        "1997",
+        "2001"
+      ],
+      "answer": 1,
+      "explanation": "More than half a million people, mostly Tutsi, were killed in about 100 days.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1512",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Portugal hand Macau over to China?",
+      "options": [
+        "1999",
+        "1997",
+        "1987",
+        "1995"
+      ],
+      "answer": 0,
+      "explanation": "It was agreed in 1987 and ended Portugal's presence in Asia. Britain had handed over Hong Kong in 1997.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1513",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did euro notes and coins enter circulation?",
+      "options": [
+        "2002",
+        "1997",
+        "1999",
+        "1995"
+      ],
+      "answer": 0,
+      "explanation": "The euro had existed since 1999, but only for electronic payments and accounting.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1514",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did the US-led coalition invade Iraq?",
+      "options": [
+        "2003",
+        "1991",
+        "2001",
+        "2006"
+      ],
+      "answer": 0,
+      "explanation": "The claimed weapons of mass destruction were never found. The Gulf War over Kuwait was in 1991.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1515",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did Lehman Brothers collapse?",
+      "options": [
+        "2008",
+        "2001",
+        "2006",
+        "2011"
+      ],
+      "answer": 0,
+      "explanation": "Its bankruptcy on 15 September turned a US mortgage crisis into a global financial crisis.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1516",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did CERN announce the discovery of the Higgs boson?",
+      "options": [
+        "2010",
+        "2012",
+        "2006",
+        "2008"
+      ],
+      "answer": 1,
+      "explanation": "The particle had been predicted in 1964. The Large Hadron Collider first started up in 2008.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1517",
+      "deck": "since-1945",
+      "collection": "history",
+      "question": "In which year did the UK vote to leave the European Union?",
+      "options": [
+        "2016",
+        "2013",
+        "2018",
+        "2020"
+      ],
+      "answer": 0,
+      "explanation": "Leave won with about 52%. The UK formally left on 31 January 2020.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1518",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What is the mean radius of the Earth?",
+      "options": [
+        "12,742 km",
+        "6,371 km",
+        "7,900 km",
+        "40,075 km"
+      ],
+      "answer": 1,
+      "explanation": "12,742 km is the diameter and 40,075 km the circumference. Mars has a radius of about 3,390 km.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1519",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "About how long is the Earth's circumference?",
+      "options": [
+        "12,700 km",
+        "40,000 km",
+        "80,000 km",
+        "25,000 km"
+      ],
+      "answer": 1,
+      "explanation": "The metre was originally defined so that pole to equator is 10,000 km. 25,000 is the figure in miles.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1520",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What is the total surface area of the Earth?",
+      "options": [
+        "360 million km²",
+        "150 million km²",
+        "260 million km²",
+        "510 million km²"
+      ],
+      "answer": 3,
+      "explanation": "It follows from $4\\pi r^2$. About 150 million km² is land and 360 million km² is ocean.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1521",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What share of the Earth's surface is covered by water?",
+      "options": [
+        "51%",
+        "58%",
+        "64%",
+        "71%"
+      ],
+      "answer": 3,
+      "explanation": "Oceans hold about 97% of all that water.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1522",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "About what share of the Earth's water is fresh water?",
+      "options": [
+        "2.5%",
+        "10%",
+        "25%",
+        "0.3%"
+      ],
+      "answer": 0,
+      "explanation": "Most of that is locked in ice or underground. Rivers and lakes hold only a tiny fraction of 1%.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1523",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "How high is Mount Everest above sea level?",
+      "options": [
+        "7,849 m",
+        "8,849 m",
+        "8,349 m",
+        "8,611 m"
+      ],
+      "answer": 1,
+      "explanation": "The figure was updated in 2020 by a joint survey by China and Nepal. K2, the second highest, is 8,611 m.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1524",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "How deep is the Mariana Trench at its deepest point?",
+      "options": [
+        "About 6 km",
+        "About 11 km",
+        "About 8 km",
+        "About 4 km"
+      ],
+      "answer": 1,
+      "explanation": "Everest would fit inside with about 2 km of water above it. The average ocean depth is about 3.7 km.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1525",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What is the average depth of the oceans?",
+      "options": [
+        "7.4 km",
+        "5.2 km",
+        "10.9 km",
+        "3.7 km"
+      ],
+      "answer": 3,
+      "explanation": "Land averages only about 0.8 km above sea level, so the oceans are far deeper than the land is high.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1526",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "How old is the Earth?",
+      "options": [
+        "6.5 billion years",
+        "9.2 billion years",
+        "4.5 billion years",
+        "13.8 billion years"
+      ],
+      "answer": 2,
+      "explanation": "Radiometric dating of meteorites gives about 4.54 billion years. 13.8 billion is the age of the universe.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1527",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "When did the non-avian dinosaurs go extinct?",
+      "options": [
+        "252 million years ago",
+        "66 million years ago",
+        "6.6 million years ago",
+        "541 million years ago"
+      ],
+      "answer": 1,
+      "explanation": "An asteroid hit Chicxulub, Mexico. The largest mass extinction was about 252 million years ago.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1528",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "About when did *Homo sapiens* appear, according to the oldest known fossils?",
+      "options": [
+        "300,000 years ago",
+        "6 million years ago",
+        "30,000 years ago",
+        "2 million years ago"
+      ],
+      "answer": 0,
+      "explanation": "The fossils come from Jebel Irhoud, Morocco. Human and chimpanzee lineages split roughly 6 million years ago.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1529",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What is the mass of the Earth?",
+      "options": [
+        "$6 \\times 10^{21}$ kg",
+        "$2 \\times 10^{30}$ kg",
+        "$6 \\times 10^{24}$ kg",
+        "$6 \\times 10^{27}$ kg"
+      ],
+      "answer": 2,
+      "explanation": "$2 \\times 10^{30}$ kg is the mass of the Sun, about 333,000 times more.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1530",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What share of dry air is nitrogen?",
+      "options": [
+        "21%",
+        "58%",
+        "68%",
+        "78%"
+      ],
+      "answer": 3,
+      "explanation": "Oxygen makes up about 21% and argon about 0.9%. Carbon dioxide is only about 0.04%.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1531",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What was the concentration of CO₂ in the atmosphere in 2025?",
+      "options": [
+        "About 350 ppm",
+        "About 280 ppm",
+        "About 560 ppm",
+        "About 425 ppm"
+      ],
+      "answer": 3,
+      "explanation": "It was about 280 ppm before industry, and 560 ppm would be a doubling. It passed 350 ppm in the late 1980s.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1532",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "How long is one degree of latitude on the ground?",
+      "options": [
+        "About 180 km",
+        "About 240 km",
+        "About 111 km",
+        "About 360 km"
+      ],
+      "answer": 2,
+      "explanation": "It is 40,000 km divided by 360. One minute of latitude is about 1.85 km, which defines the nautical mile.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1533",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "How hot is the Earth's inner core?",
+      "options": [
+        "About 50,000–60,000 °C",
+        "About 1,000–2,000 °C",
+        "About 10,000–12,000 °C",
+        "About 5,000–6,000 °C"
+      ],
+      "answer": 3,
+      "explanation": "That is about as hot as the surface of the Sun. It stays solid because of the enormous pressure.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1534",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What is the area of Portugal?",
+      "options": [
+        "243,000 km²",
+        "92,000 km²",
+        "131,000 km²",
+        "506,000 km²"
+      ],
+      "answer": 1,
+      "explanation": "Spain, at about 506,000 km², is roughly 5.5 times larger.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1535",
+      "deck": "earth",
+      "collection": "numbers",
+      "question": "What is the area of Russia, the largest country?",
+      "options": [
+        "10 million km²",
+        "8 million km²",
+        "17 million km²",
+        "13 million km²"
+      ],
+      "answer": 2,
+      "explanation": "Canada, China and the US are each just under 10 million km². All of Africa is about 30 million km².",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1536",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "What is the average distance from the Earth to the Moon?",
+      "options": [
+        "150 million km",
+        "1.5 million km",
+        "384,000 km",
+        "38,400 km"
+      ],
+      "answer": 2,
+      "explanation": "That is about 30 Earth diameters, or 1.3 light-seconds. 150 million km is the distance to the Sun.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1537",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "What is the average distance from the Earth to the Sun?",
+      "options": [
+        "108 million km",
+        "15 million km",
+        "150 million km",
+        "58 million km"
+      ],
+      "answer": 2,
+      "explanation": "This is one astronomical unit (AU). Mercury orbits at about 58 million km and Jupiter at about 778 million km.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1538",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How long does sunlight take to reach the Earth?",
+      "options": [
+        "1.3 s",
+        "4 h",
+        "43 min",
+        "8 min 20 s"
+      ],
+      "answer": 3,
+      "explanation": "It is 150 million km at 300,000 km/s. Moonlight takes about 1.3 seconds.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1539",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How many times wider is the Sun than the Earth?",
+      "options": [
+        "11 times",
+        "109 times",
+        "33 times",
+        "64 times"
+      ],
+      "answer": 1,
+      "explanation": "By volume the Sun could hold about 1.3 million Earths. Jupiter is about 11 times as wide as the Earth.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1540",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How hot is the surface of the Sun?",
+      "options": [
+        "About 100,000 °C",
+        "About 15 million °C",
+        "About 5,500 °C",
+        "About 15,000 °C"
+      ],
+      "answer": 2,
+      "explanation": "About 15 million °C is the temperature of its core, where fusion happens.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1541",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How strong is gravity on the Moon's surface compared with the Earth's?",
+      "options": [
+        "1/6",
+        "1/3",
+        "1/2",
+        "1/4"
+      ],
+      "answer": 0,
+      "explanation": "On Mars it is a bit over 1/3. 1/81 is the Moon's mass relative to the Earth's.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1542",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How fast does the Earth move around the Sun?",
+      "options": [
+        "About 8 km/s",
+        "About 0.5 km/s",
+        "About 220 km/s",
+        "About 30 km/s"
+      ],
+      "answer": 3,
+      "explanation": "It is over 100,000 km/h. The equator spins at about 0.46 km/s, and the Sun orbits the galaxy at about 220 km/s.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1543",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How high does the International Space Station orbit?",
+      "options": [
+        "About 2,000 km",
+        "About 36,000 km",
+        "About 400 km",
+        "About 100 km"
+      ],
+      "answer": 2,
+      "explanation": "Space is usually said to begin at 100 km. Geostationary satellites are at about 36,000 km.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1544",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How long does the International Space Station take to orbit the Earth?",
+      "options": [
+        "About 24 hours",
+        "About 6 hours",
+        "About 25 minutes",
+        "About 90 minutes"
+      ],
+      "answer": 3,
+      "explanation": "It travels at about 7.7 km/s, so its crew sees around 16 sunrises a day.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1545",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "What is the escape velocity from the Earth's surface?",
+      "options": [
+        "5.0 km/s",
+        "2.4 km/s",
+        "7.8 km/s",
+        "11.2 km/s"
+      ],
+      "answer": 3,
+      "explanation": "Low orbit needs about 7.8 km/s, less by a factor of $\\sqrt{2}$. The Moon's escape velocity is 2.4 km/s.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1546",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "At what altitude do geostationary satellites orbit?",
+      "options": [
+        "384,400 km",
+        "35,786 km",
+        "20,200 km",
+        "400 km"
+      ],
+      "answer": 1,
+      "explanation": "There, one orbit takes exactly one Earth rotation. GPS satellites fly lower, at about 20,200 km.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1547",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How far away is Proxima Centauri, the nearest star after the Sun?",
+      "options": [
+        "4.2 light-years",
+        "8.6 light-years",
+        "42 light-years",
+        "11.9 light-years"
+      ],
+      "answer": 0,
+      "explanation": "That is about 40 trillion km. Sirius, the brightest star in the night sky, is 8.6 light-years away.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1548",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How long is a light-year?",
+      "options": [
+        "950 trillion km",
+        "95 trillion km",
+        "9.5 trillion km",
+        "30 trillion km"
+      ],
+      "answer": 2,
+      "explanation": "It is 300,000 km/s multiplied by about 31.5 million seconds.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1549",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "About how wide is the Milky Way's disk?",
+      "options": [
+        "100,000 light-years",
+        "1,000 light-years",
+        "2.5 million light-years",
+        "10,000 light-years"
+      ],
+      "answer": 0,
+      "explanation": "2.5 million light-years is the distance to Andromeda, the nearest large galaxy.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1550",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "About how many stars are in the Milky Way?",
+      "options": [
+        "1–4 billion",
+        "5–8 billion",
+        "10–40 billion",
+        "100–400 billion"
+      ],
+      "answer": 3,
+      "explanation": "The range is wide because faint red dwarfs are hard to count.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1551",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How old is the universe?",
+      "options": [
+        "10.2 billion years",
+        "4.5 billion years",
+        "13.8 billion years",
+        "8.2 billion years"
+      ],
+      "answer": 2,
+      "explanation": "The figure comes from the cosmic microwave background. The Sun and Earth formed about 4.5 billion years ago.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1552",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How many times more massive is Jupiter than the Earth?",
+      "options": [
+        "1,300 times",
+        "11 times",
+        "95 times",
+        "318 times"
+      ],
+      "answer": 3,
+      "explanation": "It outweighs all the other planets combined. Saturn is about 95 Earth masses.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1553",
+      "deck": "space",
+      "collection": "numbers",
+      "question": "How long is a year on Mars, in Earth days?",
+      "options": [
+        "433 days",
+        "540 days",
+        "225 days",
+        "687 days"
+      ],
+      "answer": 3,
+      "explanation": "A Martian day is only about 40 minutes longer than ours. A year on Venus takes 225 days.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1554",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the world's GDP in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$75 trillion",
+        "\\$52 trillion",
+        "\\$119 trillion",
+        "\\$31 trillion"
+      ],
+      "answer": 2,
+      "explanation": "World Bank figure. The United States alone made up about a quarter.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1555",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of the United States in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$14 trillion",
+        "\\$19.5 trillion",
+        "\\$31 trillion",
+        "\\$24 trillion"
+      ],
+      "answer": 2,
+      "explanation": "World Bank: \\$30.8 trillion, the largest in the world, ahead of China at \\$19.5 trillion.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1556",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of China in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$19.5 trillion",
+        "\\$30.8 trillion",
+        "\\$25 trillion",
+        "\\$38 trillion"
+      ],
+      "answer": 0,
+      "explanation": "World Bank figure. It is second at market exchange rates, but first when adjusted for local prices (PPP).",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1557",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the combined GDP of the European Union in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$31 trillion",
+        "\\$5 trillion",
+        "\\$12 trillion",
+        "\\$21 trillion"
+      ],
+      "answer": 3,
+      "explanation": "World Bank: \\$21.3 trillion. That is a little more than China and about two thirds of the United States.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1558",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of Germany in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$5.1 trillion",
+        "\\$4.0 trillion",
+        "\\$2.6 trillion",
+        "\\$3.4 trillion"
+      ],
+      "answer": 0,
+      "explanation": "World Bank figure. It is Europe's largest economy, ahead of the UK (\\$4.0 trillion) and France (\\$3.4 trillion).",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1559",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of Japan in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$4.4 trillion",
+        "\\$9.6 trillion",
+        "\\$5.1 trillion",
+        "\\$7.2 trillion"
+      ],
+      "answer": 0,
+      "explanation": "World Bank figure. Japan was the second-largest economy until China passed it in 2010.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1560",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of India in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$3.9 trillion",
+        "\\$11 trillion",
+        "\\$5.1 trillion",
+        "\\$7.5 trillion"
+      ],
+      "answer": 0,
+      "explanation": "World Bank figure. It is about the size of the UK economy (\\$4.0 trillion), with 21 times as many people.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1561",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of the United Kingdom in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$1.8 trillion",
+        "\\$5.1 trillion",
+        "\\$4.0 trillion",
+        "\\$2.6 trillion"
+      ],
+      "answer": 2,
+      "explanation": "World Bank figure. Germany is at \\$5.1 trillion, Italy at \\$2.6 trillion.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1562",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of France in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$6.8 trillion",
+        "\\$5.1 trillion",
+        "\\$3.4 trillion",
+        "\\$4.4 trillion"
+      ],
+      "answer": 2,
+      "explanation": "World Bank figure. Spain is at \\$1.9 trillion and Germany at \\$5.1 trillion.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1563",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of Brazil in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$0.9 trillion",
+        "\\$1.4 trillion",
+        "\\$2.3 trillion",
+        "\\$1.8 trillion"
+      ],
+      "answer": 2,
+      "explanation": "World Bank figure. It is Latin America's largest economy, ahead of Mexico (\\$1.8 trillion).",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1564",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the GDP of Portugal in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$750 billion",
+        "\\$1,100 billion",
+        "\\$520 billion",
+        "\\$350 billion"
+      ],
+      "answer": 3,
+      "explanation": "World Bank: \\$349 billion, about 0.3% of the world economy. Spain is about 5.5 times larger.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1565",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the combined GDP of Sub-Saharan Africa in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$2.3 trillion",
+        "\\$9.8 trillion",
+        "\\$5.1 trillion",
+        "\\$3.9 trillion"
+      ],
+      "answer": 0,
+      "explanation": "World Bank figure. It is about the same as Brazil's, with roughly six times as many people.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1566",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "Which country had the third-largest nominal GDP in 2025?",
+      "options": [
+        "Japan",
+        "Germany",
+        "United Kingdom",
+        "India"
+      ],
+      "answer": 1,
+      "explanation": "The order was US, China, Germany, Japan. Germany passed Japan in 2023, helped by the weak yen.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1567",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What share of world GDP did the United States produce in 2025 (nominal)?",
+      "options": [
+        "About 20%",
+        "About 11%",
+        "About 16%",
+        "About 26%"
+      ],
+      "answer": 3,
+      "explanation": "It is \\$30.8 trillion out of \\$119 trillion, with only about 4% of the world's people.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1568",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was the world's average GDP per person in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$4,800",
+        "\\$14,400",
+        "\\$8,900",
+        "\\$27,000"
+      ],
+      "answer": 1,
+      "explanation": "World Bank figure. China (\\$13,900) is close to the world average.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1569",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was GDP per person in the United States in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$46,000",
+        "\\$61,000",
+        "\\$74,000",
+        "\\$90,000"
+      ],
+      "answer": 3,
+      "explanation": "World Bank figure. Germany is at about \\$61,000 and tiny Luxembourg at about \\$147,000.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1570",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was GDP per person in China in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$6,500",
+        "\\$13,900",
+        "\\$2,700",
+        "\\$25,000"
+      ],
+      "answer": 1,
+      "explanation": "World Bank figure. It is about five times India's (\\$2,700).",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1571",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was GDP per person in India in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$13,900",
+        "\\$8,200",
+        "\\$4,900",
+        "\\$2,700"
+      ],
+      "answer": 3,
+      "explanation": "World Bank figure. India's economy is large because of its population, but income per person is still low.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1572",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What was GDP per person in Portugal in 2025 (nominal, US dollars)?",
+      "options": [
+        "\\$14,000",
+        "\\$47,000",
+        "\\$31,000",
+        "\\$22,000"
+      ],
+      "answer": 2,
+      "explanation": "World Bank: about \\$30,600. Spain is at about \\$38,700.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1573",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "How large was US government debt in 2025, as a share of GDP?",
+      "options": [
+        "About 63%",
+        "About 124%",
+        "About 100%",
+        "About 80%"
+      ],
+      "answer": 1,
+      "explanation": "IMF estimate. Germany is at about 63%, Portugal about 90% and Japan about 205%.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1574",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "How large was Japan's government debt in 2025, as a share of GDP?",
+      "options": [
+        "About 160%",
+        "About 205%",
+        "About 90%",
+        "About 124%"
+      ],
+      "answer": 1,
+      "explanation": "IMF estimate, the highest of the large economies. Most of it is held inside Japan.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1575",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "How large was Portugal's government debt in 2025, as a share of GDP?",
+      "options": [
+        "About 124%",
+        "About 137%",
+        "About 90%",
+        "About 105%"
+      ],
+      "answer": 2,
+      "explanation": "IMF estimate. It has fallen from over 130% in 2020. Italy is at about 137%.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1576",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "What share of the world's people lived in extreme poverty in 2024, by the World Bank's line?",
+      "options": [
+        "About 17%",
+        "About 25%",
+        "About 38%",
+        "About 10%"
+      ],
+      "answer": 3,
+      "explanation": "In 1990 it was over a third. The current line is \\$3 a day in 2021 prices.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1577",
+      "deck": "economy",
+      "collection": "numbers",
+      "question": "How long does money take to double at 7% a year?",
+      "options": [
+        "About 5 years",
+        "About 14 years",
+        "About 20 years",
+        "About 10 years"
+      ],
+      "answer": 3,
+      "explanation": "Rule of 72: divide 72 by the percentage rate. 14 years is the mistake of dividing 100 by 7, which ignores compounding.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1578",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the world's population in 2025?",
+      "options": [
+        "8.2 billion",
+        "9.6 billion",
+        "7.4 billion",
+        "6.9 billion"
+      ],
+      "answer": 0,
+      "explanation": "World Bank figure. It passed 8 billion in November 2022.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1579",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "About how many people were alive in 1900?",
+      "options": [
+        "1.6 billion",
+        "3.7 billion",
+        "3.1 billion",
+        "2.5 billion"
+      ],
+      "answer": 0,
+      "explanation": "It took until about 1804 to reach the first billion. There were 2.5 billion in 1950.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1580",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "About how many people were alive in 1950?",
+      "options": [
+        "2.5 billion",
+        "5.3 billion",
+        "3.7 billion",
+        "1.6 billion"
+      ],
+      "answer": 0,
+      "explanation": "The population has more than tripled since. It was about 3.7 billion in 1970 and 5.3 billion in 1990.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1581",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "At about what level does the UN expect the world's population to peak this century?",
+      "options": [
+        "About 20 billion",
+        "About 10 billion",
+        "About 14 billion",
+        "About 12 billion"
+      ],
+      "answer": 1,
+      "explanation": "The UN's 2024 projection puts the peak in the 2080s, because birth rates are falling almost everywhere.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1582",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of India in 2025?",
+      "options": [
+        "1.46 billion",
+        "1.12 billion",
+        "1.29 billion",
+        "0.95 billion"
+      ],
+      "answer": 0,
+      "explanation": "World Bank figure. India passed China (1.41 billion) in 2023 to become the most populous country.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1583",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of China in 2025?",
+      "options": [
+        "1.22 billion",
+        "1.41 billion",
+        "1.05 billion",
+        "1.63 billion"
+      ],
+      "answer": 1,
+      "explanation": "World Bank figure. It has been shrinking slowly since 2022.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1584",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of the United States in 2025?",
+      "options": [
+        "452 million",
+        "278 million",
+        "342 million",
+        "213 million"
+      ],
+      "answer": 2,
+      "explanation": "World Bank figure. It is third in the world, after India and China. Brazil has 213 million.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1585",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of the European Union in 2025?",
+      "options": [
+        "395 million",
+        "342 million",
+        "280 million",
+        "452 million"
+      ],
+      "answer": 3,
+      "explanation": "World Bank figure. It is about a third larger than the United States.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1586",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of Nigeria in 2025?",
+      "options": [
+        "238 million",
+        "390 million",
+        "135 million",
+        "85 million"
+      ],
+      "answer": 0,
+      "explanation": "World Bank figure. It is Africa's most populous country, ahead of Ethiopia (135 million).",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1587",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of Brazil in 2025?",
+      "options": [
+        "175 million",
+        "132 million",
+        "213 million",
+        "95 million"
+      ],
+      "answer": 2,
+      "explanation": "World Bank figure. Mexico has 132 million.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1588",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of Japan in 2025?",
+      "options": [
+        "145 million",
+        "168 million",
+        "213 million",
+        "123 million"
+      ],
+      "answer": 3,
+      "explanation": "World Bank figure. It peaked at about 128 million around 2010 and is falling.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1589",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of Germany in 2025?",
+      "options": [
+        "49 million",
+        "58 million",
+        "69 million",
+        "84 million"
+      ],
+      "answer": 3,
+      "explanation": "World Bank figure, the largest in the EU. France and the UK each have about 69 million, and Spain has 49 million.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1590",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "About how many people live in Portugal?",
+      "options": [
+        "15 million",
+        "11 million",
+        "19 million",
+        "24 million"
+      ],
+      "answer": 1,
+      "explanation": "World Bank: 11.4 million in 2025, after strong immigration. Spain has about 49 million.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1591",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was the population of Sub-Saharan Africa in 2025?",
+      "options": [
+        "0.8 billion",
+        "1.0 billion",
+        "0.5 billion",
+        "1.3 billion"
+      ],
+      "answer": 3,
+      "explanation": "World Bank figure. It is the fastest-growing region and is close to the size of China or India.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1592",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was global life expectancy at birth in 2024?",
+      "options": [
+        "About 81 years",
+        "About 66 years",
+        "About 73 years",
+        "About 58 years"
+      ],
+      "answer": 2,
+      "explanation": "World Bank: 73.5 years. In 1900 it was only a little over 30, mostly because so many children died.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1593",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was life expectancy at birth in Japan in 2024?",
+      "options": [
+        "About 76 years",
+        "About 84 years",
+        "About 73 years",
+        "About 79 years"
+      ],
+      "answer": 1,
+      "explanation": "World Bank figure, among the highest in the world. Portugal is at about 82 and the US at about 79.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1594",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "How many children did the average woman have worldwide in 2024?",
+      "options": [
+        "3.3",
+        "2.2",
+        "2.7",
+        "4.9"
+      ],
+      "answer": 1,
+      "explanation": "World Bank figure. It was close to 5 in the 1960s and is now near the replacement level.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1595",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What fertility rate keeps a population stable without migration in developed countries?",
+      "options": [
+        "1.5",
+        "1.8",
+        "2.5",
+        "2.1"
+      ],
+      "answer": 3,
+      "explanation": "It is slightly above 2 because some children die young and slightly more boys than girls are born.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1596",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What was South Korea's fertility rate in 2024 (children per woman)?",
+      "options": [
+        "1.15",
+        "1.96",
+        "1.41",
+        "0.75"
+      ],
+      "answer": 3,
+      "explanation": "It is among the lowest in the world. Portugal is at about 1.4 and India at about 1.96.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1597",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "What share of the world's people lived in urban areas in 2025?",
+      "options": [
+        "About 66%",
+        "About 58%",
+        "About 85%",
+        "About 74%"
+      ],
+      "answer": 1,
+      "explanation": "World Bank figure. The share passed one half around 2007.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1598",
+      "deck": "people",
+      "collection": "numbers",
+      "question": "About how many humans have ever been born?",
+      "options": [
+        "About 45 billion",
+        "About 75 billion",
+        "About 16 billion",
+        "About 117 billion"
+      ],
+      "answer": 3,
+      "explanation": "It is a rough estimate by the Population Reference Bureau. People alive today are about 7% of them.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1599",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "How many bones does an adult human have?",
+      "options": [
+        "312",
+        "270",
+        "230",
+        "206"
+      ],
+      "answer": 3,
+      "explanation": "Babies start with around 270–300, and many fuse as they grow.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1600",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "About how many neurons are in the human brain?",
+      "options": [
+        "30 billion",
+        "8.6 billion",
+        "1 billion",
+        "86 billion"
+      ],
+      "answer": 3,
+      "explanation": "It is close to the number of stars in the Milky Way's lower estimates. The older round figure was 100 billion.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1601",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "About how many human cells are in an adult body?",
+      "options": [
+        "About 30 trillion",
+        "About 3 trillion",
+        "About 300 trillion",
+        "About 300 billion"
+      ],
+      "answer": 0,
+      "explanation": "Most are red blood cells. The body holds a similar number of bacteria.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1602",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "How many chromosomes are in a normal human body cell?",
+      "options": [
+        "42",
+        "46",
+        "23",
+        "44"
+      ],
+      "answer": 1,
+      "explanation": "They come in 23 pairs. Egg and sperm cells have 23, and chimpanzees have 48.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1603",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "About how many protein-coding genes do humans have?",
+      "options": [
+        "About 50,000",
+        "About 100,000",
+        "About 1 million",
+        "About 20,000"
+      ],
+      "answer": 3,
+      "explanation": "Before the genome was sequenced, many scientists expected around 100,000.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1604",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "How many base pairs are in one copy of the human genome?",
+      "options": [
+        "About 30 million",
+        "About 30 billion",
+        "About 300 million",
+        "About 3 billion"
+      ],
+      "answer": 3,
+      "explanation": "At 2 bits per base that is only about 750 MB. Protein-coding parts make up about 1–2%.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1605",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "How much blood does an average adult have?",
+      "options": [
+        "About 7 litres",
+        "About 5 litres",
+        "About 12 litres",
+        "About 9 litres"
+      ],
+      "answer": 1,
+      "explanation": "At rest the heart pumps about this whole volume every minute.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1606",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "About how many times does a human heart beat in a day?",
+      "options": [
+        "About 30,000",
+        "About 10,000",
+        "About 100,000",
+        "About 60,000"
+      ],
+      "answer": 2,
+      "explanation": "70 beats a minute for 1,440 minutes is about 100,000.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1607",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "What share of the body's resting energy does the brain use?",
+      "options": [
+        "About 2%",
+        "About 45%",
+        "About 20%",
+        "About 8%"
+      ],
+      "answer": 2,
+      "explanation": "It does so with only about 2% of body weight.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1608",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "How much does an adult human brain weigh?",
+      "options": [
+        "About 1.4 kg",
+        "About 2.2 kg",
+        "About 4.0 kg",
+        "About 3.1 kg"
+      ],
+      "answer": 0,
+      "explanation": "That is about 2% of body weight. A sperm whale's brain weighs about 8 kg.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1609",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "What share of an adult's body weight is water?",
+      "options": [
+        "About 35%",
+        "About 45%",
+        "About 60%",
+        "About 80%"
+      ],
+      "answer": 2,
+      "explanation": "It is higher in babies (about 75%) and lower in older people.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1610",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "How long does a red blood cell live?",
+      "options": [
+        "About 30 days",
+        "About 120 days",
+        "About 5 days",
+        "About 60 days"
+      ],
+      "answer": 1,
+      "explanation": "The bone marrow makes about 2 million new ones every second to keep up.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1611",
+      "deck": "human-body",
+      "collection": "numbers",
+      "question": "About how much power does a resting human body use, as heat?",
+      "options": [
+        "About 1,000 W",
+        "About 400 W",
+        "About 10 W",
+        "About 100 W"
+      ],
+      "answer": 3,
+      "explanation": "2,000 kcal a day is about 97 watts, like an old light bulb. The brain takes about 20 W.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1612",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is the speed of light in a vacuum?",
+      "options": [
+        "$3 \\times 10^5$ m/s",
+        "$3 \\times 10^{10}$ m/s",
+        "$3 \\times 10^6$ m/s",
+        "$3 \\times 10^8$ m/s"
+      ],
+      "answer": 3,
+      "explanation": "It is exactly 299,792,458 m/s, because the metre is defined from it. That is 300,000 km/s.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1613",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is the acceleration of gravity at the Earth's surface?",
+      "options": [
+        "9.8 m/s²",
+        "3.7 m/s²",
+        "1.6 m/s²",
+        "8.9 m/s²"
+      ],
+      "answer": 0,
+      "explanation": "The other values are for the Moon (1.6), Mars (3.7) and Jupiter (24.8).",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1614",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is the speed of sound in air at 20 °C?",
+      "options": [
+        "1,020 m/s",
+        "1,480 m/s",
+        "686 m/s",
+        "343 m/s"
+      ],
+      "answer": 3,
+      "explanation": "That is about 1 km every 3 seconds, useful for judging lightning. In water it is about 1,480 m/s.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1615",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is absolute zero?",
+      "options": [
+        "−183 °C",
+        "−273.15 °C",
+        "−100 °C",
+        "−196 °C"
+      ],
+      "answer": 1,
+      "explanation": "It is 0 K. −459.67 is the value in Fahrenheit, and −196 °C is where nitrogen boils.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1616",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is Avogadro's number, the number of particles in one mole?",
+      "options": [
+        "$1.38 \\times 10^{-23}$",
+        "$6.67 \\times 10^{-11}$",
+        "$6.63 \\times 10^{-34}$",
+        "$6.02 \\times 10^{23}$"
+      ],
+      "answer": 3,
+      "explanation": "The others are the gravitational constant $G$, Planck's constant $h$ and Boltzmann's constant $k_B$, in SI units.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1617",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is the gravitational constant $G$, in SI units?",
+      "options": [
+        "$6.63 \\times 10^{-34}$",
+        "$6.67 \\times 10^{-11}$",
+        "$8.99 \\times 10^{9}$",
+        "$1.38 \\times 10^{-23}$"
+      ],
+      "answer": 1,
+      "explanation": "It is easy to mix up with Planck's constant, $6.63 \\times 10^{-34}$. $8.99 \\times 10^9$ is Coulomb's constant.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1618",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is Planck's constant $h$?",
+      "options": [
+        "$1.38 \\times 10^{-23}$ J·s",
+        "$6.67 \\times 10^{-11}$ J·s",
+        "$6.63 \\times 10^{-34}$ J·s",
+        "$1.60 \\times 10^{-19}$ J·s"
+      ],
+      "answer": 2,
+      "explanation": "It links a photon's energy to its frequency: $E = hf$. Being so tiny is why quantum effects go unnoticed in daily life.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1619",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is the elementary charge, the charge of a proton?",
+      "options": [
+        "$1.7 \\times 10^{-27}$ C",
+        "$1.6 \\times 10^{-19}$ C",
+        "$6.6 \\times 10^{-34}$ C",
+        "$9.1 \\times 10^{-31}$ C"
+      ],
+      "answer": 1,
+      "explanation": "The other numbers belong to the electron mass and proton mass in kg, and Planck's constant.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1620",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "How many times heavier is a proton than an electron?",
+      "options": [
+        "About 1,836 times",
+        "About 918 times",
+        "About 207 times",
+        "About 18 times"
+      ],
+      "answer": 0,
+      "explanation": "This is why almost all of an atom's mass is in its nucleus. 207 is the ratio for the muon.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1621",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is the typical size of an atom?",
+      "options": [
+        "$10^{-10}$ m",
+        "$10^{-8}$ m",
+        "$10^{-15}$ m",
+        "$10^{-6}$ m"
+      ],
+      "answer": 0,
+      "explanation": "This is 1 ångström, or 0.1 nm. The nucleus is about $10^{-15}$ m, some 100,000 times smaller.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1622",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What range of wavelengths is visible light?",
+      "options": [
+        "380–750 nm",
+        "1–10 µm",
+        "10–100 nm",
+        "1–10 mm"
+      ],
+      "answer": 0,
+      "explanation": "Violet is at the short end and red at the long end. Ultraviolet is shorter, and infrared is longer.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1623",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is standard atmospheric pressure at sea level?",
+      "options": [
+        "10,133 Pa",
+        "101,325 Pa",
+        "1,013,250 Pa",
+        "1,013 Pa"
+      ],
+      "answer": 1,
+      "explanation": "It is about 1 bar, the weight of 10 tonnes on each square metre. 10 m of water adds about the same again.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1624",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "What is the density of air at sea level?",
+      "options": [
+        "0.6 kg/m³",
+        "1.2 kg/m³",
+        "0.012 kg/m³",
+        "0.12 kg/m³"
+      ],
+      "answer": 1,
+      "explanation": "Water is about 800 times denser. The air in a normal bedroom weighs some 30–40 kg.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1625",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "How much energy heats 1 kg of water by 1 °C?",
+      "options": [
+        "42 kJ",
+        "21 kJ",
+        "8.4 kJ",
+        "4.2 kJ"
+      ],
+      "answer": 3,
+      "explanation": "This is 1 kilocalorie, the \"calorie\" on food labels. Air needs only about 1.0 kJ.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1626",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "How many joules are in 1 kWh?",
+      "options": [
+        "1 MJ",
+        "36 MJ",
+        "3.6 MJ",
+        "0.36 MJ"
+      ],
+      "answer": 2,
+      "explanation": "It is 1,000 W for 3,600 seconds. A litre of petrol holds about 34 MJ, or 9 to 10 kWh.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1627",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "How much solar power reaches the top of the Earth's atmosphere, facing the Sun?",
+      "options": [
+        "About 340 W/m²",
+        "About 1,360 W/m²",
+        "About 136 W/m²",
+        "About 5,400 W/m²"
+      ],
+      "answer": 1,
+      "explanation": "Averaged over the whole globe it is a quarter of that, about 340 W/m². At noon the ground gets about 1,000 W/m².",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1628",
+      "deck": "physics",
+      "collection": "numbers",
+      "question": "How powerful was the Hiroshima bomb, in TNT equivalent?",
+      "options": [
+        "About 1 megaton",
+        "About 15 kilotons",
+        "About 150 kilotons",
+        "About 15 megatons"
+      ],
+      "answer": 1,
+      "explanation": "The largest US test, Castle Bravo, was 15 megatons, about 1,000 times more. The Soviet Tsar Bomba reached about 50.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1629",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How many seconds are in a day?",
+      "options": [
+        "72,000",
+        "43,200",
+        "3,600",
+        "86,400"
+      ],
+      "answer": 3,
+      "explanation": "It is 24 × 3,600. A week has 604,800.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1630",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How many seconds are in a year?",
+      "options": [
+        "About 3.15 million",
+        "About 31.5 million",
+        "About 8.8 million",
+        "About 315 million"
+      ],
+      "answer": 1,
+      "explanation": "A handy approximation is $\\pi \\times 10^7$. There are 8,760 hours in a year.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1631",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How long is a million seconds?",
+      "options": [
+        "About 1 month",
+        "About 1 year",
+        "About 2 months",
+        "About 11.6 days"
+      ],
+      "answer": 3,
+      "explanation": "A billion seconds is about 31.7 years, which shows how different a million and a billion are.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1632",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How long is a billion seconds?",
+      "options": [
+        "About 3 years",
+        "About 32 years",
+        "About 320 years",
+        "About 12 days"
+      ],
+      "answer": 1,
+      "explanation": "A million seconds is only about 12 days, and a trillion is about 32,000 years.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1633",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How long is a mile?",
+      "options": [
+        "1.309 km",
+        "1.609 km",
+        "1.069 km",
+        "1.509 km"
+      ],
+      "answer": 1,
+      "explanation": "1.852 km is a nautical mile. 2.205 is the number of pounds in a kilogram.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1634",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How long is an inch?",
+      "options": [
+        "4.25 cm",
+        "2.54 cm",
+        "3.54 cm",
+        "3.05 cm"
+      ],
+      "answer": 1,
+      "explanation": "It is exact by definition. A foot is 30.48 cm and a yard 91.44 cm.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1635",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How heavy is a pound?",
+      "options": [
+        "0.254 kg",
+        "0.609 kg",
+        "0.454 kg",
+        "0.907 kg"
+      ],
+      "answer": 2,
+      "explanation": "One kilogram is about 2.2 pounds.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1636",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How long is a marathon?",
+      "options": [
+        "42.195 km",
+        "41.195 km",
+        "41.995 km",
+        "40.000 km"
+      ],
+      "answer": 0,
+      "explanation": "The odd distance comes from the 1908 London Olympics, from Windsor Castle to the royal box.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1637",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How fast does an airliner cruise?",
+      "options": [
+        "About 600 km/h",
+        "About 900 km/h",
+        "About 500 km/h",
+        "About 750 km/h"
+      ],
+      "answer": 1,
+      "explanation": "That is about 85% of the speed of sound at that height. Airliners fly at 10–12 km.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1638",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How big is $2^{32}$?",
+      "options": [
+        "About 4.3 billion",
+        "About 65,000",
+        "About 16.8 million",
+        "About 2.1 billion"
+      ],
+      "answer": 0,
+      "explanation": "It is the number of IPv4 addresses. $2^{31}$, about 2.1 billion, is the limit of a signed 32-bit integer.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1639",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How far does light travel in one nanosecond?",
+      "options": [
+        "About 3 cm",
+        "About 3 m",
+        "About 30 cm",
+        "About 3 mm"
+      ],
+      "answer": 2,
+      "explanation": "It sets a hard limit on computers: at 3 GHz, light covers only about 10 cm per clock cycle.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1640",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "How long does a computer take to read from main memory (RAM)?",
+      "options": [
+        "About 10 µs",
+        "About 100 ns",
+        "About 1 ns",
+        "About 1 ms"
+      ],
+      "answer": 1,
+      "explanation": "The fastest cache takes about 1 ns, so a miss costs around 100 times more.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1641",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "About how long does a random read from an SSD take?",
+      "options": [
+        "About 100 µs",
+        "About 10 ms",
+        "About 5 ms",
+        "About 1 ms"
+      ],
+      "answer": 0,
+      "explanation": "RAM takes about 100 ns and a spinning hard disk about 10 ms, so an SSD sits in between.",
+      "created": "2026-12-22"
+    },
+    {
+      "id": "q1642",
+      "deck": "everyday-scales",
+      "collection": "numbers",
+      "question": "About how long does a network round trip between California and Europe take?",
+      "options": [
+        "About 15 ms",
+        "About 1.5 ms",
+        "About 150 ms",
+        "About 1.5 s"
+      ],
+      "answer": 2,
+      "explanation": "Light in fibre alone needs around 90 ms there and back, so no server upgrade can remove most of the delay.",
+      "created": "2026-12-22"
     }
   ]
 }

@@ -19,6 +19,8 @@ const COLLECTION_ICONS = {
   paintings: { glyph: '🖼', bg: '#b4693a' },
   quotes: { glyph: '❝', bg: '#5c6b7a' },
   geography: { glyph: '🌍', bg: '#2f8f6b' },
+  history: { glyph: '🏛', bg: '#8a5a44' },
+  numbers: { glyph: '#', bg: '#2b7a9b' },
 };
 export const collectionIcon = (c) => COLLECTION_ICONS[c.id] || { glyph: esc(c.title.slice(0, 1).toUpperCase()), bg: 'var(--accent)' };
 

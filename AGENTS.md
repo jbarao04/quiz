@@ -44,6 +44,14 @@ When the owner says **"process the question inbox"**, do exactly this:
      - `geography`: one deck, `countries`: for every country (193 UN members plus
        the Vatican and Palestine) a capital question and a flag question (Wikimedia
        flag image), sharing a `geo:<country>` group.
+     - `history`: event → year. Decks are eras: `ancient`, `medieval`, `early-modern`,
+       `19th-century`, `early-20th-century`, `since-1945`. Wrong options are plausible
+       nearby years.
+     - `numbers`: numbers worth knowing (`earth`, `space`, `economy`, `people`,
+       `human-body`, `physics`, `everyday-scales`). Figures that change, such as GDP,
+       name their year in the question and their source in the explanation.
+     - In both, vary whether the right value is the smallest, largest or in between,
+       so its position never gives it away.
      - `unsorted`: a holding area for older math, probability, classic ML and
        generic RL questions, waiting to be split into Math and RL collections.
        Don't add new questions to it.
